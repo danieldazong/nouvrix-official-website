@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-near-black: #101010;
+  --color-white: #FFFFFF;
+  --color-off-white: #F5F5F4;
+  --color-mint-accent: #79D7B5;
+  --color-secondary-text: #666666;
+  --color-subtle-border: #E6E6E4;
+  --color-dark-surface: #171717;
+  --color-primary: #101010;
+  --color-on-primary: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #101010;
+  --color-surface-container-low: #F5F5F4;
+  --color-surface-container: #EBEBE9;
+  --color-surface-container-high: #E6E6E4;
+  --color-on-surface-variant: #666666;
+  --color-accent: #79D7B5;
+  --color-on-accent: #002117;
+  --color-accent-container: #D4F9E8;
+  --color-on-accent-container: #003829;
+  --color-dark-section: #171717;
+  --color-on-dark-section: #FFFFFF;
+  --color-dark-section-muted: #A8ACA8;
+  --color-dark-border: #2C322F;
+  --color-outline: #E6E6E4;
+  --color-outline-strong: #C3C8C4;
+  --color-success: #1F8669;
+  --color-on-success: #060606;
+  --color-success-container: #D4F9E8;
+  --color-on-success-container: #003829;
+  --color-warning: #A56843;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFEDE5;
+  --color-on-warning-container: #502404;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-md: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 32px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #101010;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

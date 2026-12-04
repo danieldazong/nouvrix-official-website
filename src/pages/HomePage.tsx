@@ -1,0 +1,798 @@
+import { useState } from 'react';
+import {
+  AppWindow,
+  ArrowRight,
+  BadgeCheck,
+  BrainCircuit,
+  ChevronDown,
+  Globe,
+  Handshake,
+  Lightbulb,
+  PenTool,
+  Rocket,
+  Smartphone,
+  Store,
+  TrendingUp,
+  Unlink,
+} from 'lucide-react';
+import { SERVICES, type PageRoute } from '../data/nouvrixData';
+import { ResilientImage } from '../components/ResilientImage';
+
+interface HomePageProps {
+  onNavigate: (route: PageRoute, preselectServiceSlug?: string) => void;
+}
+
+const WHO_WE_HELP = [
+  {
+    icon: Store,
+    title: 'Business Owners',
+    description:
+      'Need a professional website or software that helps your business run better? We can build it.',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Entrepreneurs',
+    description:
+      "Have an app or business idea? We'll help turn it into a real product people can use.",
+  },
+  {
+    icon: TrendingUp,
+    title: 'Growing Companies',
+    description:
+      "Outgrowing your current systems? We'll build solutions that support your next stage of growth.",
+  },
+  {
+    icon: Handshake,
+    title: 'Agencies & Partners',
+    description:
+      "Need a reliable team to develop websites or applications for your clients? Let's work together.",
+  },
+];
+
+const DELIVERY_STEPS = [
+  { step: '01. Discover', label: 'Scope & Goals' },
+  { step: '02. Plan', label: 'Architecture' },
+  { step: '03. Design', label: 'UI/UX System' },
+  { step: '04. Build', label: 'Milestones' },
+  { step: '05. Launch', label: 'Production', highlight: true },
+];
+
+const HOME_PRODUCTS = [
+  {
+    kicker: 'Nouvrix Product · Mobile',
+    title: 'AI Micro-Drama Platform',
+    description:
+      'Vertical short-form storytelling and episodic streaming application built by Nouvrix.',
+    imageUrl: '/assets/home/micro_drama.jpg',
+    imageAlt: 'AI Micro-Drama mobile streaming application built by Nouvrix',
+  },
+  {
+    kicker: 'Nouvrix Product · SaaS',
+    title: 'Social Media Manager',
+    description:
+      'Multi-channel content scheduling, calendar planning, and engagement analytics platform.',
+    imageUrl: SERVICES[5].imageUrl,
+    imageAlt: 'Social Media Manager multi-channel scheduling interface',
+  },
+  {
+    kicker: 'Nouvrix Product · AI',
+    title: 'Multitenant RAG Platform',
+    description:
+      'Multi-tenant document retrieval and grounded AI workspace platform.',
+    imageUrl: SERVICES[4].imageUrl,
+    imageAlt: 'Multitenant RAG Platform document workspace interface',
+  },
+  {
+    kicker: 'Nouvrix Product · SaaS',
+    title: 'Project Management Platform',
+    description:
+      'Milestone tracking and delivery workflow platform built for team visibility.',
+    imageUrl: SERVICES[1].imageUrl,
+    imageAlt: 'Project Management Platform milestone tracking interface',
+  },
+];
+
+const HOME_FAQS = [
+  {
+    question: 'What happens during the initial project assessment?',
+    answer:
+      'We review your goals, current tools, and timeline, then share preliminary scope notes or invite you to a consultation. No development commitment is required.',
+  },
+  {
+    question: 'Do we own the code and intellectual property?',
+    answer:
+      'Yes. Upon milestone completion and payment, 100% of the custom codebase, design systems, and architectural documentation transfer directly to your repositories.',
+  },
+  {
+    question: 'What is a typical project budget?',
+    answer:
+      'Marketing websites typically start around $6,500, while custom web applications, mobile apps, and SaaS MVPs range between $18,000 and $38,000 depending on scope and integrations.',
+  },
+];
+
+export function HomePage({ onNavigate }: HomePageProps) {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  return (
+    <div>
+      {/* 1. Hero + Technologies Strip */}
+      <section className="bg-surface pt-20 md:pt-24 pb-12">
+        <div className="max-w-4xl mx-auto px-6 md:px-8 text-center flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-outline mb-7">
+            <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.12em] text-on-surface-variant uppercase">
+              CUSTOM SOFTWARE · SAAS · AI SOLUTIONS
+            </span>
+          </div>
+
+          <h1 className="font-display text-[38px] sm:text-[52px] md:text-[64px] leading-[1.06] tracking-[-1.6px] font-bold text-on-surface text-balance max-w-3xl">
+            We Build &amp; Grow Our Own <span className="text-success">Software.</span> We Can Build Yours, Too.
+          </h1>
+
+          <p className="font-body text-[16px] md:text-[18px] leading-[27px] text-on-surface-variant max-w-xl mt-6 text-pretty">
+            We turn business challenges and ambitious ideas into thoughtfully designed, fully functioning software, from the first conversation to launch.
+          </p>
+
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('start-project')}
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Start Your Project</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <span className="font-body text-[12px] text-on-surface-variant">
+              Start with a project assessment. No development commitment required.
+            </span>
+          </div>
+
+          {/* Technologies Strip */}
+          <div className="w-full mt-14 pt-8 border-t border-outline flex flex-col items-center gap-5">
+            <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-on-surface-variant uppercase">
+              TECHNOLOGIES WE BUILD WITH
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-on-surface-variant">
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <svg className="w-4 h-4 fill-current opacity-70" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9l.1 2h4.2v.6H6.1S3 6.2 3 10.6s2.7 4.2 2.7 4.2h1.6v-2.1s-.1-2.7 2.7-2.7h4.6s2.6 0 2.6-2.5V4.4S17.6 2 11.9 2zm-2.5 1.4c.5 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.3-.8.8-.8zM12.1 22c4.5 0 4.2-1.9 4.2-1.9l-.1-2h-4.2v-.6h5.9s3.1.3 3.1-4.1-2.7-4.2-2.7-4.2h-1.6v2.1s.1 2.7-2.7 2.7H9.4s-2.6 0-2.6 2.5v3.1S6.4 22 12.1 22zm2.5-1.4c-.5 0-.8-.4-.8-.8s.4-.8.8-.8.8.4.8.8-.3.8-.8.8z" />
+                </svg>
+                <span>Python</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <span className="w-4 h-4 rounded-[3px] bg-on-surface-variant/20 text-on-surface-variant font-mono text-[9px] font-bold flex items-center justify-center">
+                  JS
+                </span>
+                <span>JavaScript</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <span className="w-4 h-4 rounded-[3px] bg-on-surface-variant/20 text-on-surface-variant font-mono text-[9px] font-bold flex items-center justify-center">
+                  TS
+                </span>
+                <span>TypeScript</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <svg className="w-4 h-4 stroke-current opacity-75 fill-none" viewBox="0 0 24 24" strokeWidth="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="2" fill="currentColor" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
+                </svg>
+                <span>React</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <span className="w-4 h-4 rounded-full bg-on-surface-variant/25 text-on-surface font-mono text-[9px] font-bold flex items-center justify-center">
+                  N
+                </span>
+                <span>Next.js</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <span className="font-mono text-[11px] font-bold tracking-tight opacity-80">A\</span>
+                <span>Claude / Anthropic</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <svg className="w-4 h-4 stroke-current opacity-75 fill-none" viewBox="0 0 24 24" strokeWidth="1.8" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2" />
+                  <circle cx="12" cy="7" r="2" />
+                  <circle cx="19" cy="12" r="2" />
+                  <circle cx="12" cy="17" r="2" />
+                  <path d="M7 12h3m4-3 3 2m-3 4 3-2" />
+                </svg>
+                <span>n8n</span>
+              </span>
+              <span className="inline-flex items-center gap-2 font-body text-[13px] font-medium">
+                <svg className="w-4 h-4 stroke-current opacity-75 fill-none" viewBox="0 0 24 24" strokeWidth="1.6" aria-hidden="true">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" />
+                  <path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+                  <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" />
+                </svg>
+                <span>PostgreSQL</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. From Idea to Product Launch */}
+      <section className="bg-surface py-12 md:py-16">
+        <div className="max-w-5xl mx-auto px-6 md:px-8">
+          <div className="relative rounded-3xl bg-surface-container-low border border-outline p-6 sm:p-10 md:p-12">
+            <h2 className="font-headline text-[26px] md:text-[34px] font-semibold text-on-surface text-center tracking-[-0.6px] mb-8">
+              From Idea to <span className="text-success">Product Launch</span>
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="rounded-2xl bg-near-black border border-dark-border overflow-hidden flex flex-col">
+                <div className="overflow-hidden">
+                  <ResilientImage
+                    src="/assets/home/your_idea.jpg"
+                    alt="Minimalist product founder sketching wireframes and system flows"
+                    dark
+                    label="Your Idea"
+                    className="w-full aspect-[16/9] object-cover"
+                  />
+                </div>
+                <div className="p-6 flex flex-col gap-1.5">
+                  <span className="font-mono text-[10px] font-medium tracking-[0.12em] text-accent uppercase">
+                    YOUR IDEA
+                  </span>
+                  <h3 className="font-headline text-[19px] font-semibold text-on-dark-section">
+                    You bring the vision.
+                  </h3>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-near-black border border-dark-border overflow-hidden flex flex-col">
+                <div className="overflow-hidden">
+                  <ResilientImage
+                    src="/assets/home/your_product.jpg"
+                    alt="Finished software application displayed on laptop and smartphone"
+                    dark
+                    label="Your Product"
+                    className="w-full aspect-[16/9] object-cover"
+                  />
+                </div>
+                <div className="p-6 flex flex-col gap-1.5">
+                  <span className="font-mono text-[10px] font-medium tracking-[0.12em] text-accent uppercase">
+                    YOUR PRODUCT
+                  </span>
+                  <h3 className="font-headline text-[19px] font-semibold text-on-dark-section">
+                    We build &amp; launch it for you.
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            {/* Curved connector arrow */}
+            <div className="hidden md:flex justify-center -mt-1 -mb-14 pointer-events-none" aria-hidden="true">
+              <svg width="360" height="58" viewBox="0 0 360 58" fill="none">
+                <path
+                  d="M22 10 C110 54, 250 54, 336 12"
+                  stroke="#1F8669"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M325 10 L338 11 L333 23"
+                  stroke="#1F8669"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Who We Help */}
+      <section className="bg-surface py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-8">
+          <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-3 mb-12">
+            <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-on-surface-variant uppercase">
+              WHO WE HELP
+            </span>
+            <h2 className="font-headline text-[32px] md:text-[40px] font-semibold text-on-surface tracking-[-0.8px]">
+              Your Vision. <span className="text-success">Our Expertise.</span>
+            </h2>
+            <p className="font-body text-[15px] leading-[24px] text-on-surface-variant">
+              Whether you&apos;re building something new or improving what you already have, we&apos;re here to help you bring it to life.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {WHO_WE_HELP.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="p-6 rounded-2xl bg-surface-container-low border border-outline flex flex-col gap-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="font-headline text-[16px] font-semibold text-on-surface">
+                      {item.title}
+                    </h3>
+                    <p className="font-body text-[13px] leading-[20px] text-on-surface-variant">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Mobile App Development Spotlight */}
+      <section className="bg-surface py-12 md:py-16">
+        <div className="max-w-6xl mx-auto px-6 md:px-8">
+          <div className="rounded-3xl bg-surface-container-low border border-outline p-6 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 flex flex-col gap-4">
+              <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-on-surface-variant uppercase">
+                MOBILE APP DEVELOPMENT
+              </span>
+              <h2 className="font-headline text-[30px] md:text-[40px] leading-[1.12] tracking-[-0.9px] font-semibold text-on-surface">
+                Have an <span className="text-success">App</span> Idea? Let&apos;s Turn It Into a Real Product.
+              </h2>
+              <p className="font-body text-[15px] leading-[24px] text-on-surface-variant max-w-lg">
+                We help plan, design, build, and launch mobile applications, from the first version to the features your users need.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('start-project', 'mobile-apps')}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Start Your App Project</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('service:mobile-apps')}
+                  className="inline-flex items-center gap-1.5 font-label text-[13px] font-medium text-on-surface hover:text-success transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Explore Mobile Services</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col gap-3.5">
+              <div className="p-5 rounded-2xl bg-surface border border-outline flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-surface-container-low border border-outline flex items-center justify-center text-on-surface shrink-0">
+                  <Smartphone className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-headline text-[15px] font-semibold text-on-surface">
+                    iOS &amp; Android Planning
+                  </h3>
+                  <p className="font-body text-[13px] leading-[20px] text-on-surface-variant mt-0.5">
+                    Architecture, user flows, and store readiness preparation.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-surface border border-outline flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-surface-container-low border border-outline flex items-center justify-center text-on-surface shrink-0">
+                  <PenTool className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-headline text-[15px] font-semibold text-on-surface">
+                    Design &amp; Core Build
+                  </h3>
+                  <p className="font-body text-[13px] leading-[20px] text-on-surface-variant mt-0.5">
+                    Clean interfaces, accounts, and core product workflows.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-near-black text-on-dark-section border border-dark-border flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-dark-section border border-dark-border flex items-center justify-center text-accent shrink-0">
+                  <Rocket className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-headline text-[15px] font-semibold text-on-dark-section">
+                    Launch &amp; Iteration
+                  </h3>
+                  <p className="font-body text-[13px] leading-[20px] text-dark-section-muted mt-0.5">
+                    Release support and structured post-launch improvements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. The Problem We Solve — The Gap */}
+      <section className="bg-surface py-16 md:py-20">
+        <div className="max-w-5xl mx-auto px-6 md:px-8">
+          <div className="flex flex-col gap-2 mb-8">
+            <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-on-surface-variant uppercase">
+              THE PROBLEM WE SOLVE
+            </span>
+            <h2 className="font-headline text-[32px] md:text-[38px] font-semibold text-on-surface tracking-[-0.75px]">
+              The Gap
+            </h2>
+            <p className="font-body text-[15px] leading-[24px] text-on-surface-variant max-w-2xl">
+              There is a gap between how your business actually operates and what generic off-the-shelf tools allow.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-8 rounded-3xl bg-surface-container-low border border-outline flex flex-col gap-5">
+              <div className="w-10 h-10 rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface">
+                <Unlink className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-headline text-[21px] font-semibold text-on-surface">
+                  Off-the-shelf patchwork
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-on-surface-variant">
+                  Forcing your team&apos;s real workflow into rigid SaaS subscriptions that don&apos;t talk to each other and charge per seat.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-8 rounded-3xl bg-near-black text-on-dark-section border border-dark-border flex flex-col gap-5">
+              <div className="w-10 h-10 rounded-xl bg-dark-section border border-dark-border flex items-center justify-center text-accent">
+                <BadgeCheck className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-headline text-[21px] font-semibold text-on-dark-section">
+                  Purpose-built software
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-dark-section-muted">
+                  Clean interfaces, clear scope, milestone visibility, and full ownership of your codebase and product roadmap.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Our Services — What We Build */}
+      <section className="bg-surface py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-8">
+          <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-3 mb-12">
+            <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-on-surface-variant uppercase">
+              OUR SERVICES
+            </span>
+            <h2 className="font-headline text-[32px] md:text-[40px] font-semibold text-on-surface tracking-[-0.8px]">
+              What We <span className="text-success">Build</span>
+            </h2>
+            <p className="font-body text-[15px] leading-[24px] text-on-surface-variant">
+              Four core software capabilities designed around real business outcomes, from first website to custom platforms and AI workflows.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Websites */}
+            <div className="p-7 rounded-3xl bg-surface-container-low border border-outline flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface">
+                  <Globe className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="font-headline text-[20px] font-semibold text-on-surface">
+                  Websites
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-on-surface-variant">
+                  Professional websites that help businesses attract customers.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-outline">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('service:websites')}
+                  className="inline-flex items-center gap-1.5 font-label text-[13px] font-semibold text-on-surface hover:text-success transition-colors cursor-pointer"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {/* Custom Applications (Dark) */}
+            <div className="p-7 rounded-3xl bg-near-black text-on-dark-section border border-dark-border flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="w-10 h-10 rounded-full bg-dark-section border border-dark-border flex items-center justify-center text-accent">
+                  <AppWindow className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="font-headline text-[20px] font-semibold text-on-dark-section">
+                  Custom Applications
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-dark-section-muted">
+                  Web and mobile apps built around your business or product idea.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-dark-border">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('service:web-applications')}
+                  className="inline-flex items-center gap-1.5 font-label text-[13px] font-semibold text-accent hover:underline transition-colors cursor-pointer"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {/* SaaS & Digital Products */}
+            <div className="p-7 rounded-3xl bg-surface-container-low border border-outline flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface">
+                  <Rocket className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="font-headline text-[20px] font-semibold text-on-surface">
+                  SaaS &amp; Digital Products
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-on-surface-variant">
+                  Bring your software idea to life, from MVP to launch.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-outline">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('service:saas-mvp')}
+                  className="inline-flex items-center gap-1.5 font-label text-[13px] font-semibold text-on-surface hover:text-success transition-colors cursor-pointer"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {/* AI & Automation */}
+            <div className="p-7 rounded-3xl bg-surface-container-low border border-outline flex flex-col justify-between gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="w-10 h-10 rounded-full bg-surface border border-outline flex items-center justify-center text-on-surface">
+                  <BrainCircuit className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="font-headline text-[20px] font-semibold text-on-surface">
+                  AI &amp; Automation
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-on-surface-variant">
+                  Intelligent applications and connected workflows that simplify work.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-outline">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('service:ai-applications')}
+                  className="inline-flex items-center gap-1.5 font-label text-[13px] font-semibold text-on-surface hover:text-success transition-colors cursor-pointer"
+                >
+                  <span>Learn more</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => onNavigate('services')}
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-outline hover:border-primary font-label text-[13px] font-semibold text-on-surface transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Explore All Services</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Why Build With Us */}
+      <section className="bg-surface py-16 md:py-20">
+        <div className="max-w-5xl mx-auto px-6 md:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="font-headline text-[32px] md:text-[40px] font-semibold text-on-surface tracking-[-0.8px]">
+              Why <span className="text-success">Build</span> With Us
+            </h2>
+            <p className="font-body text-[15px] leading-[24px] text-on-surface-variant mt-2">
+              Practical product architecture, clear scope, and dependable execution tailored to your goals.
+            </p>
+          </div>
+
+          <div className="rounded-3xl bg-surface-container-low border border-outline p-6 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 flex flex-col gap-4">
+              <h3 className="font-headline text-[24px] md:text-[28px] leading-[1.2] tracking-[-0.5px] font-semibold text-on-surface">
+                Product judgment, clear scope, and milestone visibility, without the complexity of building an in-house team.
+              </h3>
+              <p className="font-body text-[14px] leading-[23px] text-on-surface-variant">
+                Every engagement starts with a clear assessment of tradeoffs, agreed deliverables, and working software checkpoints from discovery to launch. Ownership, integrations, and ongoing support are defined clearly in your project contract.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl bg-near-black text-on-dark-section border border-dark-border p-6 md:p-7">
+                <div className="flex items-center justify-between pb-4 border-b border-dark-border">
+                  <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-dark-section-muted uppercase">
+                    DELIVERY METHOD
+                  </span>
+                  <span className="font-mono text-[11px] text-accent">5 Stages</span>
+                </div>
+                <div className="divide-y divide-dark-border">
+                  {DELIVERY_STEPS.map((row) => (
+                    <div
+                      key={row.step}
+                      className="py-3 flex items-center justify-between gap-4 font-mono text-[13px] tabular-nums"
+                    >
+                      <span className="text-on-dark-section font-medium">{row.step}</span>
+                      <span className={row.highlight ? 'text-accent font-medium' : 'text-dark-section-muted'}>
+                        {row.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Proof Through Real Products */}
+      <section className="bg-near-black text-on-dark-section py-20 border-y border-dark-border">
+        <div className="max-w-6xl mx-auto px-6 md:px-8">
+          <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-3 mb-12">
+            <h2 className="font-headline text-[32px] md:text-[40px] font-semibold text-accent tracking-[-0.8px]">
+              Proof Through Real Products
+            </h2>
+            <p className="font-headline text-[19px] font-semibold text-on-dark-section">
+              The craft works. We build our own products too.
+            </p>
+            <p className="font-body text-[14px] leading-[22px] text-dark-section-muted">
+              Nouvrix designs, builds, and operates independent software applications, bringing real product-operating experience to every client build.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {HOME_PRODUCTS.map((item) => (
+              <article
+                key={item.title}
+                onClick={() => onNavigate('products')}
+                className="rounded-2xl bg-dark-section border border-dark-border hover:border-accent/60 transition-colors overflow-hidden flex flex-col cursor-pointer"
+              >
+                <div className="overflow-hidden border-b border-dark-border bg-near-black">
+                  <ResilientImage
+                    src={item.imageUrl}
+                    alt={item.imageAlt}
+                    dark
+                    label={item.title}
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                </div>
+                <div className="p-5 flex flex-col gap-2 flex-1">
+                  <span className="font-mono text-[11px] text-accent">{item.kicker}</span>
+                  <h3 className="font-headline text-[16px] font-semibold text-on-dark-section">
+                    {item.title}
+                  </h3>
+                  <p className="font-body text-[13px] leading-[20px] text-dark-section-muted">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => onNavigate('products')}
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-dark-border text-on-dark-section hover:border-accent hover:text-accent font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Explore Our Products</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Common Questions — Clarity Before Commitment */}
+      <section className="bg-surface py-20">
+        <div className="max-w-3xl mx-auto px-6 md:px-8">
+          <div className="text-center flex flex-col items-center gap-2 mb-10">
+            <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-on-surface-variant uppercase">
+              COMMON QUESTIONS
+            </span>
+            <h2 className="font-headline text-[32px] md:text-[38px] font-semibold text-on-surface tracking-[-0.75px]">
+              <span className="text-success">Clarity</span> Before Commitment.
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {HOME_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className="rounded-2xl bg-surface-container-low border border-outline overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-headline text-[15px] md:text-[16px] font-semibold text-on-surface cursor-pointer"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-on-surface-variant transition-transform duration-150 shrink-0 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-5 font-body text-[14px] leading-[22px] text-on-surface-variant">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Editorial Quote Split */}
+      <section className="bg-surface-container-low py-20 border-t border-outline">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 flex flex-col gap-4">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-success uppercase">
+              A THOUGHT WORTH ACTING ON
+            </span>
+            <blockquote className="font-display text-[30px] sm:text-[36px] md:text-[42px] leading-[1.14] tracking-[-0.9px] font-semibold text-on-surface">
+              &ldquo;The next chapter of your business might begin with something you{' '}
+              <span className="text-success">haven&apos;t built yet.</span>&rdquo;
+            </blockquote>
+            <cite className="not-italic font-mono text-[11px] tracking-[0.14em] text-on-surface-variant uppercase pt-1">
+              DANIEL DAZONG
+            </cite>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl overflow-hidden border border-outline shadow-md bg-surface">
+              <ResilientImage
+                src="/assets/home/quote_tablet.jpg"
+                alt="Architectural wireframe tablet visualization in bright studio light"
+                label="Nouvrix Product Architecture"
+                className="w-full aspect-[4/3] object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Final Dark CTA Banner */}
+      <section className="bg-surface py-20">
+        <div className="max-w-4xl mx-auto px-6 md:px-8">
+          <div className="rounded-3xl bg-near-black text-on-dark-section border border-dark-border p-8 sm:p-12 md:p-14 text-center flex flex-col items-center gap-4">
+            <h2 className="font-display text-[28px] md:text-[36px] leading-[1.14] tracking-[-0.7px] font-bold uppercase text-on-dark-section max-w-xl text-balance">
+              READY TO BUILD WHAT YOUR BUSINESS ACTUALLY NEEDS?
+            </h2>
+            <p className="font-body text-[15px] leading-[24px] text-dark-section-muted max-w-lg">
+              Start with a calm project assessment or review our provisional pricing guide.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('start-project')}
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-accent text-on-accent hover:bg-accent-container font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Start Your Project</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('pricing')}
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-dark-border text-on-dark-section hover:border-accent font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                View Pricing
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

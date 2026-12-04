@@ -1,0 +1,257 @@
+import { useState } from 'react';
+import { ArrowRight, Check, X } from 'lucide-react';
+import { PRODUCTS, type PageRoute, type ProductItem } from '../data/nouvrixData';
+import { ResilientImage } from '../components/ResilientImage';
+import { BottomCta } from '../components/BottomCta';
+
+interface ProductsPageProps {
+  onNavigate: (route: PageRoute, preselectServiceSlug?: string) => void;
+}
+
+const CATEGORIES = ['All Products', 'Consumer Mobile', 'SaaS Platforms', 'AI Systems'] as const;
+
+export function ProductsPage({ onNavigate }: ProductsPageProps) {
+  const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('All Products');
+  const [inspectedProduct, setInspectedProduct] = useState<ProductItem | null>(null);
+
+  const filteredProducts =
+    selectedCategory === 'All Products'
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.category === selectedCategory);
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="bg-surface pt-20 pb-14 border-b border-outline">
+        <div className="max-w-4xl mx-auto px-6 md:px-8 text-center flex flex-col items-center gap-4">
+          <span className="font-label text-[11px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
+            Our Products
+          </span>
+          <h1 className="font-display text-[36px] md:text-[56px] leading-[1.1] tracking-[-1.4px] font-semibold text-on-surface text-balance">
+            Independent products built &amp; operated by <span className="text-success">Nouvrix.</span>
+          </h1>
+          <p className="font-body text-[17px] leading-[27px] text-on-surface-variant max-w-2xl">
+            Because we build, launch, and support our own consumer apps and SaaS platforms, our client engineering draws directly from real production lessons.
+          </p>
+
+          {/* Interactive Category Filter */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-surface-container-low border border-outline mt-3">
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-4 py-1.5 rounded-full font-label text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-primary text-on-primary'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Showcase List */}
+      <section className="bg-surface py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 flex flex-col gap-12">
+          {filteredProducts.map((product, index) => {
+            const isDark = index % 2 === 1;
+            const imageLeft = index % 2 === 1;
+
+            return (
+              <article
+                key={product.id}
+                className={`rounded-3xl p-6 sm:p-8 lg:p-10 border grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
+                  isDark
+                    ? 'bg-dark-section text-on-dark-section border-dark-border'
+                    : 'bg-surface-container-low text-on-surface border-outline'
+                }`}
+              >
+                <div className={`lg:col-span-6 flex flex-col gap-4 ${imageLeft ? 'lg:order-2' : ''}`}>
+                  <div
+                    className={`flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] ${
+                      isDark ? 'text-accent' : 'text-on-surface-variant'
+                    }`}
+                  >
+                    <span>{product.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{product.statusLabel}</span>
+                  </div>
+                  <h2 className="font-headline text-[28px] md:text-[34px] font-semibold tracking-[-0.6px]">
+                    {product.name}
+                  </h2>
+                  <p
+                    className={`font-body text-[15px] leading-[24px] ${
+                      isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
+                    }`}
+                  >
+                    {product.summary}
+                  </p>
+
+                  <div
+                    className={`grid grid-cols-3 gap-4 py-3 border-y ${
+                      isDark ? 'border-dark-border' : 'border-outline'
+                    }`}
+                  >
+                    {product.metrics.map((m) => (
+                      <div key={m.label}>
+                        <div className="font-mono text-[15px] font-semibold tabular-nums">
+                          {m.value}
+                        </div>
+                        <div
+                          className={`font-body text-[12px] ${
+                            isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
+                          }`}
+                        >
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <ul
+                    className={`flex flex-col gap-1.5 font-body text-[13px] ${
+                      isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
+                    }`}
+                  >
+                    {product.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check
+                          className={`w-3.5 h-3.5 mt-1 shrink-0 ${
+                            isDark ? 'text-accent' : 'text-success'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setInspectedProduct(product)}
+                      className={`px-6 py-2.5 rounded-full font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isDark
+                          ? 'bg-accent text-on-accent hover:bg-accent-container'
+                          : 'bg-primary text-on-primary hover:bg-dark-section'
+                      }`}
+                    >
+                      Inspect Architecture
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('start-project')}
+                      className={`inline-flex items-center gap-1.5 font-label text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isDark ? 'text-on-dark-section hover:text-accent' : 'text-on-surface hover:underline'
+                      }`}
+                    >
+                      <span>Build Something Similar</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className={`lg:col-span-6 ${imageLeft ? 'lg:order-1' : ''}`}>
+                  <div
+                    className={`rounded-2xl overflow-hidden border ${
+                      isDark ? 'border-dark-border bg-near-black' : 'border-outline bg-surface'
+                    }`}
+                  >
+                    <ResilientImage
+                      src={product.imageUrl}
+                      alt={product.imageAlt}
+                      dark={isDark}
+                      label={product.name}
+                      className="w-full aspect-[4/3] object-cover"
+                    />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Architecture Modal */}
+      {inspectedProduct && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="product-modal-title"
+          className="fixed inset-0 z-50 bg-near-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setInspectedProduct(null)}
+        >
+          <div
+            className="bg-surface border border-outline rounded-3xl max-w-xl w-full p-6 md:p-8 flex flex-col gap-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="font-mono text-[11px] text-success uppercase tracking-[0.08em]">
+                  {inspectedProduct.category} · {inspectedProduct.statusLabel}
+                </span>
+                <h3 id="product-modal-title" className="font-headline text-[24px] font-semibold text-on-surface mt-1">
+                  {inspectedProduct.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close architecture details"
+                onClick={() => setInspectedProduct(null)}
+                className="w-9 h-9 rounded-full border border-outline inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="font-body text-[15px] leading-[24px] text-on-surface-variant">
+              {inspectedProduct.tagline}
+            </p>
+
+            <div className="p-4 rounded-2xl bg-surface-container-low border border-outline">
+              <span className="block font-label text-[12px] font-semibold text-on-surface mb-1">
+                Technical Architecture
+              </span>
+              <p className="font-body text-[14px] leading-[22px] text-on-surface-variant">
+                {inspectedProduct.architectureNotes}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setInspectedProduct(null)}
+                className="px-5 py-2 rounded-full border border-outline font-label text-[13px] font-medium text-on-surface hover:border-primary cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setInspectedProduct(null);
+                  onNavigate('start-project');
+                }}
+                className="px-6 py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-semibold hover:bg-dark-section cursor-pointer"
+              >
+                Start a Similar Build →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <BottomCta
+        title="Want a product built with this same discipline?"
+        subtitle="We apply the same UX polish, reliability engineering, and launch pragmatism to every client partnership."
+        onNavigate={onNavigate}
+      />
+    </div>
+  );
+}
