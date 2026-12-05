@@ -38,9 +38,11 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           onClick={() => handleNavClick('home')}
           className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-[12px] font-semibold">
-            N
-          </span>
+          <img
+            src="https://tki5i6kepovjdtqi.public.blob.vercel-storage.com/nouvrix-circular-logo.png"
+            alt="Nouvrix logo"
+            className="w-9 h-9 rounded-full object-cover shrink-0"
+          />
           <span className="font-headline text-[18px] font-bold text-on-surface tracking-tight">
             Nouvrix
           </span>

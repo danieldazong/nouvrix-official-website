@@ -13,9 +13,15 @@ export function Footer({ onNavigate }: FooterProps) {
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="font-headline text-[22px] font-bold text-on-dark-section w-fit hover:text-accent transition-colors cursor-pointer"
+              className="inline-flex items-center gap-3 font-headline text-[22px] font-bold text-on-dark-section w-fit hover:text-accent transition-colors cursor-pointer"
             >
-              Nouvrix
+              <img
+                src="https://tki5i6kepovjdtqi.public.blob.vercel-storage.com/nouvrix-circular-logo.png"
+                alt=""
+                aria-hidden="true"
+                className="w-9 h-9 rounded-full object-cover ring-1 ring-dark-border shrink-0"
+              />
+              <span>Nouvrix</span>
             </button>
             <p className="font-body text-[15px] leading-[24px] text-dark-section-muted max-w-sm">
               Software development and AI solutions studio building custom applications for businesses and operating independent software products.
