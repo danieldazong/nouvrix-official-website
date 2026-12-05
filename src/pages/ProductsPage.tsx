@@ -22,15 +22,15 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-surface pt-20 pb-14 border-b border-outline">
-        <div className="max-w-4xl mx-auto px-6 md:px-8 text-center flex flex-col items-center gap-4">
-          <span className="font-label text-[11px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
+      <section className="bg-surface pt-20 md:pt-28 pb-16 border-b border-outline">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 text-center flex flex-col items-center gap-5">
+          <span className="font-mono text-[12px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
             Our Products
           </span>
-          <h1 className="font-display text-[36px] md:text-[56px] leading-[1.1] tracking-[-1.4px] font-semibold text-on-surface text-balance">
+          <h1 className="font-display text-[40px] sm:text-[54px] md:text-[66px] lg:text-[72px] leading-[1.06] tracking-[-1.7px] font-bold text-on-surface text-balance">
             Independent products built &amp; operated by <span className="text-success">Nouvrix.</span>
           </h1>
-          <p className="font-body text-[17px] leading-[27px] text-on-surface-variant max-w-2xl">
+          <p className="font-body text-[18px] md:text-[20px] leading-[1.55] text-on-surface-variant max-w-2xl">
             Because we build, launch, and support our own consumer apps and SaaS platforms, our client engineering draws directly from real production lessons.
           </p>
 
@@ -43,7 +43,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-1.5 rounded-full font-label text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-5 py-2 rounded-full font-label text-[14px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-primary text-on-primary'
                       : 'text-on-surface-variant hover:text-on-surface'
@@ -59,7 +59,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
       {/* Product Showcase List */}
       <section className="bg-surface py-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-8 flex flex-col gap-12">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col gap-12">
           {filteredProducts.map((product, index) => {
             const isDark = index % 2 === 1;
             const imageLeft = index % 2 === 1;
@@ -67,15 +67,15 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             return (
               <article
                 key={product.id}
-                className={`rounded-3xl p-6 sm:p-8 lg:p-10 border grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
+                className={`rounded-3xl p-7 sm:p-10 lg:p-12 border grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${
                   isDark
                     ? 'bg-dark-section text-on-dark-section border-dark-border'
                     : 'bg-surface-container-low text-on-surface border-outline'
                 }`}
               >
-                <div className={`lg:col-span-6 flex flex-col gap-4 ${imageLeft ? 'lg:order-2' : ''}`}>
+                <div className={`lg:col-span-6 flex flex-col gap-5 ${imageLeft ? 'lg:order-2' : ''}`}>
                   <div
-                    className={`flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] ${
+                    className={`flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] ${
                       isDark ? 'text-accent' : 'text-on-surface-variant'
                     }`}
                   >
@@ -83,11 +83,11 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     <span aria-hidden="true">·</span>
                     <span>{product.statusLabel}</span>
                   </div>
-                  <h2 className="font-headline text-[28px] md:text-[34px] font-semibold tracking-[-0.6px]">
+                  <h2 className="font-headline text-[30px] md:text-[38px] font-bold tracking-[-0.8px]">
                     {product.name}
                   </h2>
                   <p
-                    className={`font-body text-[15px] leading-[24px] ${
+                    className={`font-body text-[16px] md:text-[17px] leading-[1.6] ${
                       isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
                     }`}
                   >
@@ -95,17 +95,17 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   </p>
 
                   <div
-                    className={`grid grid-cols-3 gap-4 py-3 border-y ${
+                    className={`grid grid-cols-3 gap-4 py-4 border-y ${
                       isDark ? 'border-dark-border' : 'border-outline'
                     }`}
                   >
                     {product.metrics.map((m) => (
                       <div key={m.label}>
-                        <div className="font-mono text-[15px] font-semibold tabular-nums">
+                        <div className="font-mono text-[17px] font-semibold tabular-nums">
                           {m.value}
                         </div>
                         <div
-                          className={`font-body text-[12px] ${
+                          className={`font-body text-[13px] ${
                             isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
                           }`}
                         >
@@ -116,14 +116,14 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   </div>
 
                   <ul
-                    className={`flex flex-col gap-1.5 font-body text-[13px] ${
+                    className={`flex flex-col gap-2 font-body text-[15px] ${
                       isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
                     }`}
                   >
                     {product.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                      <li key={item} className="flex items-start gap-2.5">
                         <Check
-                          className={`w-3.5 h-3.5 mt-1 shrink-0 ${
+                          className={`w-4 h-4 mt-1 shrink-0 ${
                             isDark ? 'text-accent' : 'text-success'
                           }`}
                           aria-hidden="true"
@@ -133,11 +133,11 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <div className="flex flex-wrap items-center gap-5 pt-2">
                     <button
                       type="button"
                       onClick={() => setInspectedProduct(product)}
-                      className={`px-6 py-2.5 rounded-full font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-7 py-3 rounded-full font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isDark
                           ? 'bg-accent text-on-accent hover:bg-accent-container'
                           : 'bg-primary text-on-primary hover:bg-dark-section'
@@ -148,12 +148,12 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     <button
                       type="button"
                       onClick={() => onNavigate('start-project')}
-                      className={`inline-flex items-center gap-1.5 font-label text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 font-label text-[15px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isDark ? 'text-on-dark-section hover:text-accent' : 'text-on-surface hover:underline'
                       }`}
                     >
                       <span>Build Something Similar</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -189,15 +189,15 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           onClick={() => setInspectedProduct(null)}
         >
           <div
-            className="bg-surface border border-outline rounded-3xl max-w-xl w-full p-6 md:p-8 flex flex-col gap-5 shadow-xl"
+            className="bg-surface border border-outline rounded-3xl max-w-xl w-full p-7 md:p-9 flex flex-col gap-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="font-mono text-[11px] text-success uppercase tracking-[0.08em]">
+                <span className="font-mono text-[12px] text-success uppercase tracking-[0.12em]">
                   {inspectedProduct.category} · {inspectedProduct.statusLabel}
                 </span>
-                <h3 id="product-modal-title" className="font-headline text-[24px] font-semibold text-on-surface mt-1">
+                <h3 id="product-modal-title" className="font-headline text-[26px] font-bold text-on-surface mt-1">
                   {inspectedProduct.name}
                 </h3>
               </div>
@@ -211,15 +211,15 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               </button>
             </div>
 
-            <p className="font-body text-[15px] leading-[24px] text-on-surface-variant">
+            <p className="font-body text-[16px] leading-[1.6] text-on-surface-variant">
               {inspectedProduct.tagline}
             </p>
 
-            <div className="p-4 rounded-2xl bg-surface-container-low border border-outline">
-              <span className="block font-label text-[12px] font-semibold text-on-surface mb-1">
+            <div className="p-5 rounded-2xl bg-surface-container-low border border-outline">
+              <span className="block font-label text-[13px] font-semibold text-on-surface mb-1.5">
                 Technical Architecture
               </span>
-              <p className="font-body text-[14px] leading-[22px] text-on-surface-variant">
+              <p className="font-body text-[15px] leading-[1.6] text-on-surface-variant">
                 {inspectedProduct.architectureNotes}
               </p>
             </div>
@@ -228,7 +228,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               <button
                 type="button"
                 onClick={() => setInspectedProduct(null)}
-                className="px-5 py-2 rounded-full border border-outline font-label text-[13px] font-medium text-on-surface hover:border-primary cursor-pointer"
+                className="px-6 py-2.5 rounded-full border border-outline font-label text-[14px] font-medium text-on-surface hover:border-primary cursor-pointer"
               >
                 Close
               </button>
@@ -238,7 +238,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   setInspectedProduct(null);
                   onNavigate('start-project');
                 }}
-                className="px-6 py-2 rounded-full bg-primary text-on-primary font-label text-[13px] font-semibold hover:bg-dark-section cursor-pointer"
+                className="px-7 py-2.5 rounded-full bg-primary text-on-primary font-label text-[14px] font-semibold hover:bg-dark-section cursor-pointer"
               >
                 Start a Similar Build →
               </button>

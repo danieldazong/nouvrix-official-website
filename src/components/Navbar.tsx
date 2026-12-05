@@ -32,21 +32,21 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-2 pointer-events-none">
-      <div className="pointer-events-auto max-w-6xl mx-auto px-4 md:px-6 h-16 rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-4 md:gap-8">
+      <div className="pointer-events-auto max-w-7xl mx-auto px-5 md:px-7 h-16 md:h-[68px] rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-4 md:gap-8">
         <button
           type="button"
           onClick={() => handleNavClick('home')}
-          className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <span className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-[11px] font-medium">
+          <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-[12px] font-semibold">
             N
           </span>
-          <span className="font-headline text-[16px] font-semibold text-on-surface tracking-tight">
+          <span className="font-headline text-[18px] font-bold text-on-surface tracking-tight">
             Nouvrix
           </span>
         </button>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(item.route);
             return (
@@ -55,9 +55,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 type="button"
                 onClick={() => handleNavClick(item.route)}
                 aria-current={active ? 'page' : undefined}
-                className={`font-label text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={`font-label text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   active
-                    ? 'px-4 py-1.5 rounded-full bg-primary text-on-primary'
+                    ? 'px-4.5 py-1.5 rounded-full bg-primary text-on-primary'
                     : 'text-on-surface-variant hover:text-on-surface py-1.5'
                 }`}
               >
@@ -71,7 +71,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleNavClick('start-project')}
-            className="inline-flex items-center justify-center px-4 md:px-6 py-2 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[12px] md:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center justify-center px-5 md:px-6 py-2.5 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[13px] md:text-[14px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Start a Project
           </button>

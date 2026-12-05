@@ -52,57 +52,57 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-surface pt-20 pb-14 border-b border-outline">
-        <div className="max-w-4xl mx-auto px-6 md:px-8 text-center flex flex-col items-center gap-4">
-          <span className="font-label text-[11px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
+      <section className="bg-surface pt-20 md:pt-28 pb-16 border-b border-outline">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 text-center flex flex-col items-center gap-5">
+          <span className="font-mono text-[12px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
             Pricing Guide
           </span>
-          <h1 className="font-display text-[36px] md:text-[56px] leading-[1.1] tracking-[-1.4px] font-semibold text-on-surface text-balance">
+          <h1 className="font-display text-[40px] sm:text-[54px] md:text-[66px] lg:text-[72px] leading-[1.06] tracking-[-1.7px] font-bold text-on-surface text-balance">
             Clear ranges before you commit to a call.
           </h1>
-          <p className="font-body text-[17px] leading-[27px] text-on-surface-variant max-w-2xl">
+          <p className="font-body text-[18px] md:text-[20px] leading-[1.55] text-on-surface-variant max-w-2xl">
             Every project is scoped transparently around deliverables and timeline. Use our baseline tiers and estimator below to gauge investment.
           </p>
         </div>
       </section>
 
       {/* Tiers Grid */}
-      <section className="bg-surface py-16">
-        <div className="max-w-6xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="bg-surface py-18">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-7">
           {PRICING_TIERS.map((tier) => {
             const isDark = Boolean(tier.highlighted);
             return (
               <article
                 key={tier.id}
-                className={`rounded-3xl p-8 border flex flex-col justify-between gap-6 ${
+                className={`rounded-3xl p-8 md:p-10 border flex flex-col justify-between gap-6 ${
                   isDark
                     ? 'bg-dark-section text-on-dark-section border-dark-border'
                     : 'bg-surface-container-low text-on-surface border-outline'
                 }`}
               >
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`font-mono text-[11px] uppercase tracking-[0.08em] ${
+                      className={`font-mono text-[12px] font-semibold uppercase tracking-[0.12em] ${
                         isDark ? 'text-accent' : 'text-on-surface-variant'
                       }`}
                     >
                       {tier.cadence}
                     </span>
                   </div>
-                  <h2 className="font-headline text-[24px] font-semibold">{tier.name}</h2>
-                  <div className="font-display text-[32px] font-bold tabular-nums">
+                  <h2 className="font-headline text-[26px] md:text-[28px] font-bold">{tier.name}</h2>
+                  <div className="font-display text-[36px] md:text-[40px] font-bold tabular-nums">
                     {tier.range}
                   </div>
                   <p
-                    className={`font-body text-[14px] leading-[22px] ${
+                    className={`font-body text-[15px] md:text-[16px] leading-[1.6] ${
                       isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
                     }`}
                   >
                     {tier.summary}
                   </p>
                   <p
-                    className={`font-body text-[13px] pt-1 ${
+                    className={`font-body text-[14px] md:text-[15px] pt-1 ${
                       isDark ? 'text-on-dark-section' : 'text-on-surface'
                     }`}
                   >
@@ -110,12 +110,12 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   </p>
 
                   <ul
-                    className={`flex flex-col gap-2 pt-3 border-t text-[14px] ${
+                    className={`flex flex-col gap-2.5 pt-4 border-t text-[15px] ${
                       isDark ? 'border-dark-border text-dark-section-muted' : 'border-outline text-on-surface-variant'
                     }`}
                   >
                     {tier.included.map((item) => (
-                      <li key={item} className="flex items-center gap-2">
+                      <li key={item} className="flex items-center gap-2.5">
                         <Check
                           className={`w-4 h-4 shrink-0 ${isDark ? 'text-accent' : 'text-success'}`}
                           aria-hidden="true"
@@ -130,7 +130,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('start-project', tier.serviceSlug)}
-                    className={`px-6 py-2.5 rounded-full font-label text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-7 py-3 rounded-full font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isDark
                         ? 'bg-accent text-on-accent hover:bg-accent-container'
                         : 'bg-primary text-on-primary hover:bg-dark-section'
@@ -147,25 +147,25 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
       {/* Interactive Scope Estimator */}
       <section className="bg-surface-container-low py-20 border-y border-outline">
-        <div className="max-w-6xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div>
-              <span className="font-mono text-[11px] text-success uppercase tracking-[0.08em]">
+              <span className="font-mono text-[12px] font-semibold text-success uppercase tracking-[0.12em]">
                 Interactive Estimator
               </span>
-              <h2 className="font-headline text-[28px] md:text-[32px] font-semibold text-on-surface tracking-[-0.5px] mt-1">
+              <h2 className="font-headline text-[32px] md:text-[38px] font-bold text-on-surface tracking-[-0.8px] mt-1">
                 Configure your baseline scope
               </h2>
-              <p className="font-body text-[15px] text-on-surface-variant mt-2">
+              <p className="font-body text-[16px] md:text-[17px] leading-[1.6] text-on-surface-variant mt-2">
                 Select a foundation and add common capabilities to preview an estimated timeline and investment range.
               </p>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <span className="font-label text-[13px] font-semibold text-on-surface">
+            <div className="flex flex-col gap-2.5">
+              <span className="font-label text-[14px] font-semibold text-on-surface">
                 1. Choose primary engagement
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {PRICING_TIERS.map((tier) => {
                   const selected = tier.id === selectedTierId;
                   return (
@@ -173,15 +173,15 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                       key={tier.id}
                       type="button"
                       onClick={() => setSelectedTierId(tier.id)}
-                      className={`text-left p-4 rounded-2xl border transition-colors cursor-pointer ${
+                      className={`text-left p-5 rounded-2xl border transition-colors cursor-pointer ${
                         selected
                           ? 'bg-primary text-on-primary border-primary'
                           : 'bg-surface text-on-surface border-outline hover:border-primary'
                       }`}
                     >
-                      <div className="font-headline text-[15px] font-semibold">{tier.name}</div>
+                      <div className="font-headline text-[17px] font-semibold">{tier.name}</div>
                       <div
-                        className={`font-mono text-[12px] mt-1 tabular-nums ${
+                        className={`font-mono text-[13px] mt-1 tabular-nums ${
                           selected ? 'text-accent' : 'text-on-surface-variant'
                         }`}
                       >
@@ -194,11 +194,11 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             </div>
 
             {!isRetainer && (
-              <div className="flex flex-col gap-2">
-                <span className="font-label text-[13px] font-semibold text-on-surface">
+              <div className="flex flex-col gap-2.5">
+                <span className="font-label text-[14px] font-semibold text-on-surface">
                   2. Optional capabilities
                 </span>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2.5">
                   {SCOPE_MODIFIERS.map((mod) => {
                     const checked = selectedMods.includes(mod.id);
                     return (
@@ -206,7 +206,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                         key={mod.id}
                         type="button"
                         onClick={() => toggleMod(mod.id)}
-                        className={`w-full text-left p-4 rounded-2xl border flex items-center justify-between gap-4 transition-colors cursor-pointer ${
+                        className={`w-full text-left p-4.5 rounded-2xl border flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                           checked
                             ? 'bg-surface border-primary'
                             : 'bg-surface border-outline hover:border-outline-strong'
@@ -222,9 +222,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                           >
                             {checked && <Check className="w-3.5 h-3.5" />}
                           </span>
-                          <span className="font-body text-[14px] text-on-surface">{mod.label}</span>
+                          <span className="font-body text-[15px] text-on-surface">{mod.label}</span>
                         </div>
-                        <span className="font-mono text-[12px] text-on-surface-variant whitespace-nowrap tabular-nums">
+                        <span className="font-mono text-[13px] text-on-surface-variant whitespace-nowrap tabular-nums">
                           +${(mod.minAdd / 1000).toFixed(1)}k–${(mod.maxAdd / 1000).toFixed(1)}k
                         </span>
                       </button>
@@ -235,15 +235,15 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             )}
           </div>
 
-          <aside className="lg:col-span-5 bg-dark-section text-on-dark-section rounded-3xl p-8 border border-dark-border flex flex-col gap-5">
-            <span className="font-mono text-[11px] text-accent uppercase tracking-[0.08em]">
+          <aside className="lg:col-span-5 bg-dark-section text-on-dark-section rounded-3xl p-8 md:p-10 border border-dark-border flex flex-col gap-6">
+            <span className="font-mono text-[12px] text-accent uppercase tracking-[0.12em]">
               Estimated Scope Summary
             </span>
             <div>
-              <span className="block font-body text-[13px] text-dark-section-muted">
+              <span className="block font-body text-[14px] text-dark-section-muted">
                 Foundation: {baseTier.name}
               </span>
-              <div className="font-display text-[36px] font-bold text-on-dark-section mt-1 tabular-nums">
+              <div className="font-display text-[38px] md:text-[42px] font-bold text-on-dark-section mt-1 tabular-nums">
                 {isRetainer
                   ? '$9,500 / month'
                   : `$${totalMin.toLocaleString()} – $${totalMax.toLocaleString()}`}
@@ -252,18 +252,18 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
             <div className="py-4 border-y border-dark-border grid grid-cols-2 gap-4">
               <div>
-                <span className="block font-body text-[12px] text-dark-section-muted">
+                <span className="block font-body text-[13px] text-dark-section-muted">
                   Target Timeline
                 </span>
-                <span className="font-mono text-[18px] font-semibold text-accent tabular-nums">
+                <span className="font-mono text-[19px] font-semibold text-accent tabular-nums">
                   {isRetainer ? 'Ongoing monthly' : `${totalWeeks}–${totalWeeks + 2} weeks`}
                 </span>
               </div>
               <div>
-                <span className="block font-body text-[12px] text-dark-section-muted">
+                <span className="block font-body text-[13px] text-dark-section-muted">
                   Ownership
                 </span>
-                <span className="font-mono text-[18px] font-semibold text-on-dark-section">
+                <span className="font-mono text-[19px] font-semibold text-on-dark-section">
                   100% IP transfer
                 </span>
               </div>
@@ -272,7 +272,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('start-project', baseTier.serviceSlug)}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-on-accent hover:bg-accent-container font-label text-[14px] font-semibold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-container font-label text-[15px] font-semibold transition-colors cursor-pointer"
             >
               <span>Continue With This Scope</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -283,11 +283,11 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
       {/* FAQ */}
       <section className="bg-surface py-20">
-        <div className="max-w-3xl mx-auto px-6 md:px-8">
-          <h2 className="font-headline text-[28px] font-semibold text-on-surface mb-6">
+        <div className="max-w-4xl mx-auto px-6 md:px-8">
+          <h2 className="font-headline text-[32px] md:text-[38px] font-bold text-on-surface tracking-[-0.7px] mb-8">
             Common pricing questions
           </h2>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3.5">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
@@ -296,17 +296,17 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-headline text-[16px] font-semibold text-on-surface cursor-pointer"
+                    className="w-full text-left px-7 py-5 flex items-center justify-between gap-4 font-headline text-[18px] font-semibold text-on-surface cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-on-surface-variant transition-transform duration-150 shrink-0 ${
+                      className={`w-5 h-5 text-on-surface-variant transition-transform duration-150 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 font-body text-[14px] leading-[22px] text-on-surface-variant">
+                    <div className="px-7 pb-6 font-body text-[16px] leading-[1.6] text-on-surface-variant">
                       {faq.a}
                     </div>
                   )}

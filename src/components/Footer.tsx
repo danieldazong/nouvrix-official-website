@@ -6,30 +6,30 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-near-black text-on-dark-section py-16 border-t border-dark-border">
-      <div className="max-w-6xl mx-auto px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-dark-border">
-          <div className="md:col-span-4 flex flex-col gap-2.5">
+    <footer className="bg-near-black text-on-dark-section py-18 border-t border-dark-border">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-14 border-b border-dark-border">
+          <div className="md:col-span-4 flex flex-col gap-3">
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="font-headline text-[18px] font-semibold text-on-dark-section w-fit hover:text-accent transition-colors cursor-pointer"
+              className="font-headline text-[22px] font-bold text-on-dark-section w-fit hover:text-accent transition-colors cursor-pointer"
             >
               Nouvrix
             </button>
-            <p className="font-body text-[13px] leading-[20px] text-dark-section-muted max-w-sm">
+            <p className="font-body text-[15px] leading-[24px] text-dark-section-muted max-w-sm">
               Software development and AI solutions studio building custom applications for businesses and operating independent software products.
             </p>
             <a
               href="mailto:hello@nouvrix.com"
-              className="font-body text-[13px] text-accent hover:underline pt-1 w-fit"
+              className="font-body text-[15px] text-accent hover:underline pt-1 w-fit"
             >
               hello@nouvrix.com
             </a>
           </div>
 
-          <div className="md:col-span-2 flex flex-col gap-2 text-[13px]">
-            <span className="font-label text-[11px] font-semibold tracking-[0.8px] text-dark-section-muted uppercase mb-1">
+          <div className="md:col-span-2 flex flex-col gap-2.5 text-[14px] md:text-[15px]">
+            <span className="font-label text-[12px] font-semibold tracking-[0.1em] text-dark-section-muted uppercase mb-1">
               Explore
             </span>
             <button
@@ -62,8 +62,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </button>
           </div>
 
-          <div className="md:col-span-3 flex flex-col gap-2 text-[13px]">
-            <span className="font-label text-[11px] font-semibold tracking-[0.8px] text-dark-section-muted uppercase mb-1">
+          <div className="md:col-span-3 flex flex-col gap-2.5 text-[14px] md:text-[15px]">
+            <span className="font-label text-[12px] font-semibold tracking-[0.1em] text-dark-section-muted uppercase mb-1">
               Company
             </span>
             <button
@@ -96,8 +96,8 @@ export function Footer({ onNavigate }: FooterProps) {
             </button>
           </div>
 
-          <div className="md:col-span-3 flex flex-col gap-2 text-[13px]">
-            <span className="font-label text-[11px] font-semibold tracking-[0.8px] text-dark-section-muted uppercase mb-1">
+          <div className="md:col-span-3 flex flex-col gap-2.5 text-[14px] md:text-[15px]">
+            <span className="font-label text-[12px] font-semibold tracking-[0.1em] text-dark-section-muted uppercase mb-1">
               Get Started
             </span>
             <button
@@ -131,7 +131,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-dark-section-muted">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[14px] text-dark-section-muted">
           <span>© 2026 Nouvrix. Software Product Studio.</span>
           <nav aria-label="Social links" className="flex items-center gap-2.5">
             <a

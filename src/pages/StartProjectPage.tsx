@@ -69,18 +69,18 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
             <div className="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             </div>
-            <span className="font-mono text-[11px] text-accent uppercase tracking-[0.08em]">
+            <span className="font-mono text-[12px] text-accent uppercase tracking-[0.12em]">
               Blueprint Received
             </span>
-            <h1 className="font-display text-[32px] font-semibold leading-[1.15]">
+            <h1 className="font-display text-[34px] md:text-[40px] font-bold leading-[1.12] tracking-[-0.8px]">
               Thanks, {name.trim()}. Your project brief is ready for review.
             </h1>
-            <p className="font-body text-[15px] leading-[24px] text-dark-section-muted">
+            <p className="font-body text-[16px] leading-[1.6] text-dark-section-muted">
               A senior partner at Nouvrix will review your goals and reply to{' '}
               <span className="text-on-dark-section font-medium">{email.trim()}</span> within 1–2 business days with recommended architecture notes and scheduling options.
             </p>
 
-            <div className="rounded-2xl bg-near-black border border-dark-border p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+            <div className="rounded-2xl bg-near-black border border-dark-border p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
               <div>
                 <span className="block text-dark-section-muted">Selected Service</span>
                 <span className="font-semibold text-on-dark-section">{selectedServiceObj.title}</span>
@@ -105,14 +105,14 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
-                className="px-6 py-2.5 rounded-full bg-accent text-on-accent hover:bg-accent-container font-label text-[13px] font-semibold transition-colors cursor-pointer"
+                className="px-7 py-3 rounded-full bg-accent text-on-accent hover:bg-accent-container font-label text-[14px] font-semibold transition-colors cursor-pointer"
               >
                 Back to Services
               </button>
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="px-6 py-2.5 rounded-full border border-dark-border text-on-dark-section hover:border-accent font-label text-[13px] font-medium transition-colors cursor-pointer"
+                className="px-7 py-3 rounded-full border border-dark-border text-on-dark-section hover:border-accent font-label text-[14px] font-medium transition-colors cursor-pointer"
               >
                 Edit Submission
               </button>
@@ -124,12 +124,12 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
   }
 
   return (
-    <section className="bg-surface py-16 md:py-20">
-      <div className="max-w-6xl mx-auto px-6 md:px-8">
+    <section className="bg-surface py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
         <button
           type="button"
           onClick={() => onNavigate('services')}
-          className="inline-flex items-center gap-2 font-label text-[13px] font-medium text-on-surface-variant hover:text-on-surface transition-colors mb-8 cursor-pointer"
+          className="inline-flex items-center gap-2 font-label text-[14px] font-medium text-on-surface-variant hover:text-on-surface transition-colors mb-8 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Services</span>
@@ -137,27 +137,27 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <span className="font-label text-[11px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
+            <span className="font-mono text-[12px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
               Start a Project
             </span>
-            <h1 className="font-display text-[34px] md:text-[44px] leading-[1.1] tracking-[-1px] font-semibold text-on-surface">
+            <h1 className="font-display text-[38px] md:text-[50px] leading-[1.08] tracking-[-1.2px] font-bold text-on-surface">
               Project Scoping Blueprint
             </h1>
-            <p className="font-body text-[16px] leading-[25px] text-on-surface-variant">
+            <p className="font-body text-[17px] md:text-[18px] leading-[1.6] text-on-surface-variant">
               Share what you are building, where your current tools fall short, and your ideal timeline. We respond with concrete scoping questions and transparent cost bands.
             </p>
 
-            <div className="p-6 rounded-2xl bg-dark-section text-on-dark-section border border-dark-border flex flex-col gap-3 mt-2">
-              <span className="font-mono text-[11px] text-accent uppercase tracking-[0.08em]">
+            <div className="p-7 rounded-2xl bg-dark-section text-on-dark-section border border-dark-border flex flex-col gap-3.5 mt-2">
+              <span className="font-mono text-[12px] text-accent uppercase tracking-[0.12em]">
                 Currently Selected Focus
               </span>
-              <h2 className="font-headline text-[20px] font-semibold">
+              <h2 className="font-headline text-[22px] font-bold">
                 {selectedServiceObj.title}
               </h2>
-              <p className="font-body text-[13px] leading-[20px] text-dark-section-muted">
+              <p className="font-body text-[15px] leading-[1.55] text-dark-section-muted">
                 {selectedServiceObj.leadOutcome}
               </p>
-              <div className="pt-3 border-t border-dark-border flex items-center justify-between font-mono text-[12px] tabular-nums">
+              <div className="pt-3 border-t border-dark-border flex items-center justify-between font-mono text-[13px] tabular-nums">
                 <span className="text-dark-section-muted">{selectedServiceObj.timeline}</span>
                 <span className="text-accent">From {selectedServiceObj.startingPrice}</span>
               </div>
@@ -167,13 +167,13 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-surface-container-low border border-outline flex flex-col gap-6"
+            className="lg:col-span-7 p-7 sm:p-9 rounded-3xl bg-surface-container-low border border-outline flex flex-col gap-6"
           >
             <div>
-              <label className="block font-label text-[13px] font-semibold text-on-surface mb-2.5">
+              <label className="block font-label text-[14px] font-semibold text-on-surface mb-3">
                 1. Which capability matches best?
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SERVICES.map((service) => {
                   const active = selectedService === service.slug;
                   return (
@@ -181,20 +181,20 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                       key={service.slug}
                       type="button"
                       onClick={() => setSelectedService(service.slug)}
-                      className={`text-left px-4 py-3 rounded-xl border transition-colors cursor-pointer ${
+                      className={`text-left px-4.5 py-3.5 rounded-xl border transition-colors cursor-pointer ${
                         active
                           ? 'bg-primary text-on-primary border-primary'
                           : 'bg-surface text-on-surface border-outline hover:border-primary'
                       }`}
                     >
                       <span
-                        className={`block font-mono text-[10px] uppercase ${
+                        className={`block font-mono text-[11px] uppercase ${
                           active ? 'text-accent' : 'text-on-surface-variant'
                         }`}
                       >
                         {service.index}
                       </span>
-                      <span className="font-label text-[13px] font-semibold">{service.title}</span>
+                      <span className="font-label text-[14px] font-semibold">{service.title}</span>
                     </button>
                   );
                 })}
@@ -205,7 +205,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               <div>
                 <label
                   htmlFor="bp-budget"
-                  className="block font-label text-[13px] font-semibold text-on-surface mb-1.5"
+                  className="block font-label text-[14px] font-semibold text-on-surface mb-2"
                 >
                   2. Anticipated investment
                 </label>
@@ -213,7 +213,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                   id="bp-budget"
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface border border-outline font-body text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                  className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface focus:outline-none focus:border-primary"
                 >
                   {BUDGET_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -226,7 +226,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               <div>
                 <label
                   htmlFor="bp-timeline"
-                  className="block font-label text-[13px] font-semibold text-on-surface mb-1.5"
+                  className="block font-label text-[14px] font-semibold text-on-surface mb-2"
                 >
                   3. Target kickoff
                 </label>
@@ -234,7 +234,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                   id="bp-timeline"
                   value={timeline}
                   onChange={(e) => setTimeline(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface border border-outline font-body text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                  className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface focus:outline-none focus:border-primary"
                 >
                   {TIMELINE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -249,7 +249,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               <div>
                 <label
                   htmlFor="bp-name"
-                  className="block font-label text-[13px] font-semibold text-on-surface mb-1.5"
+                  className="block font-label text-[14px] font-semibold text-on-surface mb-2"
                 >
                   Full name <span className="text-error">*</span>
                 </label>
@@ -260,14 +260,14 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface border border-outline font-body text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                  className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="bp-email"
-                  className="block font-label text-[13px] font-semibold text-on-surface mb-1.5"
+                  className="block font-label text-[14px] font-semibold text-on-surface mb-2"
                 >
                   Work email <span className="text-error">*</span>
                 </label>
@@ -278,7 +278,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alex@company.com"
-                  className="w-full px-4 py-2.5 rounded-xl bg-surface border border-outline font-body text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                  className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
                 />
               </div>
             </div>
@@ -286,7 +286,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
             <div>
               <label
                 htmlFor="bp-company"
-                className="block font-label text-[13px] font-semibold text-on-surface mb-1.5"
+                className="block font-label text-[14px] font-semibold text-on-surface mb-2"
               >
                 Company or product name
               </label>
@@ -296,14 +296,14 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder="Northstar Logistics"
-                className="w-full px-4 py-2.5 rounded-xl bg-surface border border-outline font-body text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
               <label
                 htmlFor="bp-summary"
-                className="block font-label text-[13px] font-semibold text-on-surface mb-1.5"
+                className="block font-label text-[14px] font-semibold text-on-surface mb-2"
               >
                 What are you looking to build or improve? <span className="text-error">*</span>
               </label>
@@ -314,26 +314,26 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
                 placeholder="Describe your users, core workflow, or the manual bottlenecks you want to eliminate..."
-                className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
               />
             </div>
 
             {errorMsg && (
               <div
                 role="alert"
-                className="px-4 py-3 rounded-xl bg-error-container text-on-error-container font-body text-[13px] font-medium"
+                className="px-4 py-3 rounded-xl bg-error-container text-on-error-container font-body text-[14px] font-medium"
               >
                 {errorMsg}
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-              <span className="font-body text-[12px] text-on-surface-variant">
+              <span className="font-body text-[13px] text-on-surface-variant">
                 Direct reply from a senior studio lead within 2 business days.
               </span>
               <button
                 type="submit"
-                className="px-8 py-3 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-8 py-3.5 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Submit Project Blueprint →
               </button>

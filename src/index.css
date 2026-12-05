@@ -69,6 +69,70 @@
   }
 }
 
+@layer utilities {
+  .text-outline-green {
+    color: transparent;
+    -webkit-text-stroke: 2px #1F8669;
+    paint-order: stroke fill;
+  }
+
+  @media (min-width: 768px) {
+    .text-outline-green {
+      -webkit-text-stroke: 3px #1F8669;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .text-outline-green {
+      -webkit-text-stroke: 3.5px #1F8669;
+    }
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .animate-marquee-rtl {
+    display: flex;
+    width: max-content;
+    animation: marquee-rtl 28s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-rtl:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-cta-breathe {
+    animation: cta-breathe 2.6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-cta-breathe:hover {
+    animation-play-state: paused;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cta-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
