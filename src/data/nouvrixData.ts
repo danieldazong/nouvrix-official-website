@@ -12,6 +12,7 @@ export type PageRoute =
   | 'contact'
   | 'privacy'
   | 'terms'
+  | 'not-found'
   | `service:${string}`;
 
 export interface ServiceItem {

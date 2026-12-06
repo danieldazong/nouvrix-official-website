@@ -1,4 +1,5 @@
 import type { PageRoute } from '../data/nouvrixData';
+import { RouteLink } from './RouteLink';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -10,9 +11,9 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-14 border-b border-dark-border">
           <div className="md:col-span-4 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
+            <RouteLink
+              route="home"
+              onNavigate={onNavigate}
               className="inline-flex items-center gap-3 font-headline text-[22px] font-bold text-on-dark-section w-fit hover:text-accent transition-colors cursor-pointer"
             >
               <img
@@ -22,7 +23,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="w-9 h-9 rounded-full object-cover ring-1 ring-dark-border shrink-0"
               />
               <span>Nouvrix</span>
-            </button>
+            </RouteLink>
             <p className="font-body text-[15px] leading-[24px] text-dark-section-muted max-w-sm">
               Software development and AI solutions studio building custom applications for businesses and operating independent software products.
             </p>
@@ -38,102 +39,102 @@ export function Footer({ onNavigate }: FooterProps) {
             <span className="font-label text-[12px] font-semibold tracking-[0.1em] text-dark-section-muted uppercase mb-1">
               Explore
             </span>
-            <button
-              type="button"
-              onClick={() => onNavigate('services')}
+            <RouteLink
+              route="services"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Services
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('work')}
+            </RouteLink>
+            <RouteLink
+              route="work"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Our Work
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('products')}
+            </RouteLink>
+            <RouteLink
+              route="products"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Our Products
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('pricing')}
+            </RouteLink>
+            <RouteLink
+              route="pricing"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Pricing
-            </button>
+            </RouteLink>
           </div>
 
           <div className="md:col-span-3 flex flex-col gap-2.5 text-[14px] md:text-[15px]">
             <span className="font-label text-[12px] font-semibold tracking-[0.1em] text-dark-section-muted uppercase mb-1">
               Company
             </span>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
+            <RouteLink
+              route="about"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               About
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('partnerships')}
+            </RouteLink>
+            <RouteLink
+              route="partnerships"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Agency Partnerships
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('careers')}
+            </RouteLink>
+            <RouteLink
+              route="careers"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Careers &amp; Partnerships
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('insights')}
+            </RouteLink>
+            <RouteLink
+              route="insights"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Insights
-            </button>
+            </RouteLink>
           </div>
 
           <div className="md:col-span-3 flex flex-col gap-2.5 text-[14px] md:text-[15px]">
             <span className="font-label text-[12px] font-semibold tracking-[0.1em] text-dark-section-muted uppercase mb-1">
               Get Started
             </span>
-            <button
-              type="button"
-              onClick={() => onNavigate('start-project')}
+            <RouteLink
+              route="start-project"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Start a Project
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            </RouteLink>
+            <RouteLink
+              route="contact"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Contact
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('privacy')}
+            </RouteLink>
+            <RouteLink
+              route="privacy"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Privacy
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('terms')}
+            </RouteLink>
+            <RouteLink
+              route="terms"
+              onNavigate={onNavigate}
               className="text-left text-on-dark-section hover:text-accent transition-colors cursor-pointer w-fit"
             >
               Terms
-            </button>
+            </RouteLink>
           </div>
         </div>
 

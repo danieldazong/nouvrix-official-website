@@ -4,9 +4,20 @@
   "installCommand": "npm install --no-audit --no-fund --include=optional",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|src/assets/|favicon\\.ico).*)",
+      "source": "/(services|products|pricing|about|start-project|work|partnerships|careers|insights|contact|privacy|terms)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/services/(websites|web-applications|mobile-apps|saas-mvp|ai-applications|automation-integrations)",
       "destination": "/index.html"
     }
   ]
