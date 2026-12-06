@@ -29,6 +29,8 @@ export interface StartProjectPayload {
   email?: unknown;
   company?: unknown;
   summary?: unknown;
+  // General inquiry (Contact page) message body
+  message?: unknown;
   website?: unknown; // honeypot field
 }
 
@@ -85,7 +87,11 @@ const VALID_BUDGET_PREF_IDS = new Set<string>(
   NOUVRIX_PRICING_CONFIG.budgetPreferences.map((b) => b.id)
 );
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const GENERAL_INQUIRY_TYPE = 'general_inquiry';
+
+// Rejects characters that could alter an address header (angle brackets, quotes, commas, etc.).
+const EMAIL_REGEX = /^[^\s@<>",;()[\]\\]+@[^\s@<>",;()[\]\\]+\.[^\s@<>",;()[\]\\]+$/;
+
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX_REQUESTS = 8;
 
@@ -138,6 +144,9 @@ export interface NormalizedEmailBrief {
   rows: Array<{ label: string; value: string; accent?: boolean }>;
   summary: string;
   submittedAt: string;
+  /** 'general_inquiry' is notification-only: nothing is emailed to the submitter. */
+  kind?: 'project' | 'general_inquiry';
+  messageLabel?: string;
 }
 
 function buildConfirmationEmailHtml(brief: NormalizedEmailBrief): string {
@@ -218,7 +227,7 @@ function buildStudioCopyEmailHtml(brief: NormalizedEmailBrief): string {
   const safeName = escapeHtml(brief.name);
   const safeEmail = escapeHtml(brief.email);
   const safeRef = escapeHtml(brief.referenceId);
-  const safeCompany = escapeHtml(brief.company || 'Independent / Founder');
+  const safeCompany = escapeHtml(brief.company || (brief.kind === 'general_inquiry' ? 'Contact form' : 'Independent / Founder'));
   const safeSummary = escapeHtml(brief.summary).replace(/\n/g, '<br />');
   const safeDate = escapeHtml(brief.submittedAt);
   const safeHeading = escapeHtml(brief.headingLabel);
@@ -273,7 +282,7 @@ function buildStudioCopyEmailHtml(brief: NormalizedEmailBrief): string {
 
                 <div style="padding:20px;background-color:#F5F5F4;border:1px solid #E6E6E4;border-radius:14px;">
                   <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#666666;margin-bottom:8px;">
-                    Project Description
+                    ${escapeHtml(brief.messageLabel || 'Project Description')}
                   </div>
                   <div style="font-size:15px;line-height:1.6;color:#101010;">
                     ${safeSummary}
@@ -300,6 +309,7 @@ interface EmailMessage {
 async function sendViaResend(apiKey: string, from: string, message: EmailMessage): Promise<void> {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    signal: AbortSignal.timeout(10_000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
@@ -385,7 +395,9 @@ export function validateAndBuildBrief(
   const rawName = typeof payload.name === 'string' ? stripHeaderControlChars(payload.name) : '';
   const rawEmail = typeof payload.email === 'string' ? stripHeaderControlChars(payload.email).toLowerCase() : '';
   const rawCompany = typeof payload.company === 'string' ? stripHeaderControlChars(payload.company) : '';
-  const rawSummary = typeof payload.summary === 'string' ? payload.summary.trim() : '';
+  const isGeneralInquiry = payload.submissionType === GENERAL_INQUIRY_TYPE;
+  const rawBody = isGeneralInquiry ? payload.message : payload.summary;
+  const rawSummary = typeof rawBody === 'string' ? rawBody.trim() : '';
 
   if (!rawName || rawName.length > 120) {
     return { ok: false, status: 400, error: 'Please enter your name (up to 120 characters).' };
@@ -397,6 +409,32 @@ export function validateAndBuildBrief(
 
   if (rawCompany.length > 140) {
     return { ok: false, status: 400, error: 'Company name must be 140 characters or fewer.' };
+  }
+
+  if (isGeneralInquiry) {
+    if (rawSummary.length < 10 || rawSummary.length > 5000) {
+      return {
+        ok: false,
+        status: 400,
+        error: 'Please include a brief message (10 to 5,000 characters).',
+      };
+    }
+    return {
+      ok: true,
+      brief: {
+        kind: 'general_inquiry',
+        headingLabel: 'GENERAL INQUIRY',
+        messageLabel: 'Message',
+        subjectLabel: 'Contact form',
+        referenceId: `NVX-${Math.floor(100000 + Math.random() * 900000)}`,
+        name: rawName,
+        email: rawEmail,
+        company: rawCompany,
+        submittedAt: new Date().toISOString(),
+        summary: rawSummary,
+        rows: [{ label: 'Inquiry Type', value: 'General inquiry (Contact page)' }],
+      },
+    };
   }
 
   if (rawSummary.length < 15 || rawSummary.length > 5000) {
@@ -595,11 +633,22 @@ export async function processStartProjectSubmission(
     `Email: ${brief.email}`,
     formattedRowsText,
     '',
-    'Project Description:',
+    `${brief.messageLabel || 'Project Description'}:`,
     brief.summary,
   ].join('\n');
 
-  const messages: EmailMessage[] = [
+  const studioMessage: EmailMessage = {
+    to: studioRecipient,
+    // Bare validated address only: the submitted name never enters a header.
+    replyTo: brief.email,
+    subject: `${brief.headingLabel} (${brief.referenceId}): ${brief.name} — ${brief.subjectLabel}`,
+    html: buildStudioCopyEmailHtml(brief),
+    text: studioCopyText,
+  };
+
+  // General inquiries only notify the studio. We never send mail to an
+  // arbitrary, user-supplied address for this submission type.
+  const messages: EmailMessage[] = brief.kind === 'general_inquiry' ? [studioMessage] : [
     {
       to: brief.email,
       replyTo: studioRecipient,
@@ -607,13 +656,7 @@ export async function processStartProjectSubmission(
       html: buildConfirmationEmailHtml(brief),
       text: confirmationText,
     },
-    {
-      to: studioRecipient,
-      replyTo: `${brief.name} <${brief.email}>`,
-      subject: `${brief.headingLabel} (${brief.referenceId}): ${brief.name} — ${brief.subjectLabel}`,
-      html: buildStudioCopyEmailHtml(brief),
-      text: studioCopyText,
-    },
+    studioMessage,
   ];
 
   try {
@@ -635,7 +678,10 @@ export async function processStartProjectSubmission(
       body: {
         ok: true,
         referenceId: brief.referenceId,
-        message: 'Confirmation email sent to submitter and copy delivered to daniel@nouvrix.com.',
+        message:
+          brief.kind === 'general_inquiry'
+            ? 'Your message was delivered to the Nouvrix team.'
+            : 'Confirmation email sent to submitter and copy delivered to daniel@nouvrix.com.',
       },
     };
   } catch (err) {

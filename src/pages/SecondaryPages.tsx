@@ -356,9 +356,12 @@ export function ContactPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     if (!name.trim()) {
       setError('Please enter your name.');
       return;
@@ -372,7 +375,41 @@ export function ContactPage() {
       return;
     }
     setError(null);
-    setSent(true);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/start-project', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          submissionType: 'general_inquiry',
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website: honeypot,
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      // Success is shown only when the server explicitly confirms handling.
+      if (!response.ok || data?.ok !== true) {
+        setError(
+          data?.error ||
+            'We could not send your message right now. Please email hello@nouvrix.com directly.'
+        );
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError(
+        'Network error while sending your message. Please try again or email hello@nouvrix.com directly.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -460,6 +497,18 @@ export function ContactPage() {
                   className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px]"
                 />
               </div>
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="c-website">Website</label>
+                <input
+                  id="c-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               {error && (
                 <div role="alert" className="px-4 py-3 rounded-xl bg-error-container text-on-error-container text-[14px]">
                   {error}
@@ -467,9 +516,10 @@ export function ContactPage() {
               )}
               <button
                 type="submit"
-                className="w-fit px-8 py-3.5 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[14px] font-semibold transition-colors cursor-pointer"
+                disabled={submitting}
+                className="w-fit px-8 py-3.5 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[14px] font-semibold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Message →
+                {submitting ? 'Sending…' : 'Send Message →'}
               </button>
             </form>
           )}
