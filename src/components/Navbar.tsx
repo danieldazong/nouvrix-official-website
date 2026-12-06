@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { PageRoute } from '../data/nouvrixData';
+import { RouteLink } from './RouteLink';
 
 interface NavbarProps {
   currentRoute: PageRoute;
@@ -25,17 +26,13 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
     return currentRoute === itemRoute;
   };
 
-  const handleNavClick = (route: PageRoute) => {
-    setMobileMenuOpen(false);
-    onNavigate(route);
-  };
-
   return (
     <header className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-2 pointer-events-none">
       <div className="pointer-events-auto max-w-7xl mx-auto px-5 md:px-7 h-16 md:h-[68px] rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-4 md:gap-8">
-        <button
-          type="button"
-          onClick={() => handleNavClick('home')}
+        <RouteLink
+          route="home"
+          onNavigate={onNavigate}
+          onClick={() => setMobileMenuOpen(false)}
           className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full whitespace-nowrap shrink-0 cursor-pointer"
         >
           <img
@@ -46,16 +43,17 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <span className="font-headline text-[18px] font-bold text-on-surface tracking-tight">
             Nouvrix
           </span>
-        </button>
+        </RouteLink>
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(item.route);
             return (
-              <button
+              <RouteLink
                 key={item.route}
-                type="button"
-                onClick={() => handleNavClick(item.route)}
+                route={item.route}
+                onNavigate={onNavigate}
+                onClick={() => setMobileMenuOpen(false)}
                 aria-current={active ? 'page' : undefined}
                 className={`font-label text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   active
@@ -64,19 +62,20 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 }`}
               >
                 {item.label}
-              </button>
+              </RouteLink>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleNavClick('start-project')}
+          <RouteLink
+            route="start-project"
+            onNavigate={onNavigate}
+            onClick={() => setMobileMenuOpen(false)}
             className="inline-flex items-center justify-center px-5 md:px-6 py-2.5 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[14px] md:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Start a Project
-          </button>
+          </RouteLink>
 
           <button
             type="button"
@@ -95,10 +94,11 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(item.route);
             return (
-              <button
+              <RouteLink
                 key={item.route}
-                type="button"
-                onClick={() => handleNavClick(item.route)}
+                route={item.route}
+                onNavigate={onNavigate}
+                onClick={() => setMobileMenuOpen(false)}
                 aria-current={active ? 'page' : undefined}
                 className={`w-full text-left px-4 py-2.5 rounded-xl font-label text-[14px] font-medium transition-colors cursor-pointer ${
                   active
@@ -107,7 +107,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 }`}
               >
                 {item.label}
-              </button>
+              </RouteLink>
             );
           })}
         </div>

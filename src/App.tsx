@@ -4,7 +4,8 @@
  */
 
 import { useEffect, useState } from 'react';
-import { SERVICES, type PageRoute } from './data/nouvrixData';
+import { Navigate, useLocation, useNavigate, useNavigationType } from 'react-router';
+import type { PageRoute } from './data/nouvrixData';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ServicesOverviewPage } from './pages/ServicesOverviewPage';
@@ -14,6 +15,7 @@ import { ProductsPage } from './pages/ProductsPage';
 import { PricingPage } from './pages/PricingPage';
 import { AboutPage } from './pages/AboutPage';
 import { StartProjectPage } from './pages/StartProjectPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import {
   CareersPage,
   ContactPage,
@@ -22,90 +24,41 @@ import {
   PartnershipsPage,
   WorkPage,
 } from './pages/SecondaryPages';
-
-function parseHashRoute(): PageRoute {
-  const hash = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!hash) return 'home';
-  if (hash.startsWith('service/')) {
-    const slug = hash.slice('service/'.length);
-    if (SERVICES.some((s) => s.slug === slug)) {
-      return `service:${slug}`;
-    }
-  }
-  const validRoutes: PageRoute[] = [
-    'services',
-    'home',
-    'products',
-    'pricing',
-    'about',
-    'start-project',
-    'work',
-    'partnerships',
-    'careers',
-    'insights',
-    'contact',
-    'privacy',
-    'terms',
-  ];
-  return validRoutes.includes(hash as PageRoute) ? (hash as PageRoute) : 'home';
-}
-
-function getPageTitle(route: PageRoute): string {
-  if (route.startsWith('service:')) {
-    const slug = route.slice('service:'.length);
-    const service = SERVICES.find((s) => s.slug === slug);
-    return service ? `${service.title} | Nouvrix` : 'Services | Nouvrix';
-  }
-  switch (route) {
-    case 'services':
-      return 'Services | Nouvrix — Software Built Around Your Vision';
-    case 'home':
-      return 'Nouvrix — Software Product Studio';
-    case 'products':
-      return 'Our Products | Nouvrix';
-    case 'pricing':
-      return 'Pricing | Nouvrix';
-    case 'about':
-      return 'About | Nouvrix';
-    case 'start-project':
-      return 'Start a Project | Nouvrix';
-    case 'work':
-      return 'Our Work | Nouvrix';
-    case 'partnerships':
-      return 'Agency Partnerships | Nouvrix';
-    case 'careers':
-      return 'Careers & Partnerships | Nouvrix';
-    case 'insights':
-      return 'Insights | Nouvrix';
-    case 'contact':
-      return 'Contact | Nouvrix';
-    case 'privacy':
-      return 'Privacy Policy | Nouvrix';
-    case 'terms':
-      return 'Terms of Engagement | Nouvrix';
-    default:
-      return 'Nouvrix — Software Product Studio';
-  }
-}
+import { isServiceSlug, legacyHashToPath, pathToRoute, routeToPath } from './routes';
+import { applyRouteHead } from './seo';
 
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>(() => parseHashRoute());
+  const location = useLocation();
+  const navigate = useNavigate();
+  const navigationType = useNavigationType();
+
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
   const [prefilledSummary, setPrefilledSummary] = useState<string | undefined>(undefined);
   const [prefilledBudget, setPrefilledBudget] = useState<string | undefined>(undefined);
   const [startProjectKey, setStartProjectKey] = useState<number>(0);
 
-  useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHashRoute());
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  // Bookmarks from the old hash router (`/#/services`) and the old `/home` path
+  // are redirected to their clean URL, keeping any query parameters.
+  const legacyTarget =
+    legacyHashToPath(location.hash, location.search) ??
+    (location.pathname.replace(/\/+$/, '') === '/home' ? `/${location.search}` : null);
+
+  const route = pathToRoute(location.pathname);
 
   useEffect(() => {
-    document.title = getPageTitle(route);
-  }, [route]);
+    if (legacyTarget) return;
+    applyRouteHead(route);
+  }, [route, legacyTarget]);
+
+  // Scroll to the top on forward navigation. Back/forward keep the browser's own behaviour.
+  useEffect(() => {
+    if (legacyTarget || navigationType === 'POP') return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.key, legacyTarget, navigationType]);
+
+  if (legacyTarget) {
+    return <Navigate to={legacyTarget} replace />;
+  }
 
   const handleNavigate = (
     nextRoute: PageRoute,
@@ -125,14 +78,7 @@ export default function App() {
     } else if (preselectServiceSlug) {
       setPreselectedService(preselectServiceSlug);
     }
-    const targetHash = nextRoute.startsWith('service:')
-      ? `#/service/${nextRoute.slice('service:'.length)}`
-      : `#/${nextRoute}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    }
-    setRoute(nextRoute);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    navigate(routeToPath(nextRoute, preselectServiceSlug));
   };
 
   const renderMainContent = () => {
@@ -152,16 +98,18 @@ export default function App() {
         return <PricingPage onNavigate={handleNavigate} />;
       case 'about':
         return <AboutPage onNavigate={handleNavigate} />;
-      case 'start-project':
+      case 'start-project': {
+        const queryService = new URLSearchParams(location.search).get('service');
         return (
           <StartProjectPage
             key={startProjectKey}
-            initialServiceSlug={preselectedService}
+            initialServiceSlug={isServiceSlug(queryService) ? queryService : preselectedService}
             initialBudget={prefilledBudget}
             initialSummary={prefilledSummary}
             onNavigate={handleNavigate}
           />
         );
+      }
       case 'work':
         return <WorkPage onNavigate={handleNavigate} />;
       case 'partnerships':
@@ -177,7 +125,7 @@ export default function App() {
       case 'terms':
         return <LegalPage mode="terms" onNavigate={handleNavigate} />;
       default:
-        return <ServicesOverviewPage onNavigate={handleNavigate} />;
+        return <NotFoundPage />;
     }
   };
 

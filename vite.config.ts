@@ -27,6 +27,21 @@ export default defineConfig(() => {
           }
         },
       },
+      // Vercel serves /404.html with a real 404 status for any URL that is not an
+      // explicit route in vercel.json. The SPA shell renders the in-app 404 page.
+      {
+        name: 'spa-404-fallback',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const indexHtml = path.resolve(__dirname, 'dist/index.html');
+          if (fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, path.resolve(__dirname, 'dist/404.html'));
+          }
+        },
+      },
     ],
     resolve: {
       alias: {
