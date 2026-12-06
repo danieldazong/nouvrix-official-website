@@ -83,10 +83,8 @@ export function PricingPage(_props: PricingPageProps) {
     }
   }
 
-  const toggleProjectType = (id: ProjectTypeId) => {
-    setSelectedProjectIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const selectProjectType = (id: ProjectTypeId) => {
+    setSelectedProjectIds([id]);
     setSubmitSuccess(null);
   };
 
@@ -221,7 +219,7 @@ export function PricingPage(_props: PricingPageProps) {
                 01 · PROJECT TYPE
               </span>
               <span className="font-body text-[14px] text-on-surface-variant">
-                Select all that apply
+                Select one
               </span>
             </div>
 
@@ -237,7 +235,7 @@ export function PricingPage(_props: PricingPageProps) {
                     key={option.id}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => toggleProjectType(option.id)}
+                    onClick={() => selectProjectType(option.id)}
                     className={`text-left p-5 rounded-2xl flex items-center gap-4 transition-colors cursor-pointer ${
                       selected
                         ? 'border-2 border-primary bg-surface-container-low/70'
@@ -267,14 +265,6 @@ export function PricingPage(_props: PricingPageProps) {
                 );
               })}
             </div>
-
-            {estimate.selectedProjects.length >= 2 && (
-              <p className="font-body text-[13px] text-on-surface-variant bg-surface-container-low border border-outline/80 rounded-xl px-4 py-3">
-                {estimate.customReason === 'multi-project-custom'
-                  ? 'Combining multiple distinct platforms requires an architecture review to avoid under- or over-estimating shared systems. You can still submit your full scope below.'
-                  : `Primary scope: ${estimate.primaryProject?.title}, with ${estimate.extensionProject?.title} modeled as an integrated extension.`}
-              </p>
-            )}
           </div>
 
           {/* 02 · SCOPE & DEPTH */}
