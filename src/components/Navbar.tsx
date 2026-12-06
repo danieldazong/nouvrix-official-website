@@ -73,7 +73,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleNavClick('start-project')}
-            className="inline-flex items-center justify-center px-5 md:px-6 py-2.5 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[13px] md:text-[14px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center justify-center px-5 md:px-6 py-2.5 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[14px] md:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Start a Project
           </button>
