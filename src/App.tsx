@@ -91,6 +91,9 @@ function getPageTitle(route: PageRoute): string {
 export default function App() {
   const [route, setRoute] = useState<PageRoute>(() => parseHashRoute());
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
+  const [prefilledSummary, setPrefilledSummary] = useState<string | undefined>(undefined);
+  const [prefilledBudget, setPrefilledBudget] = useState<string | undefined>(undefined);
+  const [startProjectKey, setStartProjectKey] = useState<number>(0);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -104,8 +107,22 @@ export default function App() {
     document.title = getPageTitle(route);
   }, [route]);
 
-  const handleNavigate = (nextRoute: PageRoute, preselectServiceSlug?: string) => {
-    if (preselectServiceSlug) {
+  const handleNavigate = (
+    nextRoute: PageRoute,
+    preselectServiceSlug?: string,
+    prefill?: { summary?: string; budget?: string }
+  ) => {
+    if (nextRoute === 'start-project') {
+      setStartProjectKey((prev) => prev + 1);
+      setPreselectedService(preselectServiceSlug);
+      if (prefill) {
+        setPrefilledSummary(prefill.summary);
+        setPrefilledBudget(prefill.budget);
+      } else {
+        setPrefilledSummary(undefined);
+        setPrefilledBudget(undefined);
+      }
+    } else if (preselectServiceSlug) {
       setPreselectedService(preselectServiceSlug);
     }
     const targetHash = nextRoute.startsWith('service:')
@@ -138,7 +155,10 @@ export default function App() {
       case 'start-project':
         return (
           <StartProjectPage
+            key={startProjectKey}
             initialServiceSlug={preselectedService}
+            initialBudget={prefilledBudget}
+            initialSummary={prefilledSummary}
             onNavigate={handleNavigate}
           />
         );

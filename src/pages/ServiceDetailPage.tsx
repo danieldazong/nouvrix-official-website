@@ -43,7 +43,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
                   <span className="block font-label text-[13px] text-on-surface-variant">
                     Typical Timeline
                   </span>
-                  <span className="font-mono text-[18px] font-semibold text-on-surface tabular-nums">
+                  <span className="font-headline text-[19px] font-bold text-on-surface tabular-nums">
                     {service.timeline}
                   </span>
                 </div>
@@ -51,7 +51,7 @@ export function ServiceDetailPage({ slug, onNavigate }: ServiceDetailPageProps) 
                   <span className="block font-label text-[13px] text-on-surface-variant">
                     Starting Engagement
                   </span>
-                  <span className="font-mono text-[18px] font-semibold text-on-surface tabular-nums">
+                  <span className="font-headline text-[19px] font-bold text-on-surface tabular-nums">
                     {service.startingPrice}
                   </span>
                 </div>

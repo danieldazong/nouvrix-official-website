@@ -4,6 +4,8 @@ import { SERVICES, type PageRoute } from '../data/nouvrixData';
 
 interface StartProjectPageProps {
   initialServiceSlug?: string;
+  initialBudget?: string;
+  initialSummary?: string;
   onNavigate: (route: PageRoute) => void;
 }
 
@@ -21,25 +23,37 @@ const TIMELINE_OPTIONS = [
   '3+ months / Flexible',
 ];
 
-export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjectPageProps) {
+export function StartProjectPage({
+  initialServiceSlug,
+  initialBudget,
+  initialSummary,
+  onNavigate,
+}: StartProjectPageProps) {
   const [selectedService, setSelectedService] = useState<string>(
     initialServiceSlug && SERVICES.some((s) => s.slug === initialServiceSlug)
       ? initialServiceSlug
       : SERVICES[0].slug
   );
-  const [budget, setBudget] = useState<string>(BUDGET_OPTIONS[1]);
+  const [budget, setBudget] = useState<string>(
+    initialBudget && BUDGET_OPTIONS.includes(initialBudget) ? initialBudget : BUDGET_OPTIONS[1]
+  );
   const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [summary, setSummary] = useState('');
+  const [summary, setSummary] = useState(initialSummary ?? '');
+  const [websiteHoneypot, setWebsiteHoneypot] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const selectedServiceObj = SERVICES.find((s) => s.slug === selectedService) ?? SERVICES[0];
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedSummary = summary.trim();
@@ -58,7 +72,49 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
     }
 
     setErrorMsg(null);
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/start-project', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          selectedService,
+          budget,
+          timeline,
+          name: trimmedName,
+          email: trimmedEmail,
+          company: company.trim(),
+          summary: trimmedSummary,
+          website: websiteHoneypot,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceId?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setErrorMsg(
+          data.error ||
+            'Unable to send your project blueprint right now. Please try again or email hello@nouvrix.com.'
+        );
+        return;
+      }
+
+      setReferenceId(data.referenceId ?? null);
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        'Network error while sending your project blueprint. Please check your connection and try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -70,14 +126,15 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             </div>
             <span className="font-mono text-[12px] text-accent uppercase tracking-[0.12em]">
-              Blueprint Received
+              Blueprint Received{referenceId ? ` · ${referenceId}` : ''}
             </span>
             <h1 className="font-display text-[34px] md:text-[40px] font-bold leading-[1.12] tracking-[-0.8px]">
               Thanks, {name.trim()}. Your project brief is ready for review.
             </h1>
             <p className="font-body text-[16px] leading-[1.6] text-dark-section-muted">
-              A senior partner at Nouvrix will review your goals and reply to{' '}
-              <span className="text-on-dark-section font-medium">{email.trim()}</span> within 1–2 business days with recommended architecture notes and scheduling options.
+              A confirmation email has been sent to{' '}
+              <span className="text-on-dark-section font-medium">{email.trim()}</span>, and a copy of your brief has been delivered to{' '}
+              <span className="text-on-dark-section font-medium">daniel@nouvrix.com</span>. A senior partner will reply within 1–2 business days with recommended architecture notes and scheduling options.
             </p>
 
             <div className="rounded-2xl bg-near-black border border-dark-border p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
@@ -87,7 +144,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               </div>
               <div>
                 <span className="block text-dark-section-muted">Estimated Budget</span>
-                <span className="font-mono text-accent tabular-nums">{budget}</span>
+                <span className="font-headline font-semibold text-accent tabular-nums">{budget}</span>
               </div>
               <div>
                 <span className="block text-dark-section-muted">Target Start</span>
@@ -157,7 +214,7 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               <p className="font-body text-[15px] leading-[1.55] text-dark-section-muted">
                 {selectedServiceObj.leadOutcome}
               </p>
-              <div className="pt-3 border-t border-dark-border flex items-center justify-between font-mono text-[13px] tabular-nums">
+              <div className="pt-3 border-t border-dark-border flex items-center justify-between font-label text-[13px] font-semibold tabular-nums">
                 <span className="text-dark-section-muted">{selectedServiceObj.timeline}</span>
                 <span className="text-accent">From {selectedServiceObj.startingPrice}</span>
               </div>
@@ -318,6 +375,19 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               />
             </div>
 
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="bp-website">Website</label>
+              <input
+                id="bp-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={websiteHoneypot}
+                onChange={(e) => setWebsiteHoneypot(e.target.value)}
+              />
+            </div>
+
             {errorMsg && (
               <div
                 role="alert"
@@ -333,9 +403,10 @@ export function StartProjectPage({ initialServiceSlug, onNavigate }: StartProjec
               </span>
               <button
                 type="submit"
-                className="px-8 py-3.5 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                disabled={isSubmitting}
+                className="px-8 py-3.5 rounded-full bg-primary text-on-primary hover:bg-dark-section disabled:opacity-60 disabled:cursor-not-allowed font-label text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Submit Project Blueprint →
+                {isSubmitting ? 'Sending Blueprint...' : 'Submit Project Blueprint →'}
               </button>
             </div>
           </form>

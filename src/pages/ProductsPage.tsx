@@ -101,7 +101,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   >
                     {product.metrics.map((m) => (
                       <div key={m.label}>
-                        <div className="font-mono text-[17px] font-semibold tabular-nums">
+                        <div className="font-headline text-[18px] font-bold tabular-nums">
                           {m.value}
                         </div>
                         <div

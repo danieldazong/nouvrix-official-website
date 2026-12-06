@@ -39,11 +39,12 @@
   --color-error-container: #FFDAD6;
   --color-on-error-container: #410002;
 
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --spacing-gutter-xs: 4px;
@@ -62,6 +63,11 @@
     scroll-behavior: smooth;
     background-color: #FFFFFF;
     color: #101010;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4 {

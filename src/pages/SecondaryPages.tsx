@@ -390,7 +390,7 @@ export function ContactPage() {
           </p>
           <div className="pt-2">
             <span className="block font-label text-[13px] text-on-surface-variant">Direct Email</span>
-            <a href="mailto:hello@nouvrix.com" className="font-mono text-[16px] text-success hover:underline">
+            <a href="mailto:hello@nouvrix.com" className="font-body text-[16px] font-semibold text-success hover:underline">
               hello@nouvrix.com
             </a>
           </div>
