@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SERVICES, type PageRoute } from '../data/nouvrixData';
 import { ResilientImage } from '../components/ResilientImage';
+import { RouteLink } from '../components/RouteLink';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, preselectServiceSlug?: string) => void;
@@ -116,40 +117,40 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       {/* 1. Hero + Technologies Strip */}
-      <section className="bg-surface pt-20 md:pt-32 pb-20">
+      <section className="bg-surface pt-10 md:pt-14 lg:pt-16 pb-16 md:pb-20">
         <div className="max-w-7xl mx-auto px-6 md:px-10 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-surface-container-low border border-outline mb-9">
+          <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-surface-container-low border border-outline mb-6 md:mb-7">
             <span className="font-mono text-[11px] sm:text-[13px] font-semibold tracking-[0.14em] text-on-surface-variant uppercase">
               CUSTOM SOFTWARE · SAAS · AI SOLUTIONS
             </span>
           </div>
 
-          <h1 className="font-display text-[48px] sm:text-[72px] md:text-[92px] lg:text-[108px] xl:text-[116px] leading-[1.0] tracking-[-0.04em] font-extrabold text-on-surface text-balance max-w-6xl">
+          <h1 className="font-display text-[34px] sm:text-[42px] md:text-[50px] lg:text-[58px] xl:text-[62px] leading-[1.06] tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
             We <span className="text-success">Build</span> &amp; Grow Our Own{' '}
             <span className="text-success">Software</span>. We Can Build{' '}
             <span className="text-success">Yours</span>, Too.
           </h1>
 
-          <p className="font-body text-[19px] md:text-[23px] leading-[1.48] font-medium text-on-surface-variant max-w-3xl mt-8 text-pretty">
+          <p className="font-body text-[17px] md:text-[20px] leading-[1.5] font-medium text-on-surface-variant max-w-3xl mt-5 md:mt-6 text-pretty">
             We turn business challenges and ambitious ideas into thoughtfully designed, fully functioning software, from the first conversation to launch.
           </p>
 
-          <div className="mt-11 flex flex-col items-center gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('start-project')}
-              className="animate-cta-breathe inline-flex items-center gap-3.5 px-12 sm:px-14 py-5 sm:py-5.5 rounded-full bg-primary text-on-primary hover:bg-dark-section shadow-md font-headline text-[19px] sm:text-[21px] font-extrabold tracking-[-0.01em] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+          <div className="mt-7 md:mt-8 flex flex-col items-center gap-3.5">
+            <RouteLink
+              route="start-project"
+              onNavigate={onNavigate}
+              className="animate-cta-breathe inline-flex items-center gap-3.5 px-10 sm:px-14 py-4 sm:py-5 rounded-full bg-primary text-on-primary hover:bg-dark-section shadow-md font-headline text-[18px] sm:text-[21px] font-extrabold tracking-[-0.01em] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Start Your Project</span>
               <ArrowRight className="w-6 h-6 stroke-[2.5]" aria-hidden="true" />
-            </button>
+            </RouteLink>
             <span className="font-body text-[14px] md:text-[15px] font-medium text-on-surface-variant">
               Start with a project assessment. No development commitment required.
             </span>
           </div>
 
           {/* Technologies Strip */}
-          <div className="w-full mt-16 pt-11 border-t border-outline flex flex-col items-center gap-7">
+          <div className="w-full mt-12 md:mt-14 pt-9 md:pt-10 border-t border-outline flex flex-col items-center gap-6">
             <span className="font-mono text-[13px] sm:text-[14px] font-bold tracking-[0.16em] text-on-surface/80 uppercase">
               TECHNOLOGIES WE BUILD WITH
             </span>

@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { afterEach, describe, test } from 'node:test';
+import { JSDOM } from 'jsdom';
+
+const dom = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', {
+  url: 'https://nouvrix.test/',
+  pretendToBeVisual: true,
+});
+for (const key of [
+  'window', 'document', 'navigator', 'history', 'location', 'HTMLElement', 'Node', 'Event',
+  'MouseEvent', 'PopStateEvent', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame',
+]) {
+  Object.defineProperty(globalThis, key, {
+    value: (dom.window as unknown as Record<string, unknown>)[key],
+    configurable: true,
+    writable: true,
+  });
+}
+(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+(dom.window as unknown as { scrollTo: () => void }).scrollTo = () => {};
+
+const { act, createElement } = await import('react');
+const { createRoot } = await import('react-dom/client');
+const { BrowserRouter } = await import('react-router');
+const { default: App } = await import('../src/App.tsx');
+const win = dom.window;
+const doc = win.document;
+
+type Root = ReturnType<typeof createRoot>;
+let root: Root | null = null;
+async function mount(url = '/'): Promise<void> {
+  win.history.replaceState(null, '', url);
+  root = createRoot(doc.getElementById('root')!);
+  await act(async () => {
+    root!.render(createElement(BrowserRouter, null, createElement(App)));
+  });
+}
+afterEach(async () => {
+  if (root) {
+    const r = root;
+    root = null;
+    await act(async () => r.unmount());
+  }
+});
+
+const h1 = () => doc.querySelector('main h1')!;
+const heroCta = () =>
+  [...doc.querySelectorAll('main a, main button')].find((e) => /Start Your Project/.test(e.textContent ?? ''))!;
+
+/** Largest pixel size declared in a Tailwind class string such as `text-[34px] lg:text-[62px]`. */
+const maxDeclaredPx = (cls: string) =>
+  Math.max(...[...cls.matchAll(/text-\[(\d+)px\]/g)].map((m) => Number(m[1])));
+const minDeclaredPx = (cls: string) =>
+  Math.min(...[...cls.matchAll(/text-\[(\d+)px\]/g)].map((m) => Number(m[1])));
+
+describe('homepage hero', () => {
+  test('headline wording and green highlights are unchanged', async () => {
+    await mount();
+    assert.equal(h1().textContent, 'We Build & Grow Our Own Software. We Can Build Yours, Too.');
+    assert.deepEqual(
+      [...h1().querySelectorAll('span.text-success')].map((s) => s.textContent),
+      ['Build', 'Software', 'Yours']
+    );
+    assert.match(h1().className, /font-display/);
+    assert.match(h1().className, /text-balance/);
+  });
+
+  test('headline is no longer display-sized: mobile 32–38px, desktop 56–64px', async () => {
+    await mount();
+    const cls = h1().className;
+    assert.ok(minDeclaredPx(cls) >= 32 && minDeclaredPx(cls) <= 38, `mobile size ${minDeclaredPx(cls)}`);
+    assert.ok(maxDeclaredPx(cls) >= 56 && maxDeclaredPx(cls) <= 64, `desktop size ${maxDeclaredPx(cls)}`);
+    assert.doesNotMatch(cls, /text-\[(?:7\d|8\d|9\d|1\d\d)px\]/, 'oversized display type remains');
+  });
+
+  test('hero CTA is a real link to /start-project and sits right after the description', async () => {
+    await mount();
+    const cta = heroCta();
+    assert.equal(cta.tagName, 'A');
+    assert.equal(cta.getAttribute('href'), '/start-project');
+    const description = h1().nextElementSibling!;
+    assert.equal(description.tagName, 'P');
+    assert.ok(description.nextElementSibling!.contains(cta), 'CTA must directly follow the description');
+  });
+
+  test('hero CTA keeps its prominent styling', async () => {
+    await mount();
+    const cls = heroCta().className;
+    assert.match(cls, /bg-primary/);
+    assert.match(cls, /rounded-full/);
+    assert.match(cls, /font-extrabold/);
+    assert.match(cls, /whitespace-nowrap/);
+  });
+
+  test('clicking the hero CTA navigates to /start-project', async () => {
+    await mount();
+    await act(async () => {
+      heroCta().dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    });
+    assert.equal(win.location.pathname, '/start-project');
+    assert.equal(win.location.hash, '');
+    assert.equal(doc.querySelector('main h1')!.textContent, 'Project Scoping Blueprint');
+  });
+
+  test('the navbar "Start a Project" CTA is preserved', async () => {
+    await mount();
+    const navCta = [...doc.querySelectorAll('header a')].find((a) => /Start a Project/.test(a.textContent ?? ''))!;
+    assert.equal(navCta.getAttribute('href'), '/start-project');
+  });
+
+  test('vertical spacing around the hero was tightened', async () => {
+    await mount();
+    const section = h1().closest('section')!;
+    assert.doesNotMatch(section.className, /md:pt-32|(^|\s)pt-20(\s|$)/);
+    assert.match(section.className, /pt-10/);
+  });
+});
