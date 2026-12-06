@@ -193,18 +193,26 @@ export function StartProjectPage({
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            <span className="font-mono text-[12px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
-              Start a Project
-            </span>
-            <h1 className="font-display text-[38px] md:text-[50px] leading-[1.08] tracking-[-1.2px] font-bold text-on-surface">
-              Project Scoping Blueprint
-            </h1>
-            <p className="font-body text-[17px] md:text-[18px] leading-[1.6] text-on-surface-variant">
-              Share what you are building, where your current tools fall short, and your ideal timeline. We respond with concrete scoping questions and transparent cost bands.
-            </p>
+          {/*
+            Desktop: form on the left (7/12), intro + selected-focus overview on the right (5/12),
+            sticky while the form scrolls (only when the viewport is tall enough to show it all).
+            Below `lg` the wrapper uses `display: contents`, so its children join the grid and
+            `order` gives: intro, overview, form (the overview stays near the top instead of below a long form).
+          */}
+          <div className="contents lg:flex lg:flex-col lg:gap-5 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-start lg:top-28 lg:[@media(min-height:720px)]:sticky">
+            <div className="order-1 lg:order-none flex flex-col gap-5">
+              <span className="font-mono text-[12px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
+                Start a Project
+              </span>
+              <h1 className="font-display text-[38px] md:text-[50px] leading-[1.08] tracking-[-1.2px] font-bold text-on-surface">
+                Project Scoping Blueprint
+              </h1>
+              <p className="font-body text-[17px] md:text-[18px] leading-[1.6] text-on-surface-variant">
+                Share what you are building, where your current tools fall short, and your ideal timeline. We respond with concrete scoping questions and transparent cost bands.
+              </p>
+            </div>
 
-            <div className="p-7 rounded-2xl bg-dark-section text-on-dark-section border border-dark-border flex flex-col gap-3.5 mt-2">
+            <div className="order-2 lg:order-none p-7 rounded-2xl bg-dark-section text-on-dark-section border border-dark-border flex flex-col gap-3.5 lg:mt-2">
               <span className="font-mono text-[12px] text-accent uppercase tracking-[0.12em]">
                 Currently Selected Focus
               </span>
@@ -224,7 +232,7 @@ export function StartProjectPage({
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-7 p-7 sm:p-9 rounded-3xl bg-surface-container-low border border-outline flex flex-col gap-6"
+            className="order-3 lg:order-none lg:col-span-7 lg:col-start-1 lg:row-start-1 p-7 sm:p-9 rounded-3xl bg-surface-container-low border border-outline flex flex-col gap-6"
           >
             <div>
               <label className="block font-label text-[14px] font-semibold text-on-surface mb-3">
