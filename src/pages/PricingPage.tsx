@@ -267,14 +267,15 @@ function mapEstimateToBudgetOption(minEstimate: number, maxEstimate: number, sup
 }
 
 export function PricingPage({ onNavigate }: PricingPageProps) {
-  const [projectTypeId, setProjectTypeId] = useState<string>('web-applications');
+  const [selectedProjectIds, setSelectedProjectIds] = useState<string[]>(['web-applications']);
   const [scopeDepthId, setScopeDepthId] = useState<string>('focused-v1');
   const [selectedCapabilities, setSelectedCapabilities] = useState<string[]>([]);
   const [timelineId, setTimelineId] = useState<string>('standard');
   const [supportId, setSupportId] = useState<string>('launch-handoff');
 
-  const selectedProject =
-    PROJECT_TYPES.find((item) => item.id === projectTypeId) ?? PROJECT_TYPES[1];
+  const selectedProjects = PROJECT_TYPES.filter((item) =>
+    selectedProjectIds.includes(item.id)
+  );
   const selectedDepth =
     SCOPE_DEPTHS.find((item) => item.id === scopeDepthId) ?? SCOPE_DEPTHS[0];
   const selectedCapItems = CAPABILITIES.filter((cap) =>
@@ -285,6 +286,12 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   const selectedSupport =
     SUPPORT_OPTIONS.find((item) => item.id === supportId) ?? SUPPORT_OPTIONS[0];
 
+  const toggleProjectType = (id: string) => {
+    setSelectedProjectIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
   const toggleCapability = (id: string) => {
     setSelectedCapabilities((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -292,12 +299,24 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   };
 
   const handleReset = () => {
-    setProjectTypeId('web-applications');
+    setSelectedProjectIds(['web-applications']);
     setScopeDepthId('focused-v1');
     setSelectedCapabilities([]);
     setTimelineId('standard');
     setSupportId('launch-handoff');
   };
+
+  const hasSelectedProject = selectedProjects.length > 0;
+  const projectBaseMin = selectedProjects.reduce((sum, item) => sum + item.minCost, 0);
+  const projectBaseMax = selectedProjects.reduce((sum, item) => sum + item.maxCost, 0);
+  const projectBaseWeeksMin = hasSelectedProject
+    ? Math.max(...selectedProjects.map((item) => item.minWeeks)) +
+      (selectedProjects.length - 1) * 2
+    : 0;
+  const projectBaseWeeksMax = hasSelectedProject
+    ? Math.max(...selectedProjects.map((item) => item.maxWeeks)) +
+      (selectedProjects.length - 1) * 3
+    : 0;
 
   const capabilitiesMin = selectedCapItems.reduce((sum, cap) => sum + cap.minAdd, 0);
   const capabilitiesMax = selectedCapItems.reduce((sum, cap) => sum + cap.maxAdd, 0);
@@ -310,41 +329,51 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
     0
   );
 
-  const rawMin =
-    (selectedProject.minCost * selectedDepth.multiplier + capabilitiesMin) *
-      selectedTimeline.multiplier +
-    selectedSupport.minAdd;
-  const rawMax =
-    (selectedProject.maxCost * selectedDepth.multiplier + capabilitiesMax) *
-      selectedTimeline.multiplier +
-    selectedSupport.maxAdd;
+  const rawMin = hasSelectedProject
+    ? (projectBaseMin * selectedDepth.multiplier + capabilitiesMin) *
+        selectedTimeline.multiplier +
+      selectedSupport.minAdd
+    : 0;
+  const rawMax = hasSelectedProject
+    ? (projectBaseMax * selectedDepth.multiplier + capabilitiesMax) *
+        selectedTimeline.multiplier +
+      selectedSupport.maxAdd
+    : 0;
 
   const estimatedMin = roundTo500(rawMin);
   const estimatedMax = roundTo500(rawMax);
 
   const rawMinWeeks =
-    selectedProject.minWeeks +
+    projectBaseWeeksMin +
     selectedDepth.addWeeksMin +
     capabilitiesWeeksMin +
     selectedTimeline.weeksDelta;
   const rawMaxWeeks =
-    selectedProject.maxWeeks +
+    projectBaseWeeksMax +
     selectedDepth.addWeeksMax +
     capabilitiesWeeksMax +
     selectedTimeline.weeksDelta;
 
-  const estimatedMinWeeks = Math.max(2, rawMinWeeks);
-  const estimatedMaxWeeks = Math.max(estimatedMinWeeks + 2, rawMaxWeeks);
+  const estimatedMinWeeks = hasSelectedProject ? Math.max(2, rawMinWeeks) : 0;
+  const estimatedMaxWeeks = hasSelectedProject
+    ? Math.max(estimatedMinWeeks + 2, rawMaxWeeks)
+    : 0;
+
+  const selectedProjectHeading = hasSelectedProject
+    ? selectedProjects.map((item) => item.title).join(' + ')
+    : 'Select at least one project type';
 
   const handleStartWithScope = () => {
+    if (!hasSelectedProject) return;
+
     const capText =
       selectedCapItems.length > 0
         ? selectedCapItems.map((c) => c.title).join(', ')
         : 'Core scope only';
-    const summaryText = `Calculator Estimate: ${selectedProject.title} (${selectedDepth.title}), Capabilities: ${capText}, Delivery: ${selectedTimeline.shortLabel} (${estimatedMinWeeks}–${estimatedMaxWeeks} weeks), Post-Launch: ${selectedSupport.label}. Estimated range: $${estimatedMin.toLocaleString()} – $${estimatedMax.toLocaleString()}.`;
+    const summaryText = `Calculator Estimate: ${selectedProjectHeading} (${selectedDepth.title}), Capabilities: ${capText}, Delivery: ${selectedTimeline.shortLabel} (${estimatedMinWeeks}–${estimatedMaxWeeks} weeks), Post-Launch: ${selectedSupport.label}. Estimated range: $${estimatedMin.toLocaleString()} – $${estimatedMax.toLocaleString()}.`;
     const budgetOption = mapEstimateToBudgetOption(estimatedMin, estimatedMax, supportId);
 
-    onNavigate('start-project', selectedProject.serviceSlug, {
+    onNavigate('start-project', selectedProjects[0].serviceSlug, {
       summary: summaryText,
       budget: budgetOption,
     });
@@ -379,7 +408,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 01 · PROJECT TYPE
               </span>
               <span className="font-body text-[14px] text-on-surface-variant">
-                Select one
+                Select all that apply
               </span>
             </div>
 
@@ -389,24 +418,35 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {PROJECT_TYPES.map((option) => {
-                const selected = projectTypeId === option.id;
+                const selected = selectedProjectIds.includes(option.id);
                 return (
                   <button
                     key={option.id}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setProjectTypeId(option.id)}
-                    className={`text-left p-5 rounded-2xl transition-colors cursor-pointer ${
+                    onClick={() => toggleProjectType(option.id)}
+                    className={`text-left p-5 rounded-2xl flex items-center gap-4 transition-colors cursor-pointer ${
                       selected
                         ? 'border-2 border-primary bg-surface-container-low/70'
                         : 'border border-outline bg-surface hover:border-outline-strong'
                     }`}
                   >
-                    <div className="font-headline text-[17px] font-semibold text-on-surface">
-                      {option.title}
-                    </div>
-                    <div className="font-body text-[14px] text-on-surface-variant mt-1">
-                      {option.subtitle}
+                    <span
+                      className={`w-5.5 h-5.5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        selected
+                          ? 'bg-primary border-primary text-on-primary'
+                          : 'border-outline-strong bg-surface'
+                      }`}
+                    >
+                      {selected && <Check className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />}
+                    </span>
+                    <div>
+                      <div className="font-headline text-[17px] font-semibold text-on-surface">
+                        {option.title}
+                      </div>
+                      <div className="font-body text-[14px] text-on-surface-variant mt-0.5">
+                        {option.subtitle}
+                      </div>
                     </div>
                   </button>
                 );
@@ -588,14 +628,18 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-7 flex flex-col gap-5">
                 <div>
-                  <h2 className="font-headline text-[22px] md:text-[24px] font-bold text-on-dark-section">
-                    {selectedProject.title}
+                  <h2 className="font-headline text-[21px] md:text-[23px] font-bold text-on-dark-section leading-[1.3]">
+                    {selectedProjectHeading}
                   </h2>
                   <div className="font-display text-[38px] sm:text-[46px] md:text-[52px] leading-[1.08] tracking-[-1.2px] font-bold text-accent mt-1.5 tabular-nums">
-                    ${estimatedMin.toLocaleString()} – ${estimatedMax.toLocaleString()}
+                    {hasSelectedProject
+                      ? `$${estimatedMin.toLocaleString()} – $${estimatedMax.toLocaleString()}`
+                      : '$0'}
                   </div>
                   <p className="font-body text-[15px] text-dark-section-muted mt-2 tabular-nums">
-                    Estimated delivery: {estimatedMinWeeks}–{estimatedMaxWeeks} weeks
+                    {hasSelectedProject
+                      ? `Estimated delivery: ${estimatedMinWeeks}–${estimatedMaxWeeks} weeks`
+                      : 'Choose one or more project types above to calculate delivery'}
                   </p>
                 </div>
 
@@ -644,8 +688,9 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
 
                 <button
                   type="button"
+                  disabled={!hasSelectedProject}
                   onClick={handleStartWithScope}
-                  className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-container font-label text-[15px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-container disabled:opacity-50 disabled:cursor-not-allowed font-label text-[15px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Start With This Scope</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
