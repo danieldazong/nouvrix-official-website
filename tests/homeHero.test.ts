@@ -80,7 +80,30 @@ describe('homepage hero', () => {
     assert.equal(cta.getAttribute('href'), '/start-project');
     const description = h1().nextElementSibling!;
     assert.equal(description.tagName, 'P');
-    assert.ok(description.nextElementSibling!.contains(cta), 'CTA must directly follow the description');
+    const group = description.nextElementSibling!;
+    assert.ok(group.contains(cta), 'CTA group must directly follow the description');
+    assert.equal(group.lastElementChild, cta, 'CTA must be the last element of the hero group');
+    const note = group.firstElementChild!;
+    assert.match(note.textContent ?? '', /No development commitment required/);
+    assert.ok(note.compareDocumentPosition(cta) & win.Node.DOCUMENT_POSITION_FOLLOWING, 'reassurance sits above CTA');
+    assert.equal(group.nextElementSibling!.textContent?.includes('TECHNOLOGIES'), true, 'technologies follow the CTA');
+  });
+
+  test('headline is three deliberate line groups', async () => {
+    await mount();
+    const lines = Array.from(h1().querySelectorAll('span.block'));
+    assert.deepEqual(
+      lines.map((l) => l.textContent),
+      ['We Build & Grow', 'Our Own Software.', 'We Can Build Yours, Too.']
+    );
+    for (const l of lines) assert.match(l.className, /md:whitespace-nowrap/);
+  });
+
+  test('hero has generous vertical spacing', async () => {
+    await mount();
+    assert.match(doc.querySelector('main section div > div')!.className, /mb-8 md:mb-10/);
+    assert.match(h1().nextElementSibling!.className, /mt-6 md:mt-8/);
+    assert.match(h1().nextElementSibling!.nextElementSibling!.className, /mt-8 md:mt-10/);
   });
 
   test('hero CTA keeps its prominent styling', async () => {
