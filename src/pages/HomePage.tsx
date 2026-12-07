@@ -117,15 +117,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       {/* 1. Hero + Technologies Strip */}
-      <section className="bg-surface pt-10 md:pt-14 lg:pt-16 pb-16 md:pb-20">
+      <section className="bg-surface pt-14 md:pt-20 lg:pt-24 pb-16 md:pb-20">
         <div className="max-w-7xl mx-auto px-6 md:px-10 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-surface-container-low border border-outline mb-8 md:mb-10">
-            <span className="font-mono text-[11px] sm:text-[13px] font-semibold tracking-[0.14em] text-on-surface-variant uppercase">
-              CUSTOM SOFTWARE · SAAS · AI SOLUTIONS
-            </span>
-          </div>
-
-          <h1 className="font-display text-[34px] sm:text-[42px] md:text-[50px] lg:text-[58px] xl:text-[62px] leading-[1.06] tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
+          <h1 className="font-display text-[34px] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.06] tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
             <span className="block md:whitespace-nowrap">
               We <span className="text-success">Build</span> &amp; Grow
             </span>{' '}
@@ -137,14 +131,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </span>
           </h1>
 
-          <p className="font-body text-[17px] md:text-[20px] leading-[1.5] font-medium text-on-surface-variant max-w-3xl mt-6 md:mt-8 text-pretty">
+          <p className="font-body text-[17px] md:text-[20px] leading-[1.5] font-medium text-on-surface-variant max-w-3xl mt-7 md:mt-12 text-pretty">
             We turn business challenges and ambitious ideas into thoughtfully designed, fully functioning software, from the first conversation to launch.
           </p>
 
-          <div className="mt-8 md:mt-10 flex flex-col items-center gap-5">
-            <span className="font-body text-[14px] md:text-[15px] font-medium text-on-surface-variant">
-              Start with a project assessment. No development commitment required.
-            </span>
+          <div className="mt-10 md:mt-14 flex flex-col items-center">
             <RouteLink
               route="start-project"
               onNavigate={onNavigate}
@@ -156,7 +147,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           {/* Technologies Strip */}
-          <div className="w-full mt-14 md:mt-16 pt-9 md:pt-10 border-t border-outline flex flex-col items-center gap-6">
+          <div className="w-full mt-16 md:mt-20 pt-9 md:pt-10 border-t border-outline flex flex-col items-center gap-6">
             <span className="font-mono text-[13px] sm:text-[14px] font-bold tracking-[0.16em] text-on-surface/80 uppercase">
               TECHNOLOGIES WE BUILD WITH
             </span>

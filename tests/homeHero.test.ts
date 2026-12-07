@@ -65,12 +65,12 @@ describe('homepage hero', () => {
     assert.match(h1().className, /text-balance/);
   });
 
-  test('headline is no longer display-sized: mobile 32–38px, desktop 56–64px', async () => {
+  test('headline scales to ~70–72px on large desktop, mobile 32–38px', async () => {
     await mount();
     const cls = h1().className;
     assert.ok(minDeclaredPx(cls) >= 32 && minDeclaredPx(cls) <= 38, `mobile size ${minDeclaredPx(cls)}`);
-    assert.ok(maxDeclaredPx(cls) >= 56 && maxDeclaredPx(cls) <= 64, `desktop size ${maxDeclaredPx(cls)}`);
-    assert.doesNotMatch(cls, /text-\[(?:7\d|8\d|9\d|1\d\d)px\]/, 'oversized display type remains');
+    assert.ok(maxDeclaredPx(cls) >= 70 && maxDeclaredPx(cls) <= 72, `desktop size ${maxDeclaredPx(cls)}`);
+    assert.doesNotMatch(cls, /text-[[](?:7[3-9]|[89][0-9]|1[0-9][0-9])px]/, 'oversized display type remains');
   });
 
   test('hero CTA is a real link to /start-project and sits right after the description', async () => {
@@ -83,9 +83,9 @@ describe('homepage hero', () => {
     const group = description.nextElementSibling!;
     assert.ok(group.contains(cta), 'CTA group must directly follow the description');
     assert.equal(group.lastElementChild, cta, 'CTA must be the last element of the hero group');
-    const note = group.firstElementChild!;
-    assert.match(note.textContent ?? '', /No development commitment required/);
-    assert.ok(note.compareDocumentPosition(cta) & win.Node.DOCUMENT_POSITION_FOLLOWING, 'reassurance sits above CTA');
+    assert.equal(group.children.length, 1, 'CTA is the only element in its group');
+    assert.doesNotMatch(doc.body.textContent ?? '', /Start with a project assessment/);
+    assert.equal(doc.querySelector('main section')!.textContent?.includes('CUSTOM SOFTWARE'), false, 'badge removed');
     assert.equal(group.nextElementSibling!.textContent?.includes('TECHNOLOGIES'), true, 'technologies follow the CTA');
   });
 
@@ -101,9 +101,9 @@ describe('homepage hero', () => {
 
   test('hero has generous vertical spacing', async () => {
     await mount();
-    assert.match(doc.querySelector('main section div > div')!.className, /mb-8 md:mb-10/);
-    assert.match(h1().nextElementSibling!.className, /mt-6 md:mt-8/);
-    assert.match(h1().nextElementSibling!.nextElementSibling!.className, /mt-8 md:mt-10/);
+    assert.equal(h1().previousElementSibling, null, 'headline is the first hero element');
+    assert.match(h1().nextElementSibling!.className, /mt-7 md:mt-12/);
+    assert.match(h1().nextElementSibling!.nextElementSibling!.className, /mt-10 md:mt-14/);
   });
 
   test('hero CTA keeps its prominent styling', async () => {
@@ -135,6 +135,6 @@ describe('homepage hero', () => {
     await mount();
     const section = h1().closest('section')!;
     assert.doesNotMatch(section.className, /md:pt-32|(^|\s)pt-20(\s|$)/);
-    assert.match(section.className, /pt-10/);
+    assert.match(section.className, /pt-14 md:pt-20 lg:pt-24/);
   });
 });
