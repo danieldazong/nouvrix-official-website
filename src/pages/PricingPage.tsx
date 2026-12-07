@@ -151,7 +151,7 @@ export function PricingPage(_props: PricingPageProps) {
       if (!response.ok || !data?.ok || !data.referenceId) {
         setSubmitError(
           data?.error ||
-            'Unable to send your request right now. Please email your project details directly to daniel@nouvrix.com.'
+            'Unable to send your request right now. Please email your project details directly to hello@nouvrix.com.'
         );
         return;
       }
@@ -162,7 +162,7 @@ export function PricingPage(_props: PricingPageProps) {
       });
     } catch {
       setSubmitError(
-        'Network error while sending your review request. Please try again or email daniel@nouvrix.com directly.'
+        'Network error while sending your review request. Please try again or email hello@nouvrix.com directly.'
       );
     } finally {
       setSubmitting(false);
@@ -719,10 +719,6 @@ export function PricingPage(_props: PricingPageProps) {
                       A confirmation email with your estimate summary has been delivered to{' '}
                       <span className="font-semibold text-on-surface">
                         {submitSuccess.email}
-                      </span>{' '}
-                      and copied to{' '}
-                      <span className="font-semibold text-on-surface">
-                        daniel@nouvrix.com
                       </span>
                       .
                     </p>
@@ -870,10 +866,10 @@ export function PricingPage(_props: PricingPageProps) {
                     <div className="flex flex-col gap-1">
                       <span>{submitError}</span>
                       <a
-                        href="mailto:daniel@nouvrix.com?subject=Project%20Estimate%20Review%20Request"
+                        href="mailto:hello@nouvrix.com?subject=Project%20Estimate%20Review%20Request"
                         className="font-semibold text-success hover:underline"
                       >
-                        Email daniel@nouvrix.com directly →
+                        Email hello@nouvrix.com directly →
                       </a>
                     </div>
                   </div>
