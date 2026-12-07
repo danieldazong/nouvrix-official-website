@@ -1,5 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
-import { SERVICES, type PageRoute } from '../data/nouvrixData';
+import { type PageRoute } from '../data/nouvrixData';
 import { ResilientImage } from '../components/ResilientImage';
 import { BottomCta } from '../components/BottomCta';
 
@@ -87,8 +87,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="rounded-3xl overflow-hidden border border-outline bg-surface-container-low p-3">
               <div className="rounded-2xl overflow-hidden border border-outline bg-surface">
                 <ResilientImage
-                  src={SERVICES[1].imageUrl}
-                  alt="Nouvrix custom software engineering workspace"
+                  src="/images/about/studio-craft.png"
+                  alt="Illustrative Nouvrix Studio Craft workspace concept shown on a laptop and phone"
                   label="Nouvrix Studio Craft"
                   className="w-full aspect-[4/3] object-cover"
                 />
