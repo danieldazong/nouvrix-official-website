@@ -435,27 +435,30 @@ export const PRODUCTS: ProductItem[] = [
     architectureNotes: 'Hybrid semantic + lexical retrieval with deterministic evaluation harnesses and token budgets.',
   },
   {
-    id: 'pulseflow',
-    name: 'PulseFlow Scheduler',
-    category: 'SaaS Platforms',
-    tagline: 'Multi-channel content orchestration and automated operations hub.',
+    id: 'social-manager-ai',
+    name: 'Social Manager AI Agent',
+    category: 'AI Systems',
+    tagline: 'AI-assisted social media planning, drafting, and approval workflows.',
     summary:
-      'Consolidates editorial calendars, approval queues, and cross-platform publishing pipelines for distributed marketing and operations teams.',
-    statusLabel: 'Internal & Partner Tool',
+      'An AI-powered social media management assistant designed to help businesses plan content, prepare posts, organize publishing schedules, and streamline content approval workflows.',
+    statusLabel: 'AI Automation · Concept',
     metrics: [
-      { label: 'Sync Reliability', value: '99.94%' },
-      { label: 'Manual Prep Saved', value: '11 hrs/wk' },
-      { label: 'Connected APIs', value: '14+' },
+      { label: 'Stage', value: 'Concept' },
+      { label: 'Type', value: 'AI Agent' },
+      { label: 'Focus', value: 'Content Ops' },
     ],
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBWX7EXWGmapasylwfJSpLmsISXM0c4tnJdpPeljXWdLh-HwV2hMAdl2dSqn3Fm1vUfi8J0rkT3_lwMZ3Fk7zuB1fWGMnDPAMt9KhKqrAEfe3di5tR325iCgCGOw3u5dt8ZyRjdMVvh3jau8MVoNHvp3Qcl7eou0ZFrZCI78hBTdG_vp1RfFLXNTEXM9qkyxQ5R6inTty3ls3Scrhsiwd8ngIhzcgFV5WGSgRR9vvsniwPWwD2k8ONn4wqdtKVa',
-    imageAlt: 'Automated workflow and multi-channel scheduling interface',
+    // Local file is not in the repo yet; an empty src renders the branded placeholder tile.
+    // Set to '/images/products/social-manager-ai/social-manager-showcase.png' once the file exists.
+    imageUrl: '',
+    imageAlt: 'Illustrative concept for the Social Manager AI Agent, not a screenshot of a finished application',
     highlights: [
-      'Visual approval queues with role-based sign-off history',
-      'Idempotent webhook workers preventing duplicate dispatches',
-      'Unified performance digest compiled across channels',
+      'Proposed: content planning assistance based on your brand and goals',
+      'Proposed: AI-drafted posts prepared for human review',
+      'Proposed: publishing schedule organization across channels',
+      'Proposed: approval workflow before anything is published',
     ],
-    architectureNotes: 'Event-driven queue workers paired with a crisp calendar grid and live webhook diagnostics.',
+    architectureNotes:
+      'Proposed design: an AI agent that drafts and organizes social content, with scheduling and human approval steps. Final architecture and integrations would be defined during project scoping.',
   },
 ];
 
