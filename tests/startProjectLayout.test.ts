@@ -24,6 +24,7 @@ const { createRoot } = await import('react-dom/client');
 const { BrowserRouter } = await import('react-router');
 const { default: App } = await import('../src/App.tsx');
 const { SERVICES } = await import('../src/data/nouvrixData.ts');
+const { getServiceScopeEstimates } = await import('../src/pricing/serviceEstimates.ts');
 const win = dom.window;
 const doc = win.document;
 
@@ -88,7 +89,8 @@ describe('Start a Project layout (form left, overview right)', () => {
   test('right column is sticky below the header, only on tall desktop viewports', async () => {
     await mount();
     const cls = focusCard().parentElement!.className;
-    assert.match(cls, /lg:\[@media\(min-height:720px\)\]:sticky/);
+    assert.match(cls, /lg:[[]@media[(]min-height:960px[)].:sticky/);
+    assert.match(cls, /xl:[[]@media[(]min-height:840px[)].:sticky/);
     assert.match(cls, /lg:top-28/);
     assert.doesNotMatch(cls, /(^|\s)sticky(\s|$)/, 'sticky must not apply below lg');
   });
@@ -130,7 +132,7 @@ describe('Start a Project behaviour is unchanged', () => {
     assert.equal(doc.getElementById('bp-website')!.getAttribute('name'), 'website');
     assert.deepEqual(
       [...doc.querySelectorAll('#bp-budget option')].map((o) => o.getAttribute('value')),
-      ['Under $10,000', '$10,000 – $20,000', '$20,000 – $40,000', '$40,000+', 'Ongoing Retainer']
+      ['Under $1,000', '$1,000 – $1,999', '$2,000 – $4,999', '$5,000 – $9,999', '$10,000 – $19,999', '$20,000 – $39,999', '$40,000+', 'Ongoing Retainer', 'Not sure yet']
     );
     assert.equal(doc.querySelectorAll('form button[type="button"]').length, SERVICES.length);
   });
@@ -142,8 +144,10 @@ describe('Start a Project behaviour is unchanged', () => {
       await click(serviceButton(s.title));
       assert.equal(focusTitle(), s.title);
       const card = focusCard();
-      assert.ok(card.textContent!.includes(s.timeline));
-      assert.ok(card.textContent!.includes(`From ${s.startingPrice}`));
+      for (const scope of getServiceScopeEstimates(s.slug)!) {
+        assert.ok(card.textContent!.includes(scope.priceDisplay), s.slug + ' ' + scope.scopeTitle);
+      }
+      assert.ok(!card.textContent!.includes('From ' + s.startingPrice), 'outdated starting price removed');
     }
   });
 
@@ -189,7 +193,7 @@ describe('Start a Project behaviour is unchanged', () => {
       'budget', 'company', 'email', 'name', 'selectedService', 'summary', 'timeline', 'website',
     ]);
     assert.equal(calls[0].body.selectedService, 'mobile-apps');
-    assert.equal(calls[0].body.budget, '$10,000 – $20,000');
+    assert.equal(calls[0].body.budget, 'Not sure yet');
     assert.match(doc.querySelector('main')!.textContent!, /Blueprint Received · NVX-123456/);
   });
 

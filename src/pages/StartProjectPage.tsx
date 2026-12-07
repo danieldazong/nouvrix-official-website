@@ -1,6 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { SERVICES, type PageRoute } from '../data/nouvrixData';
+import {
+  DEFAULT_START_PROJECT_BUDGET,
+  START_PROJECT_BUDGET_OPTIONS,
+} from '../pricing/startProjectOptions';
+import { getServiceScopeEstimates } from '../pricing/serviceEstimates';
 
 interface StartProjectPageProps {
   initialServiceSlug?: string;
@@ -9,13 +14,7 @@ interface StartProjectPageProps {
   onNavigate: (route: PageRoute) => void;
 }
 
-const BUDGET_OPTIONS = [
-  'Under $10,000',
-  '$10,000 – $20,000',
-  '$20,000 – $40,000',
-  '$40,000+',
-  'Ongoing Retainer',
-];
+const BUDGET_OPTIONS: readonly string[] = START_PROJECT_BUDGET_OPTIONS;
 
 const TIMELINE_OPTIONS = [
   'Immediate (within 2 weeks)',
@@ -35,7 +34,7 @@ export function StartProjectPage({
       : SERVICES[0].slug
   );
   const [budget, setBudget] = useState<string>(
-    initialBudget && BUDGET_OPTIONS.includes(initialBudget) ? initialBudget : BUDGET_OPTIONS[1]
+    initialBudget && BUDGET_OPTIONS.includes(initialBudget) ? initialBudget : DEFAULT_START_PROJECT_BUDGET
   );
   const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
   const [name, setName] = useState('');
@@ -49,6 +48,7 @@ export function StartProjectPage({
   const [submitted, setSubmitted] = useState(false);
 
   const selectedServiceObj = SERVICES.find((s) => s.slug === selectedService) ?? SERVICES[0];
+  const scopeEstimates = getServiceScopeEstimates(selectedServiceObj.slug);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -143,7 +143,7 @@ export function StartProjectPage({
                 <span className="font-semibold text-on-dark-section">{selectedServiceObj.title}</span>
               </div>
               <div>
-                <span className="block text-dark-section-muted">Estimated Budget</span>
+                <span className="block text-dark-section-muted">Anticipated Budget</span>
                 <span className="font-headline font-semibold text-accent tabular-nums">{budget}</span>
               </div>
               <div>
@@ -195,11 +195,12 @@ export function StartProjectPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/*
             Desktop: form on the left (7/12), intro + selected-focus overview on the right (5/12),
-            sticky while the form scrolls (only when the viewport is tall enough to show it all).
+            sticky while the form scrolls, only when the viewport is tall enough to show the whole overview
+            (it now includes the preliminary estimate, so it is ~680px tall at xl and ~825px at lg).
             Below `lg` the wrapper uses `display: contents`, so its children join the grid and
             `order` gives: intro, overview, form (the overview stays near the top instead of below a long form).
           */}
-          <div className="contents lg:flex lg:flex-col lg:gap-5 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-start lg:top-28 lg:[@media(min-height:720px)]:sticky">
+          <div className="contents lg:flex lg:flex-col lg:gap-5 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-start lg:top-28 lg:[@media(min-height:960px)]:sticky xl:[@media(min-height:840px)]:sticky">
             <div className="order-1 lg:order-none flex flex-col gap-5">
               <span className="font-mono text-[12px] font-semibold text-on-accent-container uppercase tracking-[0.14em]">
                 Start a Project
@@ -222,9 +223,32 @@ export function StartProjectPage({
               <p className="font-body text-[15px] leading-[1.55] text-dark-section-muted">
                 {selectedServiceObj.leadOutcome}
               </p>
-              <div className="pt-3 border-t border-dark-border flex items-center justify-between font-label text-[13px] font-semibold tabular-nums">
-                <span className="text-dark-section-muted">{selectedServiceObj.timeline}</span>
-                <span className="text-accent">From {selectedServiceObj.startingPrice}</span>
+              {scopeEstimates && (
+                <div className="pt-3 border-t border-dark-border flex flex-col gap-2 font-label text-[13px] tabular-nums">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-dark-section-muted">
+                    Preliminary estimate · not a quote
+                  </span>
+                  {scopeEstimates.map((scope) => (
+                    <div key={scope.scopeLevelId} className="flex items-baseline justify-between gap-3">
+                      <span className="text-dark-section-muted">{scope.scopeTitle}</span>
+                      <span className="text-right">
+                        <span className="font-semibold text-accent">{scope.priceDisplay}</span>
+                        {scope.weeksDisplay && (
+                          <span className="text-dark-section-muted"> · {scope.weeksDisplay}</span>
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                  <p className="font-body text-[12px] leading-[1.5] text-dark-section-muted">
+                    Planning ranges only. Final pricing and timelines are confirmed after we review your requirements.
+                  </p>
+                </div>
+              )}
+              <div className="pt-3 border-t border-dark-border flex items-baseline justify-between gap-3 font-label text-[13px]">
+                <span className="text-dark-section-muted">Your anticipated budget</span>
+                <span className="font-semibold text-on-dark-section tabular-nums" data-testid="overview-budget">
+                  {budget}
+                </span>
               </div>
             </div>
           </div>

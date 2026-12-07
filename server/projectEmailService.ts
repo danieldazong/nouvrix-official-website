@@ -9,6 +9,7 @@ import {
   type TimelineId,
 } from '../src/pricing/pricingConfig.ts';
 import { calculateProjectEstimate } from '../src/pricing/pricingEngine.ts';
+import { ACCEPTED_START_PROJECT_BUDGETS } from '../src/pricing/startProjectOptions.ts';
 
 export interface StartProjectPayload {
   submissionType?: unknown;
@@ -54,13 +55,7 @@ const SERVICE_TITLES: Record<string, string> = {
   'automation-integrations': 'Automation & Integrations',
 };
 
-const ALLOWED_BUDGETS = new Set([
-  'Under $10,000',
-  '$10,000 – $20,000',
-  '$20,000 – $40,000',
-  '$40,000+',
-  'Ongoing Retainer',
-]);
+const ALLOWED_BUDGETS = ACCEPTED_START_PROJECT_BUDGETS;
 
 const ALLOWED_TIMELINES = new Set([
   'Immediate (within 2 weeks)',
