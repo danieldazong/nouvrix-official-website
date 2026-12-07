@@ -45,9 +45,8 @@ export const SERVICES: ServiceItem[] = [
       'Establish credibility, communicate clearly, and turn visitors into qualified inquiries with a website designed around your customers.',
     theme: 'light',
     imagePosition: 'right',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDj0NLOm-4FZRQkbZRBZl07xTlx03LyAsxyV-k4Oysc8KCKIPQ4WLaZlCqhoTop0ePFh2g_-HP9XUgMQftQ3BVclSPm2zhuVIlJHbSnCL9vPeHNdHbssYIIM6VVUNzzbtiaO-mw3WOJfq7fcocRKYlv4QWOITKoEky1yerXmLuto3gGMkZWgv9u5pw8E7N8LGq4RgFeVn9RdswxJJ6CEeocpjaACtOg9Q-Ok4Ef9-KWKHzEJ3Wph5I6YxYY4ew1',
-    imageAlt: 'Finished business website displayed across desktop and mobile devices',
+    imageUrl: '/images/services/web-design.png',
+    imageAlt: 'Illustrative concept of a business website homepage on a desktop monitor',
     useCases: [
       'Business & corporate sites',
       'Service-company websites',
@@ -97,9 +96,8 @@ export const SERVICES: ServiceItem[] = [
       'Replace scattered spreadsheets and rigid tools with web software designed around the exact way your business operates.',
     theme: 'dark',
     imagePosition: 'left',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA1kLghdR8ah_ydMrpkom2PooRGHv-gZ0mlscvLUzsd7eGaunQUymjdEwWn7dMWzAnN9r5PU-2LpRpUqzAKK8gAyP3Csk4EzSgSUbVai-Ou98XIvw42GO3tAYJp1DFejE8JMTC0Sv1OmpYDT74b-fSDs_v40nm442XSGsLsyXgvbWMq6nW3JVQCCnUTbP9bL8Z1eicVnJmHMTBPnbgcd_7ef4ZVbZ6AzEo5CL78nmQXKhdpYmHeyATBMOgXpEUlVILFRKQ',
-    imageAlt: 'Custom web application interface showing structured operational workflows',
+    imageUrl: '/images/services/custom-web.png',
+    imageAlt: 'Illustrative concept of a custom web application dashboard on a laptop with workflow panels',
     useCases: [
       'Customer & client portals',
       'Business dashboards',
@@ -149,9 +147,8 @@ export const SERVICES: ServiceItem[] = [
       'Bring your product idea to iOS and Android devices with clean mobile experiences built for everyday reliability.',
     theme: 'light',
     imagePosition: 'right',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC8xRFjyHj9iMjSpd1WYUG21O1NFjgxiOc5KzEJKCuVZi-b0e-O31UDsb1pcnKfucMe8k7s6RWjrHxs_P7nShha2YD3r3hXPcmv0tUKrq1dnRIlXxynBPDDWaW75w6D8RUPHAJo9TnR97YOa9YhsaznGNtZUz7f9MMhWUaKb_yrnUcvXvfAjYq6-bIbpCzECYNu_Pk1Pk2eZRhazylo1J5jRh_I1UVotK2XpWiMmIEbkktUHDgDYTrbeSIHtsZ_',
-    imageAlt: 'GraceHush mobile application screens designed and launched by Nouvrix',
+    imageUrl: '/images/services/mobile-app.png',
+    imageAlt: 'Illustrative concept of a mobile app shown on two smartphones',
     useCases: [
       'Consumer mobile apps',
       'Subscription products',
@@ -201,9 +198,8 @@ export const SERVICES: ServiceItem[] = [
       'Prioritize the right features, launch a focused first version, and build a foundation ready for real customers and iteration.',
     theme: 'light',
     imagePosition: 'left',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAvOh6yhMvMGEErajhE0CnEavwPtATa5eUtBR-_rIED_SSgR12wdBB5k0CCMAagQBMJ1LLRoBSZGmPyCyBVSA9H4iyAbBAYdZOAjbrleAdQEl80gso_NLDkA78Co3JMu8grMdkpNRInozQnzcPKISotuKd0YO0x8OLVJkvCFOCXJIMgBIXQT8hDGl5psdbK2_b0VMoLA3KjinXk90ohczfRZ-uqYoxxugk_PYsKmu49sQ_lIQRXZZBIM1qwA6h152fziGQ',
-    imageAlt: 'TaleBrim SaaS and digital entertainment platform preview',
+    imageUrl: '/images/services/saas.png',
+    imageAlt: 'Illustrative concept of a SaaS analytics dashboard on a laptop',
     useCases: [
       'SaaS platforms',
       'Focused product MVPs',
@@ -253,9 +249,8 @@ export const SERVICES: ServiceItem[] = [
       'Add practical intelligence to your software with assistants, document search, and grounded AI workflows tailored to your business data.',
     theme: 'dark',
     imagePosition: 'right',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCp1Jcu3byDwUtWasgq5iWr_9Sg_RYrgTgQqjs5MMRgYUwR87htsXbMTWhrEcmK4i2dzN_mCm1lGk_z7pD5LwIAisiBoZ23zhjd8nZ1DXSXcRoax3Qy08nokvwMqFPPUx7XOE0PP9qCT4HySj3tO7JbrtDKIi1wDhfLGa1GCvg948d3Mo8tUExR5ZhSXaZ7DfxzzUYBAR3dKGv-y4X8e2m2FafCzhn4zNCRPcsW9uXdwebbYCLnbj5Rb3F2091O8w',
-    imageAlt: 'Multitenant RAG AI application prototype showing isolated knowledge workspaces',
+    imageUrl: '/images/services/ai-powered.png',
+    imageAlt: 'Illustrative concept of an AI assistant workspace with document analysis panels',
     useCases: [
       'Internal AI assistants',
       'Document intelligence',
@@ -305,9 +300,8 @@ export const SERVICES: ServiceItem[] = [
       'Turn repetitive manual handoffs into organized workflows by connecting your CRM, billing, documents, and internal tools.',
     theme: 'light',
     imagePosition: 'left',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBWX7EXWGmapasylwfJSpLmsISXM0c4tnJdpPeljXWdLh-HwV2hMAdl2dSqn3Fm1vUfi8J0rkT3_lwMZ3Fk7zuB1fWGMnDPAMt9KhKqrAEfe3di5tR325iCgCGOw3u5dt8ZyRjdMVvh3jau8MVoNHvp3Qcl7eou0ZFrZCI78hBTdG_vp1RfFLXNTEXM9qkyxQ5R6inTty3ls3Scrhsiwd8ngIhzcgFV5WGSgRR9vvsniwPWwD2k8ONn4wqdtKVa',
-    imageAlt: 'Automated workflow and multi-channel scheduling interface',
+    imageUrl: '/images/services/automation-integration.png',
+    imageAlt: 'Illustrative concept of an automated workflow connecting business tools',
     useCases: [
       'CRM workflow automation',
       'Cross-system data sync',

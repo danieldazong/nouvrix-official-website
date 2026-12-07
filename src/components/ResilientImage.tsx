@@ -7,6 +7,7 @@ interface ResilientImageProps {
   className?: string;
   dark?: boolean;
   label?: string;
+  loading?: 'eager' | 'lazy';
 }
 
 export function ResilientImage({
@@ -15,6 +16,7 @@ export function ResilientImage({
   className = 'w-full aspect-[4/3] object-cover',
   dark = false,
   label,
+  loading,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -48,6 +50,8 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
