@@ -45,7 +45,7 @@ export function ServicesOverviewPage({ onNavigate }: ServicesOverviewPageProps) 
       {/* Six Service Categories */}
       <section className="bg-surface py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col gap-12 md:gap-16">
-          {SERVICES.map((service) => {
+          {SERVICES.map((service, index) => {
             const isDark = service.theme === 'dark';
             const isImageLeft = service.imagePosition === 'left';
 
@@ -150,6 +150,7 @@ export function ServicesOverviewPage({ onNavigate }: ServicesOverviewPageProps) 
                       alt={service.imageAlt}
                       dark={isDark}
                       label={service.title}
+                      loading={index === 0 ? 'eager' : 'lazy'}
                       className="w-full aspect-[4/3] object-cover"
                     />
                   </div>
