@@ -357,7 +357,6 @@ export interface ProductItem {
   tagline: string;
   summary: string;
   statusLabel: string;
-  metrics: { label: string; value: string }[];
   imageUrl: string;
   imageAlt: string;
   highlights: string[];
@@ -373,14 +372,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'Built and operated in-house by Nouvrix, GraceHush pairs distraction-free mobile typography with offline-ready audio playback and lightweight daily habits.',
     statusLabel: 'Live on iOS & Android',
-    metrics: [
-      { label: 'Store Rating', value: '4.8 / 5.0' },
-      { label: 'Crash-Free Rate', value: '99.8%' },
-      { label: 'Avg. Session', value: '11m 20s' },
-    ],
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC8xRFjyHj9iMjSpd1WYUG21O1NFjgxiOc5KzEJKCuVZi-b0e-O31UDsb1pcnKfucMe8k7s6RWjrHxs_P7nShha2YD3r3hXPcmv0tUKrq1dnRIlXxynBPDDWaW75w6D8RUPHAJo9TnR97YOa9YhsaznGNtZUz7f9MMhWUaKb_yrnUcvXvfAjYq6-bIbpCzECYNu_Pk1Pk2eZRhazylo1J5jRh_I1UVotK2XpWiMmIEbkktUHDgDYTrbeSIHtsZ_',
-    imageAlt: 'GraceHush mobile application screens designed and launched by Nouvrix',
+    imageUrl: '/images/products/gracehush/gracehush-showcase.png',
+    imageAlt: 'Illustrative concept image of the GraceHush mobile app',
     highlights: [
       'Offline-first audio caching and low-battery playback engine',
       'Native subscription tiers with seamless family & annual upgrades',
@@ -396,14 +389,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'A multi-tenant web platform enabling authors and studios to publish serialized audio-visual chapters, manage reader memberships, and track engagement cohorts.',
     statusLabel: 'Public Beta',
-    metrics: [
-      { label: 'Time to Launch', value: '7 Weeks' },
-      { label: 'Creator Retention', value: '89%' },
-      { label: 'Page Load (p95)', value: '420ms' },
-    ],
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAvOh6yhMvMGEErajhE0CnEavwPtATa5eUtBR-_rIED_SSgR12wdBB5k0CCMAagQBMJ1LLRoBSZGmPyCyBVSA9H4iyAbBAYdZOAjbrleAdQEl80gso_NLDkA78Co3JMu8grMdkpNRInozQnzcPKISotuKd0YO0x8OLVJkvCFOCXJIMgBIXQT8hDGl5psdbK2_b0VMoLA3KjinXk90ohczfRZ-uqYoxxugk_PYsKmu49sQ_lIQRXZZBIM1qwA6h152fziGQ',
-    imageAlt: 'TaleBrim SaaS and digital entertainment platform preview',
+    imageUrl: '/images/products/talebrim/talebrim-showcase.png',
+    imageAlt: 'Illustrative concept image of the TaleBrim storytelling platform',
     highlights: [
       'Creator studio editor with scheduled chapter releases',
       'Stripe Connect revenue splitting and subscriber paywalls',
@@ -419,14 +406,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'Designed as a reusable architectural foundation for client AI deployments, isolating embeddings per organization and enforcing inline source citations on every response.',
     statusLabel: 'Client Deployment Core',
-    metrics: [
-      { label: 'Citation Accuracy', value: '96.4%' },
-      { label: 'Retrieval Latency', value: '340ms' },
-      { label: 'Tenant Isolation', value: 'Strict RLS' },
-    ],
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCp1Jcu3byDwUtWasgq5iWr_9Sg_RYrgTgQqjs5MMRgYUwR87htsXbMTWhrEcmK4i2dzN_mCm1lGk_z7pD5LwIAisiBoZ23zhjd8nZ1DXSXcRoax3Qy08nokvwMqFPPUx7XOE0PP9qCT4HySj3tO7JbrtDKIi1wDhfLGa1GCvg948d3Mo8tUExR5ZhSXaZ7DfxzzUYBAR3dKGv-y4X8e2m2FafCzhn4zNCRPcsW9uXdwebbYCLnbj5Rb3F2091O8w',
-    imageAlt: 'Multitenant RAG AI application prototype showing isolated knowledge workspaces',
+    imageUrl: '/images/products/knowledge-core/knowledge-core-showcase.png',
+    imageAlt: 'Illustrative concept image of the Nouvrix Knowledge Core workspace',
     highlights: [
       'Row-level permission filtering applied before vector similarity ranking',
       'Automated PDF, DOCX, and Notion ingestion with chunk lineage',
@@ -435,27 +416,23 @@ export const PRODUCTS: ProductItem[] = [
     architectureNotes: 'Hybrid semantic + lexical retrieval with deterministic evaluation harnesses and token budgets.',
   },
   {
-    id: 'pulseflow',
-    name: 'PulseFlow Scheduler',
-    category: 'SaaS Platforms',
-    tagline: 'Multi-channel content orchestration and automated operations hub.',
+    id: 'social-manager-ai',
+    name: 'Social Manager AI Agent',
+    category: 'AI Systems',
+    tagline: 'AI-assisted social media planning, drafting, and approval workflows.',
     summary:
-      'Consolidates editorial calendars, approval queues, and cross-platform publishing pipelines for distributed marketing and operations teams.',
-    statusLabel: 'Internal & Partner Tool',
-    metrics: [
-      { label: 'Sync Reliability', value: '99.94%' },
-      { label: 'Manual Prep Saved', value: '11 hrs/wk' },
-      { label: 'Connected APIs', value: '14+' },
-    ],
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBWX7EXWGmapasylwfJSpLmsISXM0c4tnJdpPeljXWdLh-HwV2hMAdl2dSqn3Fm1vUfi8J0rkT3_lwMZ3Fk7zuB1fWGMnDPAMt9KhKqrAEfe3di5tR325iCgCGOw3u5dt8ZyRjdMVvh3jau8MVoNHvp3Qcl7eou0ZFrZCI78hBTdG_vp1RfFLXNTEXM9qkyxQ5R6inTty3ls3Scrhsiwd8ngIhzcgFV5WGSgRR9vvsniwPWwD2k8ONn4wqdtKVa',
-    imageAlt: 'Automated workflow and multi-channel scheduling interface',
+      'An AI-powered social media management assistant designed to help businesses plan content, prepare posts, organize publishing schedules, and streamline content approval workflows.',
+    statusLabel: 'AI Automation · Concept',
+    imageUrl: '/images/products/social-manager-ai/social-manager-showcase.png',
+    imageAlt: 'Illustrative concept image of the Social Manager AI Agent',
     highlights: [
-      'Visual approval queues with role-based sign-off history',
-      'Idempotent webhook workers preventing duplicate dispatches',
-      'Unified performance digest compiled across channels',
+      'Proposed: content planning assistance based on your brand and goals',
+      'Proposed: AI-drafted posts prepared for human review',
+      'Proposed: publishing schedule organization across channels',
+      'Proposed: approval workflow before anything is published',
     ],
-    architectureNotes: 'Event-driven queue workers paired with a crisp calendar grid and live webhook diagnostics.',
+    architectureNotes:
+      'Proposed design: an AI agent that drafts and organizes social content, with scheduling and human approval steps. Final architecture and integrations would be defined during project scoping.',
   },
 ];
 
