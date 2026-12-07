@@ -15,7 +15,7 @@ import {
   TrendingUp,
   Unlink,
 } from 'lucide-react';
-import { SERVICES, type PageRoute } from '../data/nouvrixData';
+import { type PageRoute } from '../data/nouvrixData';
 import { ResilientImage } from '../components/ResilientImage';
 import { RouteLink } from '../components/RouteLink';
 
@@ -64,32 +64,32 @@ const HOME_PRODUCTS = [
     title: 'AI Micro-Drama Platform',
     description:
       'Vertical short-form storytelling and episodic streaming application built by Nouvrix.',
-    imageUrl: '/assets/home/micro_drama.jpg',
-    imageAlt: 'AI Micro-Drama mobile streaming application built by Nouvrix',
+    imageUrl: '/images/home/micro-drama.png',
+    imageAlt: 'Illustrative concept of the AI Micro-Drama Platform: a vertical video player on a smartphone',
   },
   {
     kicker: 'Nouvrix Product · SaaS',
     title: 'Social Media Manager',
     description:
       'Multi-channel content scheduling, calendar planning, and engagement analytics platform.',
-    imageUrl: SERVICES[5].imageUrl,
-    imageAlt: 'Social Media Manager multi-channel scheduling interface',
+    imageUrl: '/images/home/social-media-manager.png',
+    imageAlt: 'Illustrative concept of the Social Media Manager: a content calendar dashboard on a laptop',
   },
   {
     kicker: 'Nouvrix Product · AI',
     title: 'Multitenant RAG Platform',
     description:
       'Multi-tenant document retrieval and grounded AI workspace platform.',
-    imageUrl: SERVICES[4].imageUrl,
-    imageAlt: 'Multitenant RAG Platform document workspace interface',
+    imageUrl: '/images/home/rag-platform.png',
+    imageAlt: 'Illustrative concept of the Multitenant RAG Platform: a document chat workspace on a laptop',
   },
   {
     kicker: 'Nouvrix Product · SaaS',
     title: 'Project Management Platform',
     description:
       'Milestone tracking and delivery workflow platform built for team visibility.',
-    imageUrl: SERVICES[1].imageUrl,
-    imageAlt: 'Project Management Platform milestone tracking interface',
+    imageUrl: '/images/home/project-management.png',
+    imageAlt: 'Illustrative concept of the Project Management Platform: a project timeline dashboard on a laptop',
   },
 ];
 
