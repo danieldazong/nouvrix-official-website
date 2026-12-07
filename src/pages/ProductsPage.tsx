@@ -94,27 +94,6 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     {product.summary}
                   </p>
 
-                  <div
-                    className={`grid grid-cols-3 gap-4 py-4 border-y ${
-                      isDark ? 'border-dark-border' : 'border-outline'
-                    }`}
-                  >
-                    {product.metrics.map((m) => (
-                      <div key={m.label}>
-                        <div className="font-headline text-[18px] font-bold tabular-nums">
-                          {m.value}
-                        </div>
-                        <div
-                          className={`font-body text-[13px] ${
-                            isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'
-                          }`}
-                        >
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
                   <ul
                     className={`flex flex-col gap-2 font-body text-[15px] ${
                       isDark ? 'text-dark-section-muted' : 'text-on-surface-variant'

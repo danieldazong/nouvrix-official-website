@@ -357,7 +357,6 @@ export interface ProductItem {
   tagline: string;
   summary: string;
   statusLabel: string;
-  metrics: { label: string; value: string }[];
   imageUrl: string;
   imageAlt: string;
   highlights: string[];
@@ -373,11 +372,6 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'Built and operated in-house by Nouvrix, GraceHush pairs distraction-free mobile typography with offline-ready audio playback and lightweight daily habits.',
     statusLabel: 'Live on iOS & Android',
-    metrics: [
-      { label: 'Store Rating', value: '4.8 / 5.0' },
-      { label: 'Crash-Free Rate', value: '99.8%' },
-      { label: 'Avg. Session', value: '11m 20s' },
-    ],
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrC8xRFjyHj9iMjSpd1WYUG21O1NFjgxiOc5KzEJKCuVZi-b0e-O31UDsb1pcnKfucMe8k7s6RWjrHxs_P7nShha2YD3r3hXPcmv0tUKrq1dnRIlXxynBPDDWaW75w6D8RUPHAJo9TnR97YOa9YhsaznGNtZUz7f9MMhWUaKb_yrnUcvXvfAjYq6-bIbpCzECYNu_Pk1Pk2eZRhazylo1J5jRh_I1UVotK2XpWiMmIEbkktUHDgDYTrbeSIHtsZ_',
     imageAlt: 'GraceHush mobile application screens designed and launched by Nouvrix',
@@ -396,11 +390,6 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'A multi-tenant web platform enabling authors and studios to publish serialized audio-visual chapters, manage reader memberships, and track engagement cohorts.',
     statusLabel: 'Public Beta',
-    metrics: [
-      { label: 'Time to Launch', value: '7 Weeks' },
-      { label: 'Creator Retention', value: '89%' },
-      { label: 'Page Load (p95)', value: '420ms' },
-    ],
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrAvOh6yhMvMGEErajhE0CnEavwPtATa5eUtBR-_rIED_SSgR12wdBB5k0CCMAagQBMJ1LLRoBSZGmPyCyBVSA9H4iyAbBAYdZOAjbrleAdQEl80gso_NLDkA78Co3JMu8grMdkpNRInozQnzcPKISotuKd0YO0x8OLVJkvCFOCXJIMgBIXQT8hDGl5psdbK2_b0VMoLA3KjinXk90ohczfRZ-uqYoxxugk_PYsKmu49sQ_lIQRXZZBIM1qwA6h152fziGQ',
     imageAlt: 'TaleBrim SaaS and digital entertainment platform preview',
@@ -419,11 +408,6 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'Designed as a reusable architectural foundation for client AI deployments, isolating embeddings per organization and enforcing inline source citations on every response.',
     statusLabel: 'Client Deployment Core',
-    metrics: [
-      { label: 'Citation Accuracy', value: '96.4%' },
-      { label: 'Retrieval Latency', value: '340ms' },
-      { label: 'Tenant Isolation', value: 'Strict RLS' },
-    ],
     imageUrl:
       'https://lh3.googleusercontent.com/aida/ALJJyrCp1Jcu3byDwUtWasgq5iWr_9Sg_RYrgTgQqjs5MMRgYUwR87htsXbMTWhrEcmK4i2dzN_mCm1lGk_z7pD5LwIAisiBoZ23zhjd8nZ1DXSXcRoax3Qy08nokvwMqFPPUx7XOE0PP9qCT4HySj3tO7JbrtDKIi1wDhfLGa1GCvg948d3Mo8tUExR5ZhSXaZ7DfxzzUYBAR3dKGv-y4X8e2m2FafCzhn4zNCRPcsW9uXdwebbYCLnbj5Rb3F2091O8w',
     imageAlt: 'Multitenant RAG AI application prototype showing isolated knowledge workspaces',
@@ -442,11 +426,6 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'An AI-powered social media management assistant designed to help businesses plan content, prepare posts, organize publishing schedules, and streamline content approval workflows.',
     statusLabel: 'AI Automation · Concept',
-    metrics: [
-      { label: 'Stage', value: 'Concept' },
-      { label: 'Type', value: 'AI Agent' },
-      { label: 'Focus', value: 'Content Ops' },
-    ],
     // Local file is not in the repo yet; an empty src renders the branded placeholder tile.
     // Set to '/images/products/social-manager-ai/social-manager-showcase.png' once the file exists.
     imageUrl: '',

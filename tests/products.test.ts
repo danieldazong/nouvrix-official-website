@@ -69,7 +69,6 @@ describe('product portfolio', () => {
       p.summary,
       'An AI-powered social media management assistant designed to help businesses plan content, prepare posts, organize publishing schedules, and streamline content approval workflows.'
     );
-    for (const m of p.metrics) assert.doesNotMatch(m.value, /[0-9]/, 'no invented statistics: ' + m.value);
     for (const h of p.highlights) assert.match(h, /^Proposed:/);
     assert.match(p.architectureNotes, /^Proposed/);
     assert.match(p.imageAlt, /not a screenshot/i);
@@ -100,5 +99,19 @@ describe('product portfolio', () => {
     const social = cards[3];
     assert.equal(social.querySelector('img'), null, 'no broken <img> for the missing concept image');
     assert.match(social.querySelector('[role=img]')!.getAttribute('aria-label') ?? '', /Illustrative concept/);
+  });
+
+  test('no unverified statistics in the product records or on the page', async () => {
+    for (const p of PRODUCTS) {
+      assert.equal('metrics' in p, false, p.id + ' still has a metrics block');
+      const text = [p.tagline, p.summary, p.statusLabel, p.architectureNotes, ...p.highlights].join(' ');
+      assert.doesNotMatch(text, /[0-9]+ ?%|[0-9] ?[/] ?5|[0-9]+ ?ms|hrs|weeks|rating|retention|accuracy|crash-free|latency/i, p.id);
+    }
+    await mount('/products');
+    const page = doc.querySelector('main')!.textContent ?? '';
+    for (const claim of ['4.8', '99.8%', '11m 20s', '7 Weeks', '89%', '420ms', '96.4%', '340ms', 'Strict RLS', '99.94%']) {
+      assert.equal(page.includes(claim), false, claim);
+    }
+    for (const c of articles()) assert.equal(c.querySelector('.border-y'), null, 'no stats strip');
   });
 });
