@@ -372,9 +372,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'Built and operated in-house by Nouvrix, GraceHush pairs distraction-free mobile typography with offline-ready audio playback and lightweight daily habits.',
     statusLabel: 'Live on iOS & Android',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC8xRFjyHj9iMjSpd1WYUG21O1NFjgxiOc5KzEJKCuVZi-b0e-O31UDsb1pcnKfucMe8k7s6RWjrHxs_P7nShha2YD3r3hXPcmv0tUKrq1dnRIlXxynBPDDWaW75w6D8RUPHAJo9TnR97YOa9YhsaznGNtZUz7f9MMhWUaKb_yrnUcvXvfAjYq6-bIbpCzECYNu_Pk1Pk2eZRhazylo1J5jRh_I1UVotK2XpWiMmIEbkktUHDgDYTrbeSIHtsZ_',
-    imageAlt: 'GraceHush mobile application screens designed and launched by Nouvrix',
+    imageUrl: '/images/products/gracehush/gracehush-showcase.png',
+    imageAlt: 'Illustrative concept image of the GraceHush mobile app',
     highlights: [
       'Offline-first audio caching and low-battery playback engine',
       'Native subscription tiers with seamless family & annual upgrades',
@@ -390,9 +389,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'A multi-tenant web platform enabling authors and studios to publish serialized audio-visual chapters, manage reader memberships, and track engagement cohorts.',
     statusLabel: 'Public Beta',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAvOh6yhMvMGEErajhE0CnEavwPtATa5eUtBR-_rIED_SSgR12wdBB5k0CCMAagQBMJ1LLRoBSZGmPyCyBVSA9H4iyAbBAYdZOAjbrleAdQEl80gso_NLDkA78Co3JMu8grMdkpNRInozQnzcPKISotuKd0YO0x8OLVJkvCFOCXJIMgBIXQT8hDGl5psdbK2_b0VMoLA3KjinXk90ohczfRZ-uqYoxxugk_PYsKmu49sQ_lIQRXZZBIM1qwA6h152fziGQ',
-    imageAlt: 'TaleBrim SaaS and digital entertainment platform preview',
+    imageUrl: '/images/products/talebrim/talebrim-showcase.png',
+    imageAlt: 'Illustrative concept image of the TaleBrim storytelling platform',
     highlights: [
       'Creator studio editor with scheduled chapter releases',
       'Stripe Connect revenue splitting and subscriber paywalls',
@@ -408,9 +406,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'Designed as a reusable architectural foundation for client AI deployments, isolating embeddings per organization and enforcing inline source citations on every response.',
     statusLabel: 'Client Deployment Core',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCp1Jcu3byDwUtWasgq5iWr_9Sg_RYrgTgQqjs5MMRgYUwR87htsXbMTWhrEcmK4i2dzN_mCm1lGk_z7pD5LwIAisiBoZ23zhjd8nZ1DXSXcRoax3Qy08nokvwMqFPPUx7XOE0PP9qCT4HySj3tO7JbrtDKIi1wDhfLGa1GCvg948d3Mo8tUExR5ZhSXaZ7DfxzzUYBAR3dKGv-y4X8e2m2FafCzhn4zNCRPcsW9uXdwebbYCLnbj5Rb3F2091O8w',
-    imageAlt: 'Multitenant RAG AI application prototype showing isolated knowledge workspaces',
+    imageUrl: '/images/products/knowledge-core/knowledge-core-showcase.png',
+    imageAlt: 'Illustrative concept image of the Nouvrix Knowledge Core workspace',
     highlights: [
       'Row-level permission filtering applied before vector similarity ranking',
       'Automated PDF, DOCX, and Notion ingestion with chunk lineage',
@@ -426,10 +423,8 @@ export const PRODUCTS: ProductItem[] = [
     summary:
       'An AI-powered social media management assistant designed to help businesses plan content, prepare posts, organize publishing schedules, and streamline content approval workflows.',
     statusLabel: 'AI Automation · Concept',
-    // Local file is not in the repo yet; an empty src renders the branded placeholder tile.
-    // Set to '/images/products/social-manager-ai/social-manager-showcase.png' once the file exists.
-    imageUrl: '',
-    imageAlt: 'Illustrative concept for the Social Manager AI Agent, not a screenshot of a finished application',
+    imageUrl: '/images/products/social-manager-ai/social-manager-showcase.png',
+    imageAlt: 'Illustrative concept image of the Social Manager AI Agent',
     highlights: [
       'Proposed: content planning assistance based on your brand and goals',
       'Proposed: AI-drafted posts prepared for human review',

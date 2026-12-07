@@ -71,7 +71,7 @@ describe('product portfolio', () => {
     );
     for (const h of p.highlights) assert.match(h, /^Proposed:/);
     assert.match(p.architectureNotes, /^Proposed/);
-    assert.match(p.imageAlt, /not a screenshot/i);
+    assert.match(p.imageAlt, /Illustrative concept/);
   });
 
   test('local image paths are only referenced when the file exists', () => {
@@ -83,7 +83,7 @@ describe('product portfolio', () => {
     }
   });
 
-  test('/products renders four product cards with 4:3 images or the branded placeholder', async () => {
+  test('/products renders four cards with the local 4:3 concept images', async () => {
     await mount('/products');
     const cards = articles();
     assert.equal(cards.length, 4);
@@ -96,9 +96,9 @@ describe('product portfolio', () => {
       const media = c.querySelector('img, [role=img]')!;
       assert.ok(media.className.includes('4/3'), 'keeps the 4:3 presentation');
     }
-    const social = cards[3];
-    assert.equal(social.querySelector('img'), null, 'no broken <img> for the missing concept image');
-    assert.match(social.querySelector('[role=img]')!.getAttribute('aria-label') ?? '', /Illustrative concept/);
+    const srcs = cards.map((c) => c.querySelector('img')!.getAttribute('src'));
+    assert.deepEqual(srcs, [SHOWCASE.gracehush, SHOWCASE.talebrim, SHOWCASE['vault-rag'], SHOWCASE['social-manager-ai']]);
+    assert.equal(doc.querySelector('main')!.innerHTML.includes('googleusercontent'), false);
   });
 
   test('no unverified statistics in the product records or on the page', async () => {
