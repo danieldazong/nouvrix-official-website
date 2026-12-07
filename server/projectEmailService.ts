@@ -663,7 +663,7 @@ export async function processStartProjectSubmission(
           ok: false,
           code: 'EMAIL_NOT_CONFIGURED',
           error:
-            'Email delivery is not configured yet. Please email your project summary directly to daniel@nouvrix.com or hello@nouvrix.com.',
+            'Email delivery is not configured yet. Please email your project summary directly to hello@nouvrix.com.',
         },
       };
     }
@@ -676,7 +676,7 @@ export async function processStartProjectSubmission(
         message:
           brief.kind === 'general_inquiry'
             ? 'Your message was delivered to the Nouvrix team.'
-            : 'Confirmation email sent to submitter and copy delivered to daniel@nouvrix.com.',
+            : 'Confirmation email sent. The Nouvrix Team has received your request.',
       },
     };
   } catch (err) {
@@ -687,7 +687,7 @@ export async function processStartProjectSubmission(
         ok: false,
         code: 'EMAIL_DELIVERY_FAILED',
         error:
-          'We could not deliver the confirmation email right now. Please verify your email address or reach us directly at daniel@nouvrix.com.',
+          'We could not deliver the confirmation email right now. Please verify your email address or reach us directly at hello@nouvrix.com.',
       },
     };
   }

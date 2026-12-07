@@ -135,9 +135,10 @@ export function StartProjectPage({
               Thanks, {name.trim()}. Your project brief is ready for review.
             </h1>
             <p className="font-body text-[16px] leading-[1.6] text-dark-section-muted">
-              A confirmation email has been sent to{' '}
-              <span className="text-on-dark-section font-medium">{email.trim()}</span>, and a copy of your brief has been delivered to{' '}
-              <span className="text-on-dark-section font-medium">daniel@nouvrix.com</span>. A senior partner will reply within 1–2 business days with recommended architecture notes and scheduling options.
+              A confirmation email has been sent to your email address. The Nouvrix Team has received your project brief and will review the details.
+            </p>
+            <p className="font-body text-[16px] leading-[1.6] text-dark-section-muted">
+              We&apos;ll be in touch with the next steps.
             </p>
 
             <div className="rounded-2xl bg-near-black border border-dark-border p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
