@@ -6,6 +6,7 @@ import {
   START_PROJECT_BUDGET_OPTIONS,
 } from '../pricing/startProjectOptions';
 import { getServiceScopeEstimates } from '../pricing/serviceEstimates';
+import { AttachmentPicker } from '../components/AttachmentPicker';
 
 interface StartProjectPageProps {
   initialServiceSlug?: string;
@@ -41,6 +42,8 @@ export function StartProjectPage({
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [summary, setSummary] = useState(initialSummary ?? '');
+  // Prototype: files are chosen and previewed locally but never uploaded or sent (no secure storage yet).
+  const [attachments, setAttachments] = useState<File[]>([]);
   const [websiteHoneypot, setWebsiteHoneypot] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -157,6 +160,12 @@ export function StartProjectPage({
                 </span>
               </div>
             </div>
+
+            {attachments.length > 0 && (
+              <p className="font-body text-[13px] leading-[1.5] text-dark-section-muted" role="note">
+                Note: the {attachments.length === 1 ? 'file' : attachments.length + ' files'} you selected {attachments.length === 1 ? 'was' : 'were'} not uploaded or sent. Attachments are not available yet, so please reply to our confirmation email with your references.
+              </p>
+            )}
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
@@ -406,6 +415,8 @@ export function StartProjectPage({
                 className="w-full px-4 py-3 rounded-xl bg-surface border border-outline font-body text-[15px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
               />
             </div>
+
+            <AttachmentPicker files={attachments} onChange={setAttachments} />
 
             <div className="sr-only" aria-hidden="true">
               <label htmlFor="bp-website">Website</label>
