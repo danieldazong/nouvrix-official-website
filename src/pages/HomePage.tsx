@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import {
   AppWindow,
   ArrowRight,
@@ -120,29 +120,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="bg-surface pt-14 md:pt-20 lg:pt-24 pb-16 md:pb-20">
         <div className="max-w-7xl mx-auto px-6 md:px-10 text-center flex flex-col items-center">
           <h1 className="font-display text-[34px] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.06] tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
-            <span className="block md:whitespace-nowrap">
+            <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '0ms' } as CSSProperties}>
               We <span className="text-success">Build</span> &amp; Grow
             </span>{' '}
-            <span className="block md:whitespace-nowrap">
+            <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '150ms' } as CSSProperties}>
               Our Own <span className="text-success">Software</span>.
             </span>{' '}
-            <span className="block md:whitespace-nowrap">
+            <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '300ms' } as CSSProperties}>
               We Can Build <span className="text-success">Yours</span>, Too.
             </span>
           </h1>
 
-          <p className="font-body text-[17px] md:text-[20px] leading-[1.5] font-medium text-on-surface-variant max-w-3xl mt-7 md:mt-12 text-pretty">
+          <p className="font-body text-[17px] md:text-[20px] leading-[1.5] font-medium text-on-surface-variant max-w-3xl mt-7 md:mt-12 text-pretty hero-reveal" style={{ '--hero-delay': '500ms' } as CSSProperties}>
             We turn business challenges and ambitious ideas into thoughtfully designed, fully functioning software, from the first conversation to launch.
           </p>
 
-          <div className="mt-10 md:mt-14 flex flex-col items-center">
+          <div className="mt-10 md:mt-14 flex flex-col items-center hero-reveal" style={{ '--hero-delay': '650ms' } as CSSProperties}>
             <RouteLink
               route="start-project"
               onNavigate={onNavigate}
-              className="animate-cta-breathe inline-flex items-center gap-3.5 px-10 sm:px-14 py-4 sm:py-5 rounded-full bg-primary text-on-primary hover:bg-dark-section shadow-md font-headline text-[18px] sm:text-[21px] font-extrabold tracking-[-0.01em] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="group inline-flex items-center gap-3.5 px-10 sm:px-14 py-4 sm:py-5 rounded-full bg-primary text-on-primary hover:bg-dark-section shadow-md hover:shadow-lg hover:-translate-y-1 font-headline text-[18px] sm:text-[21px] font-extrabold tracking-[-0.01em] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Start Your Project</span>
-              <ArrowRight className="w-6 h-6 stroke-[2.5]" aria-hidden="true" />
+              <ArrowRight className="w-6 h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </RouteLink>
           </div>
 

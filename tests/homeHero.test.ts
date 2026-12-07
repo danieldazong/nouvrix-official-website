@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', {
@@ -136,5 +137,34 @@ describe('homepage hero', () => {
     const section = h1().closest('section')!;
     assert.doesNotMatch(section.className, /md:pt-32|(^|\s)pt-20(\s|$)/);
     assert.match(section.className, /pt-14 md:pt-20 lg:pt-24/);
+  });
+
+  test('entrance is staggered: three headline lines, then paragraph, then CTA', async () => {
+    await mount();
+    const delay = (e: Element) => parseInt((e as HTMLElement).style.getPropertyValue('--hero-delay'), 10);
+    const lines = Array.from(h1().querySelectorAll('span.block'));
+    const para = h1().nextElementSibling!;
+    const ctaGroup = para.nextElementSibling!;
+    for (const e of [...lines, para, ctaGroup]) assert.match(e.className, /hero-reveal/);
+    const delays = [...lines, para, ctaGroup].map(delay);
+    assert.deepEqual(delays.slice(0, 3), [0, 150, 300]);
+    assert.ok(delays[3] > delays[2] && delays[4] > delays[3], 'paragraph then CTA come last');
+    assert.ok(delays[4] + 450 <= 1100, 'whole sequence stays about 1s or less');
+  });
+
+  test('CTA hover lifts the button and nudges the arrow; no continuous CTA animation', async () => {
+    await mount();
+    const cls = heroCta().className;
+    assert.match(cls, /hover:-translate-y-/);
+    assert.doesNotMatch(cls, /animate-cta-breathe/);
+    assert.match(heroCta().querySelector('svg')!.getAttribute('class') ?? '', /group-hover:translate-x-/);
+  });
+
+  test('motion CSS is one-shot, fail-safe and respects reduced motion', () => {
+    const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+    const rule = /[.]hero-reveal [{][^}]*[}]/.exec(css)![0];
+    assert.match(rule, /backwards/);
+    assert.doesNotMatch(rule, /infinite/);
+    assert.match(css, /prefers-reduced-motion: reduce[)] [{][^.]*[.]hero-reveal [{][^a]*animation: none/);
   });
 });
