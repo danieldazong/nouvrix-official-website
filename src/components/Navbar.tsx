@@ -28,7 +28,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-2 pointer-events-none">
-      <div className="pointer-events-auto max-w-7xl mx-auto px-5 md:px-7 h-16 md:h-[68px] rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-4 md:gap-8">
+      <div className="pointer-events-auto max-w-7xl mx-auto px-5 md:px-7 h-16 md:h-[68px] rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-4 md:gap-3 lg:gap-8">
         <RouteLink
           route="home"
           onNavigate={onNavigate}
