@@ -167,4 +167,13 @@ describe('homepage hero', () => {
     assert.doesNotMatch(rule, /infinite/);
     assert.match(css, /prefers-reduced-motion: reduce[)] [{][^.]*[.]hero-reveal [{][^a]*animation: none/);
   });
+
+  test('supporting paragraph uses the updated copy', async () => {
+    await mount();
+    assert.equal(
+      h1().nextElementSibling!.textContent,
+      'From ambitious ideas to real business challenges, we design and build software that helps businesses launch, operate, and grow.'
+    );
+    assert.doesNotMatch(doc.body.textContent ?? '', /thoughtfully designed, fully functioning/);
+  });
 });

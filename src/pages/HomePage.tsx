@@ -132,7 +132,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </h1>
 
           <p className="font-body text-[17px] md:text-[20px] leading-[1.5] font-medium text-on-surface-variant max-w-3xl mt-7 md:mt-12 text-pretty hero-reveal" style={{ '--hero-delay': '500ms' } as CSSProperties}>
-            We turn business challenges and ambitious ideas into thoughtfully designed, fully functioning software, from the first conversation to launch.
+            From ambitious ideas to real business challenges, we design and build software that helps businesses launch, operate, and grow.
           </p>
 
           <div className="mt-10 md:mt-14 flex flex-col items-center hero-reveal" style={{ '--hero-delay': '650ms' } as CSSProperties}>
