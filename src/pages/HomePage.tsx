@@ -117,9 +117,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       {/* 1. Hero + Technologies Strip */}
-      <section className="bg-surface pt-14 md:pt-20 lg:pt-24 pb-16 md:pb-20">
+      <section className="bg-surface pt-8 md:pt-20 lg:pt-24 pb-10 md:pb-20">
         <div className="max-w-7xl mx-auto px-6 md:px-10 text-center flex flex-col items-center">
-          <h1 className="font-display text-[34px] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.06] tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
+          <h1 className="font-display text-[length:clamp(23px,calc((100vw_-_48px)/11.7),34px)] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.1] sm:leading-[1.06] tracking-[-0.03em] sm:tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
             <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '0ms' } as CSSProperties}>
               We <span className="text-success">Build</span> &amp; Grow
             </span>{' '}
@@ -135,11 +135,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             From ambitious ideas to real business challenges, we design and build software that helps businesses launch, operate, and grow.
           </p>
 
-          <div className="mt-10 md:mt-14 flex flex-col items-center hero-reveal" style={{ '--hero-delay': '650ms' } as CSSProperties}>
+          <div className="mt-8 md:mt-14 flex flex-col items-center hero-reveal" style={{ '--hero-delay': '650ms' } as CSSProperties}>
             <RouteLink
               route="start-project"
               onNavigate={onNavigate}
-              className="group inline-flex items-center gap-3.5 px-10 sm:px-14 py-4 sm:py-5 rounded-full bg-primary text-on-primary hover:bg-dark-section shadow-md hover:shadow-lg hover:-translate-y-1 font-headline text-[18px] sm:text-[21px] font-extrabold tracking-[-0.01em] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="group inline-flex items-center gap-3.5 px-8 sm:px-14 py-3.5 sm:py-5 rounded-full bg-primary text-on-primary hover:bg-dark-section shadow-md hover:shadow-lg hover:-translate-y-1 font-headline text-[17px] sm:text-[21px] font-extrabold tracking-[-0.01em] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Start Your Project</span>
               <ArrowRight className="w-6 h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -147,7 +147,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           {/* Technologies Strip */}
-          <div className="w-full mt-16 md:mt-20 pt-9 md:pt-10 border-t border-outline flex flex-col items-center gap-6">
+          <div className="w-full mt-12 md:mt-20 pt-7 md:pt-10 border-t border-outline flex flex-col items-center gap-6">
             <span className="font-mono text-[13px] sm:text-[14px] font-bold tracking-[0.16em] text-on-surface/80 uppercase">
               TECHNOLOGIES WE BUILD WITH
             </span>
