@@ -168,3 +168,74 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Design experiment: engineering backdrops (static, decorative) ----
+   Used only by <EngineeringBackdrop />. Faint gridlines fade out toward the edges and a very
+   soft mint glow sits behind selected sections. Nothing here animates. */
+.eng-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+}
+
+.eng-backdrop::before,
+.eng-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.eng-backdrop::before {
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 15%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .eng-backdrop::before {
+    background-size: 56px 56px;
+  }
+}
+
+.eng-backdrop--dark::before {
+  background-image:
+    linear-gradient(to right, rgba(121, 215, 181, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(121, 215, 181, 0.065) 1px, transparent 1px);
+}
+
+.eng-backdrop--light::before {
+  background-image:
+    linear-gradient(to right, rgba(16, 16, 16, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 16, 16, 0.045) 1px, transparent 1px);
+}
+
+.eng-backdrop--dark.eng-glow--top::after {
+  background: radial-gradient(60% 55% at 50% 0%, rgba(121, 215, 181, 0.1), transparent 70%);
+}
+
+.eng-backdrop--light.eng-glow--right::after {
+  background: radial-gradient(45% 55% at 82% 55%, rgba(121, 215, 181, 0.16), transparent 70%);
+}
+
+/* Small registration ticks in the four corners of a card. Eight 1.5px lines drawn as backgrounds,
+   inset 10px so they stay clear of the card's content padding. */
+.eng-corners {
+  --eng-tick: rgba(121, 215, 181, 0.55);
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--eng-tick), var(--eng-tick)), linear-gradient(var(--eng-tick), var(--eng-tick)),
+    linear-gradient(var(--eng-tick), var(--eng-tick)), linear-gradient(var(--eng-tick), var(--eng-tick)),
+    linear-gradient(var(--eng-tick), var(--eng-tick)), linear-gradient(var(--eng-tick), var(--eng-tick)),
+    linear-gradient(var(--eng-tick), var(--eng-tick)), linear-gradient(var(--eng-tick), var(--eng-tick));
+  background-size:
+    14px 1.5px, 1.5px 14px,
+    14px 1.5px, 1.5px 14px,
+    14px 1.5px, 1.5px 14px,
+    14px 1.5px, 1.5px 14px;
+  background-position:
+    10px 10px, 10px 10px,
+    calc(100% - 10px) 10px, calc(100% - 10px) 10px,
+    10px calc(100% - 10px), 10px calc(100% - 10px),
+    calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) calc(100% - 10px);
+}
