@@ -120,7 +120,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 1. Hero + Technologies Strip */}
       <section className="bg-surface pt-8 md:pt-20 lg:pt-24 pb-10 md:pb-20">
         <div className="max-w-7xl mx-auto px-6 md:px-10 text-center flex flex-col items-center">
-          <h1 className="font-display text-[length:clamp(23px,calc((100vw_-_48px)/11.7),34px)] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.1] sm:leading-[1.06] tracking-[-0.03em] sm:tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
+          <h1 className="font-display text-[length:clamp(22px,calc((100vw_-_48px)/9.6),34px)] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.16] sm:leading-[1.06] tracking-[-0.02em] sm:tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
             <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '0ms' } as CSSProperties}>
               We <span className="text-success">Build</span> &amp; Grow
             </span>{' '}
@@ -128,7 +128,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Our Own <span className="text-success">Software</span>.
             </span>{' '}
             <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '300ms' } as CSSProperties}>
-              We Can Build <span className="text-success">Yours</span>, Too.
+              We Can Build{' '}<br className="sm:hidden" /><span className="text-success">Yours</span>, Too.
             </span>
           </h1>
 

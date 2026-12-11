@@ -66,7 +66,7 @@ describe('homepage hero', () => {
     assert.match(h1().className, /text-balance/);
   });
 
-  test('headline scales to ~70–72px on large desktop; mobile scales fluidly from 23px to 34px', async () => {
+  test('headline scales to ~70–72px on large desktop; mobile scales fluidly from 22px to 34px', async () => {
     await mount();
     const cls = h1().className;
     const fluid = /text-\[length:clamp\((\d+)px,calc\([^)]*\)\/[\d.]+\),(\d+)px\)\]/.exec(cls);
@@ -199,6 +199,31 @@ describe('mobile refinement keeps desktop untouched', () => {
     has(heroCta(), ['sm:px-14', 'sm:py-5', 'sm:text-[21px]', 'rounded-full', 'bg-primary']);
     const strip = [...section.querySelectorAll('span')].find((e) => e.textContent === 'TECHNOLOGIES WE BUILD WITH')!.parentElement!;
     has(strip, ['md:mt-20', 'md:pt-10']);
+  });
+
+  test('phone headline breaks into four lines without changing wording or highlights', async () => {
+    await mount();
+    const third = Array.from(h1().querySelectorAll('span.block'))[2];
+    const br = third.querySelector('br')!;
+    assert.ok(br, 'a line break splits the last line on phones');
+    has(br, ['sm:hidden']);
+    assert.equal(third.textContent, 'We Can Build Yours, Too.', 'text is unchanged (the break adds no characters)');
+    const before = Array.from(third.childNodes).slice(0, Array.from(third.childNodes).indexOf(br)).map((n) => n.textContent).join('');
+    assert.equal(before, 'We Can Build ');
+    assert.equal(br.nextElementSibling!.textContent, 'Yours');
+    assert.match(br.nextElementSibling!.className, /text-success/);
+    assert.deepEqual(
+      [...h1().querySelectorAll('span.text-success')].map((e) => e.textContent),
+      ['Build', 'Software', 'Yours']
+    );
+  });
+
+  test('phone headline is slightly looser; desktop line height and tracking are untouched', async () => {
+    await mount();
+    has(h1(), ['leading-[1.16]', 'tracking-[-0.02em]', 'sm:leading-[1.06]', 'sm:tracking-[-0.035em]']);
+    for (const old of ['leading-[1.1]', 'tracking-[-0.03em]']) {
+      assert.ok(!classes(h1()).includes(old), old + ' was replaced');
+    }
   });
 
   test('the hero CTA stays compact but at least 44px tall on phones', async () => {
