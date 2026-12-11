@@ -18,6 +18,7 @@ import {
 import { type PageRoute } from '../data/nouvrixData';
 import { ResilientImage } from '../components/ResilientImage';
 import { RouteLink } from '../components/RouteLink';
+import { EngineeringBackdrop } from '../components/EngineeringBackdrop';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, preselectServiceSlug?: string) => void;
@@ -417,37 +418,38 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 5. The Problem We Solve — The Gap */}
-      <section className="bg-surface py-20 md:py-24">
+      <section className="relative isolate overflow-hidden bg-near-black text-on-dark-section py-20 md:py-24 border-y border-dark-border">
+        <EngineeringBackdrop tone="dark" glow="none" />
         <div className="max-w-6xl mx-auto px-6 md:px-8">
           <div className="flex flex-col gap-3 mb-10">
-            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-on-surface-variant uppercase">
+            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-dark-section-muted uppercase">
               THE PROBLEM WE SOLVE
             </span>
-            <h2 className="font-headline text-[36px] md:text-[50px] font-bold text-on-surface tracking-[-1px]">
+            <h2 className="font-headline text-[36px] md:text-[50px] font-bold text-on-dark-section tracking-[-1px]">
               The Gap
             </h2>
-            <p className="font-body text-[17px] md:text-[19px] leading-[1.55] text-on-surface-variant max-w-3xl">
+            <p className="font-body text-[17px] md:text-[19px] leading-[1.55] text-dark-section-muted max-w-3xl">
               There is a gap between how your business actually operates and what generic off-the-shelf tools allow.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <div className="p-9 rounded-3xl bg-surface-container-low border border-outline flex flex-col gap-6">
-              <div className="w-12 h-12 rounded-xl bg-surface border border-outline flex items-center justify-center text-on-surface">
+            <div className="p-9 rounded-3xl border border-dashed border-dark-section-muted/40 flex flex-col gap-6">
+              <div className="w-12 h-12 rounded-xl bg-dark-section border border-dark-border flex items-center justify-center text-dark-section-muted">
                 <Unlink className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-2.5">
-                <h3 className="font-headline text-[24px] md:text-[27px] font-bold text-on-surface">
+                <h3 className="font-headline text-[24px] md:text-[27px] font-bold text-on-dark-section">
                   Off-the-shelf patchwork
                 </h3>
-                <p className="font-body text-[16px] leading-[1.6] text-on-surface-variant">
+                <p className="font-body text-[16px] leading-[1.6] text-dark-section-muted">
                   Forcing your team&apos;s real workflow into rigid SaaS subscriptions that don&apos;t talk to each other and charge per seat.
                 </p>
               </div>
             </div>
 
-            <div className="p-9 rounded-3xl bg-near-black text-on-dark-section border border-dark-border flex flex-col gap-6">
-              <div className="w-12 h-12 rounded-xl bg-dark-section border border-dark-border flex items-center justify-center text-accent">
+            <div className="p-9 rounded-3xl bg-dark-section text-on-dark-section border border-accent/40 flex flex-col gap-6">
+              <div className="w-12 h-12 rounded-xl bg-near-black border border-accent/40 flex items-center justify-center text-accent">
                 <BadgeCheck className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-2.5">
@@ -594,7 +596,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 7. Why Build With Us */}
-      <section className="bg-surface py-20 md:py-24">
+      <section className="relative isolate overflow-hidden bg-surface py-20 md:py-24">
+        <EngineeringBackdrop tone="light" glow="right" />
         <div className="max-w-6xl mx-auto px-6 md:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="font-headline text-[36px] md:text-[50px] font-bold text-on-surface tracking-[-1px]">
@@ -616,7 +619,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-near-black text-on-dark-section border border-dark-border p-7 md:p-8">
+              <div className="eng-corners rounded-2xl bg-near-black text-on-dark-section border border-dark-border p-7 md:p-8">
                 <div className="flex items-center justify-between pb-4 border-b border-dark-border">
                   <span className="font-mono text-[12px] font-semibold tracking-[0.12em] text-dark-section-muted uppercase">
                     DELIVERY METHOD
@@ -643,7 +646,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 8. Proof Through Real Products */}
-      <section className="bg-near-black text-on-dark-section py-24 border-y border-dark-border">
+      <section className="relative isolate overflow-hidden bg-near-black text-on-dark-section py-24 border-y border-dark-border">
+        <EngineeringBackdrop tone="dark" glow="top" />
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="text-center max-w-3xl mx-auto flex flex-col items-center gap-3.5 mb-14">
             <h2 className="font-headline text-[36px] md:text-[50px] font-bold text-accent tracking-[-1px]">
