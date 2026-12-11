@@ -94,22 +94,6 @@
     }
   }
 
-  .marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-
-  .animate-marquee-rtl {
-    display: flex;
-    width: max-content;
-    animation: marquee-rtl 28s linear infinite;
-    will-change: transform;
-  }
-
-  .animate-marquee-rtl:hover {
-    animation-play-state: paused;
-  }
-
   .animate-cta-breathe {
     animation: cta-breathe 2.6s ease-in-out infinite;
     will-change: transform;
@@ -137,15 +121,6 @@
 .hero-reveal {
   animation: hero-fade-up 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--hero-delay, 0ms);
-}
-
-@keyframes marquee-rtl {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 @keyframes cta-breathe {

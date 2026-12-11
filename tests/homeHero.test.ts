@@ -66,7 +66,7 @@ describe('homepage hero', () => {
     assert.match(h1().className, /text-balance/);
   });
 
-  test('headline scales to ~70–72px on large desktop; mobile scales fluidly from 23px to 34px', async () => {
+  test('headline scales to ~70–72px on large desktop; mobile scales fluidly from 22px to 34px', async () => {
     await mount();
     const cls = h1().className;
     const fluid = /text-\[length:clamp\((\d+)px,calc\([^)]*\)\/[\d.]+\),(\d+)px\)\]/.exec(cls);
@@ -90,7 +90,7 @@ describe('homepage hero', () => {
     assert.equal(group.children.length, 1, 'CTA is the only element in its group');
     assert.doesNotMatch(doc.body.textContent ?? '', /Start with a project assessment/);
     assert.equal(doc.querySelector('main section')!.textContent?.includes('CUSTOM SOFTWARE'), false, 'badge removed');
-    assert.equal(group.nextElementSibling!.textContent?.includes('TECHNOLOGIES'), true, 'technologies follow the CTA');
+    assert.equal(group.nextElementSibling, null, 'nothing follows the CTA inside the hero');
   });
 
   test('headline is three deliberate line groups', async () => {
@@ -193,12 +193,64 @@ describe('mobile refinement keeps desktop untouched', () => {
     has(h1(), ['sm:text-[44px]', 'md:text-[54px]', 'lg:text-[62px]', 'xl:text-[72px]', 'sm:leading-[1.06]', 'sm:tracking-[-0.035em]', 'font-extrabold', 'text-balance']);
     for (const l of h1().querySelectorAll('span.block')) has(l, ['md:whitespace-nowrap']);
     const section = h1().closest('section')!;
-    has(section, ['md:pt-20', 'lg:pt-24', 'md:pb-20']);
+    has(section, ['md:pt-20', 'lg:pt-24', 'pb-4', 'md:pb-8']);
     has(h1().nextElementSibling!, ['md:mt-12', 'md:text-[20px]']);
     has(h1().nextElementSibling!.nextElementSibling!, ['md:mt-14']);
     has(heroCta(), ['sm:px-14', 'sm:py-5', 'sm:text-[21px]', 'rounded-full', 'bg-primary']);
-    const strip = [...section.querySelectorAll('span')].find((e) => e.textContent === 'TECHNOLOGIES WE BUILD WITH')!.parentElement!;
-    has(strip, ['md:mt-20', 'md:pt-10']);
+  });
+
+  test('the technology marquee is removed and the hero flows straight into the next section', async () => {
+    await mount();
+    const body = doc.body.textContent ?? '';
+    assert.doesNotMatch(body, /TECHNOLOGIES WE BUILD WITH/i);
+    assert.equal(doc.querySelector('.animate-marquee-rtl, .marquee-mask'), null);
+    const hero = h1().closest('section')!;
+    assert.equal(hero.querySelector('.border-t'), null, 'no leftover divider in the hero');
+    for (const name of ['Python', 'TypeScript', 'PostgreSQL', 'n8n']) {
+      assert.equal(hero.textContent?.includes(name), false, name + ' strip item gone from hero');
+    }
+    const next = hero.nextElementSibling!;
+    assert.equal(next.tagName, 'SECTION');
+    assert.match(next.textContent ?? '', /From Idea to Product Launch/);
+  });
+
+  test('marquee CSS and keyframes are no longer shipped', () => {
+    const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+    assert.doesNotMatch(css, /marquee/);
+    assert.match(css, /hero-reveal/);
+    assert.match(css, /cta-breathe/);
+    const page = readFileSync(new URL('../src/pages/HomePage.tsx', import.meta.url), 'utf8');
+    assert.doesNotMatch(page, /marquee|TECHNOLOGIES WE BUILD WITH/i);
+  });
+
+  test('technology references elsewhere (About tech stack) are untouched', () => {
+    const about = readFileSync(new URL('../src/pages/AboutPage.tsx', import.meta.url), 'utf8');
+    assert.match(about, /TypeScript|React|PostgreSQL|Python/);
+  });
+
+  test('phone headline breaks into four lines without changing wording or highlights', async () => {
+    await mount();
+    const third = Array.from(h1().querySelectorAll('span.block'))[2];
+    const br = third.querySelector('br')!;
+    assert.ok(br, 'a line break splits the last line on phones');
+    has(br, ['sm:hidden']);
+    assert.equal(third.textContent, 'We Can Build Yours, Too.', 'text is unchanged (the break adds no characters)');
+    const before = Array.from(third.childNodes).slice(0, Array.from(third.childNodes).indexOf(br)).map((n) => n.textContent).join('');
+    assert.equal(before, 'We Can Build ');
+    assert.equal(br.nextElementSibling!.textContent, 'Yours');
+    assert.match(br.nextElementSibling!.className, /text-success/);
+    assert.deepEqual(
+      [...h1().querySelectorAll('span.text-success')].map((e) => e.textContent),
+      ['Build', 'Software', 'Yours']
+    );
+  });
+
+  test('phone headline is slightly looser; desktop line height and tracking are untouched', async () => {
+    await mount();
+    has(h1(), ['leading-[1.16]', 'tracking-[-0.02em]', 'sm:leading-[1.06]', 'sm:tracking-[-0.035em]']);
+    for (const old of ['leading-[1.1]', 'tracking-[-0.03em]']) {
+      assert.ok(!classes(h1()).includes(old), old + ' was replaced');
+    }
   });
 
   test('the hero CTA stays compact but at least 44px tall on phones', async () => {
