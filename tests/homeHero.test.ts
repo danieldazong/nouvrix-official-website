@@ -66,10 +66,13 @@ describe('homepage hero', () => {
     assert.match(h1().className, /text-balance/);
   });
 
-  test('headline scales to ~70–72px on large desktop, mobile 32–38px', async () => {
+  test('headline scales to ~70–72px on large desktop; mobile scales fluidly from 23px to 34px', async () => {
     await mount();
     const cls = h1().className;
-    assert.ok(minDeclaredPx(cls) >= 32 && minDeclaredPx(cls) <= 38, `mobile size ${minDeclaredPx(cls)}`);
+    const fluid = /text-\[length:clamp\((\d+)px,calc\([^)]*\)\/[\d.]+\),(\d+)px\)\]/.exec(cls);
+    assert.ok(fluid, 'mobile headline uses a fluid clamp()');
+    assert.ok(Number(fluid![1]) >= 22 && Number(fluid![1]) <= 26, `mobile minimum ${fluid![1]}`);
+    assert.ok(Number(fluid![2]) >= 32 && Number(fluid![2]) <= 38, `mobile maximum ${fluid![2]}`);
     assert.ok(maxDeclaredPx(cls) >= 70 && maxDeclaredPx(cls) <= 72, `desktop size ${maxDeclaredPx(cls)}`);
     assert.doesNotMatch(cls, /text-[[](?:7[3-9]|[89][0-9]|1[0-9][0-9])px]/, 'oversized display type remains');
   });
@@ -104,7 +107,7 @@ describe('homepage hero', () => {
     await mount();
     assert.equal(h1().previousElementSibling, null, 'headline is the first hero element');
     assert.match(h1().nextElementSibling!.className, /mt-7 md:mt-12/);
-    assert.match(h1().nextElementSibling!.nextElementSibling!.className, /mt-10 md:mt-14/);
+    assert.match(h1().nextElementSibling!.nextElementSibling!.className, /mt-8 md:mt-14/);
   });
 
   test('hero CTA keeps its prominent styling', async () => {
@@ -136,7 +139,7 @@ describe('homepage hero', () => {
     await mount();
     const section = h1().closest('section')!;
     assert.doesNotMatch(section.className, /md:pt-32|(^|\s)pt-20(\s|$)/);
-    assert.match(section.className, /pt-14 md:pt-20 lg:pt-24/);
+    assert.match(section.className, /pt-8 md:pt-20 lg:pt-24/);
   });
 
   test('entrance is staggered: three headline lines, then paragraph, then CTA', async () => {
@@ -175,5 +178,57 @@ describe('homepage hero', () => {
       'From ambitious ideas to real business challenges, we design and build software that helps businesses launch, operate, and grow.'
     );
     assert.doesNotMatch(doc.body.textContent ?? '', /thoughtfully designed, fully functioning/);
+  });
+});
+
+describe('mobile refinement keeps desktop untouched', () => {
+  const classes = (el: Element) => (el.getAttribute('class') ?? '').split(/\s+/);
+  const has = (el: Element, tokens: string[]) => {
+    const present = classes(el);
+    for (const t of tokens) assert.ok(present.includes(t), 'missing class ' + t);
+  };
+
+  test('approved desktop hero classes are exactly preserved', async () => {
+    await mount();
+    has(h1(), ['sm:text-[44px]', 'md:text-[54px]', 'lg:text-[62px]', 'xl:text-[72px]', 'sm:leading-[1.06]', 'sm:tracking-[-0.035em]', 'font-extrabold', 'text-balance']);
+    for (const l of h1().querySelectorAll('span.block')) has(l, ['md:whitespace-nowrap']);
+    const section = h1().closest('section')!;
+    has(section, ['md:pt-20', 'lg:pt-24', 'md:pb-20']);
+    has(h1().nextElementSibling!, ['md:mt-12', 'md:text-[20px]']);
+    has(h1().nextElementSibling!.nextElementSibling!, ['md:mt-14']);
+    has(heroCta(), ['sm:px-14', 'sm:py-5', 'sm:text-[21px]', 'rounded-full', 'bg-primary']);
+    const strip = [...section.querySelectorAll('span')].find((e) => e.textContent === 'TECHNOLOGIES WE BUILD WITH')!.parentElement!;
+    has(strip, ['md:mt-20', 'md:pt-10']);
+  });
+
+  test('the hero CTA stays compact but at least 44px tall on phones', async () => {
+    await mount();
+    has(heroCta(), ['px-8', 'py-3.5', 'text-[17px]']);
+    assert.equal(heroCta().getAttribute('href'), '/start-project');
+  });
+
+  test('navbar keeps its desktop sizing and tightens only on small screens', async () => {
+    await mount();
+    const bar = doc.querySelector('header')!.firstElementChild!;
+    has(bar, ['min-[820px]:px-7', 'h-16', 'md:h-[68px]', 'md:gap-3', 'lg:gap-8', 'px-3', 'min-[360px]:px-4', 'min-[400px]:px-5']);
+    has(doc.querySelector('header')!, ['px-3', 'min-[360px]:px-4', 'lg:px-8']);
+    const cta = [...doc.querySelectorAll('header a')].find((a) => /Start a Project/.test(a.textContent ?? ''))!;
+    has(cta, ['min-[820px]:px-6', 'md:py-2.5', 'md:text-[15px]', 'py-3']);
+    assert.equal(cta.getAttribute('href'), '/start-project');
+  });
+
+  test('mobile menu remains an accessible, working disclosure', async () => {
+    await mount();
+    const toggle = () => doc.querySelector<HTMLButtonElement>('header button[aria-expanded]')!;
+    assert.equal(toggle().getAttribute('aria-label'), 'Open navigation menu');
+    assert.equal(toggle().getAttribute('aria-expanded'), 'false');
+    await act(async () => {
+      toggle().dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+    });
+    assert.equal(toggle().getAttribute('aria-label'), 'Close navigation menu');
+    assert.equal(toggle().getAttribute('aria-expanded'), 'true');
+    const links = [...doc.querySelectorAll('header .md\\:hidden a')].map((a) => a.textContent);
+    assert.deepEqual(links, ['Home', 'Services', 'Our Products', 'Pricing', 'About']);
+    assert.ok(doc.querySelector('header img[alt="Nouvrix logo"]'));
   });
 });

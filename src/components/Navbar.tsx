@@ -27,25 +27,25 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 px-4 lg:px-8 pt-3 pb-2 pointer-events-none">
-      <div className="pointer-events-auto max-w-7xl mx-auto px-5 md:px-7 h-16 md:h-[68px] rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-4 md:gap-3 lg:gap-8">
+    <header className="sticky top-0 z-40 px-3 min-[360px]:px-4 lg:px-8 pt-3 pb-2 pointer-events-none">
+      <div className="pointer-events-auto max-w-7xl mx-auto px-3 min-[360px]:px-4 min-[400px]:px-5 min-[820px]:px-7 h-16 md:h-[68px] rounded-full bg-surface/95 backdrop-blur-sm border border-outline shadow-sm flex items-center justify-between gap-2 min-[360px]:gap-3 min-[400px]:gap-4 md:gap-3 lg:gap-8">
         <RouteLink
           route="home"
           onNavigate={onNavigate}
           onClick={() => setMobileMenuOpen(false)}
-          className="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 min-[360px]:gap-2.5 min-[400px]:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-full whitespace-nowrap shrink-0 cursor-pointer"
         >
           <img
             src="https://tki5i6kepovjdtqi.public.blob.vercel-storage.com/nouvrix-circular-logo.png"
             alt="Nouvrix logo"
-            className="w-9 h-9 rounded-full object-cover shrink-0"
+            className="w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 rounded-full object-cover shrink-0"
           />
-          <span className="font-headline text-[18px] font-bold text-on-surface tracking-tight">
+          <span className="font-headline text-[16px] min-[360px]:text-[17px] min-[400px]:text-[18px] font-bold text-on-surface tracking-tight">
             Nouvrix
           </span>
         </RouteLink>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-4 min-[820px]:gap-5 lg:gap-7">
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(item.route);
             return (
@@ -67,12 +67,12 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 min-[360px]:gap-2 shrink-0">
           <RouteLink
             route="start-project"
             onNavigate={onNavigate}
             onClick={() => setMobileMenuOpen(false)}
-            className="inline-flex items-center justify-center px-5 md:px-6 py-2.5 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[14px] md:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center justify-center px-3 min-[360px]:px-3.5 min-[400px]:px-5 min-[820px]:px-6 py-3 md:py-2.5 rounded-full bg-accent text-on-accent hover:bg-primary hover:text-on-primary font-label text-[13px] min-[400px]:text-[14px] md:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Start a Project
           </RouteLink>
