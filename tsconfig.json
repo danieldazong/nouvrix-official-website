@@ -19,6 +19,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@insights-drafts": [
+        "./src/content/insights/drafts/index.ts"
       ]
     },
     "allowImportingTsExtensions": true,

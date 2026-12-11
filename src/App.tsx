@@ -16,6 +16,9 @@ import { PricingPage } from './pages/PricingPage';
 import { AboutPage } from './pages/AboutPage';
 import { StartProjectPage } from './pages/StartProjectPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { InsightsListingPage } from './pages/InsightsListingPage';
+import { InsightArticlePage } from './pages/InsightArticlePage';
+import { INSIGHTS_PLATFORM_ENABLED, getArticle } from './content/insights/catalog';
 import {
   CareersPage,
   ContactPage,
@@ -87,6 +90,11 @@ export default function App() {
       return <ServiceDetailPage slug={slug} onNavigate={handleNavigate} />;
     }
 
+    if (route.startsWith('insight:')) {
+      const article = getArticle(route.slice('insight:'.length));
+      return article ? <InsightArticlePage article={article} onNavigate={handleNavigate} /> : <NotFoundPage />;
+    }
+
     switch (route) {
       case 'services':
         return <ServicesOverviewPage onNavigate={handleNavigate} />;
@@ -117,7 +125,13 @@ export default function App() {
       case 'careers':
         return <CareersPage onNavigate={handleNavigate} />;
       case 'insights':
-        return <InsightsPage onNavigate={handleNavigate} />;
+        // The article-based experience replaces the legacy notes page only once there is content to show
+        // (any article in this build). Until then the existing page is served unchanged.
+        return INSIGHTS_PLATFORM_ENABLED ? (
+          <InsightsListingPage onNavigate={handleNavigate} />
+        ) : (
+          <InsightsPage onNavigate={handleNavigate} />
+        );
       case 'contact':
         return <ContactPage />;
       case 'privacy':

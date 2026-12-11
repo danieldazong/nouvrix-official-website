@@ -19,6 +19,10 @@
     {
       "source": "/services/(websites|web-applications|mobile-apps|saas-mvp|ai-applications|automation-integrations)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/insights/:slug/index.html"
     }
   ]
 }

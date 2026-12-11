@@ -13,7 +13,8 @@ export type PageRoute =
   | 'privacy'
   | 'terms'
   | 'not-found'
-  | `service:${string}`;
+  | `service:${string}`
+  | `insight:${string}`;
 
 export interface ServiceItem {
   slug: string;

@@ -67,7 +67,13 @@ describe('engineering visuals experiment', () => {
     const src = (dir: string): string[] =>
       readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? src(join(dir, e.name)) : [join(dir, e.name)]));
     const users = src('src').filter((f) => /[.]tsx$/.test(f) && readFileSync(join(ROOT, f), 'utf8').includes('<EngineeringBackdrop'));
-    assert.deepEqual(users.map((f) => f.replace(/\\/g, '/')), ['src/pages/HomePage.tsx']);
+    // The Insights section (explicitly approved new scope) reuses the backdrop for its CSS covers.
+    assert.deepEqual(users.map((f) => f.replace(/\\/g, '/')).sort(), [
+      'src/components/insights/ArticleCover.tsx',
+      'src/components/insights/FeaturedArticle.tsx',
+      'src/pages/HomePage.tsx',
+    ]);
+    assert.equal(readFileSync(join(ROOT, 'src/pages/HomePage.tsx'), 'utf8').split('<EngineeringBackdrop').length - 1, 3);
     await mount('/');
     assert.equal(doc.querySelectorAll('[data-eng-backdrop]').length, 3);
     const hero = doc.querySelector('h1')!.closest('section')!;

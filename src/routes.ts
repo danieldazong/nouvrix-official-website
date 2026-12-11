@@ -1,9 +1,11 @@
 import { SERVICES, type PageRoute } from './data/nouvrixData';
+import { ARTICLES, INSIGHTS_PLATFORM_ENABLED, getArticle, isInsightSlug } from './content/insights/catalog';
+import { INSIGHTS_DESCRIPTION } from './insights/descriptions';
 
 /** Canonical production origin, used for canonical URLs and the sitemap. */
 export const SITE_URL = 'https://nouvrix.com';
 
-type StaticRoute = Exclude<PageRoute, `service:${string}` | 'not-found'>;
+type StaticRoute = Exclude<PageRoute, `service:${string}` | `insight:${string}` | 'not-found'>;
 
 /** Clean public path for every static page. `/` is the canonical homepage. */
 export const STATIC_PATHS: Record<StaticRoute, string> = {
@@ -23,6 +25,16 @@ export const STATIC_PATHS: Record<StaticRoute, string> = {
 };
 
 export const SERVICE_PATH_PREFIX = '/services/';
+export const INSIGHT_PATH_PREFIX = '/insights/';
+
+export function insightPath(slug: string): string {
+  return `${INSIGHT_PATH_PREFIX}${slug}`;
+}
+
+/** Paths of the articles that exist in this build (published, plus drafts on protected Previews). */
+export function insightArticlePaths(): string[] {
+  return ARTICLES.map((a) => insightPath(a.slug));
+}
 
 export function isServiceSlug(slug: string | null | undefined): slug is string {
   return !!slug && SERVICES.some((s) => s.slug === slug);
@@ -41,6 +53,9 @@ export function routeToPath(route: PageRoute, preselectServiceSlug?: string): st
   if (route.startsWith('service:')) {
     return `${SERVICE_PATH_PREFIX}${route.slice('service:'.length)}`;
   }
+  if (route.startsWith('insight:')) {
+    return insightPath(route.slice('insight:'.length));
+  }
   if (route === 'not-found') return '/';
   const base = STATIC_PATHS[route as StaticRoute];
   if (route === 'start-project' && isServiceSlug(preselectServiceSlug)) {
@@ -58,6 +73,10 @@ export function pathToRoute(pathname: string): PageRoute {
   if (normalized.startsWith(SERVICE_PATH_PREFIX)) {
     const slug = normalized.slice(SERVICE_PATH_PREFIX.length);
     if (isServiceSlug(slug)) return `service:${slug}`;
+  }
+  if (normalized.startsWith(INSIGHT_PATH_PREFIX)) {
+    const slug = normalized.slice(INSIGHT_PATH_PREFIX.length);
+    if (isInsightSlug(slug)) return `insight:${slug}`;
   }
   return 'not-found';
 }
@@ -92,8 +111,10 @@ export function legacyHashToPath(hash: string, search = ''): string | null {
 export interface RouteMeta {
   title: string;
   description: string;
-  /** Unknown routes must not be indexed. */
+  /** Unknown routes and unpublished drafts must not be indexed. */
   noindex?: boolean;
+  /** Open Graph type; defaults to `website`. */
+  ogType?: 'website' | 'article';
 }
 
 const DEFAULT_DESCRIPTION =
@@ -117,6 +138,19 @@ const STATIC_META: Record<StaticRoute | 'not-found', RouteMeta> = {
 };
 
 export function getRouteMeta(route: PageRoute): RouteMeta {
+  if (route.startsWith('insight:')) {
+    const article = getArticle(route.slice('insight:'.length));
+    if (!article) return STATIC_META['not-found'];
+    return {
+      title: `${article.title} | Nouvrix Insights`,
+      description: article.description,
+      ogType: 'article',
+      noindex: article.status !== 'published',
+    };
+  }
+  if (route === 'insights' && INSIGHTS_PLATFORM_ENABLED) {
+    return { title: 'Insights | Nouvrix', description: INSIGHTS_DESCRIPTION, noindex: ARTICLES.every((a) => a.status !== 'published') };
+  }
   if (route.startsWith('service:')) {
     const slug = route.slice('service:'.length);
     const service = SERVICES.find((s) => s.slug === slug);

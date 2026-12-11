@@ -17,8 +17,9 @@ const vercel = JSON.parse(fs.readFileSync(new URL('../vercel.json', import.meta.
   redirects: Array<{ source: string; destination: string; permanent?: boolean }>;
 };
 
+/** Vercel-style source matching: regex groups, plus `:name` segments that match exactly one path segment. */
 function rewriteMatches(pathname: string): boolean {
-  return vercel.rewrites.some((r) => new RegExp(`^${r.source}$`).test(pathname));
+  return vercel.rewrites.some((r) => new RegExp(`^${r.source.replace(/:\w+/g, '[^/]+')}$`).test(pathname));
 }
 
 describe('route table', () => {
@@ -113,7 +114,10 @@ describe('vercel.json routing', () => {
       if (p === '/') continue; // "/" is served by dist/index.html directly
       assert.ok(rewriteMatches(p), `no rewrite for ${p}`);
     }
-    assert.ok(vercel.rewrites.every((r) => r.destination === '/index.html'));
+    // Everything is served by the SPA shell, except Insights articles, which map to their prerendered file.
+    for (const r of vercel.rewrites) {
+      assert.ok(r.destination === '/index.html' || r.destination === '/insights/:slug/index.html', r.destination);
+    }
   });
 
   test('rewrites never intercept API routes, assets, files or unknown paths', () => {
