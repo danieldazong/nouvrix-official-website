@@ -117,8 +117,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div>
-      {/* 1. Hero + Technologies Strip */}
-      <section className="bg-surface pt-8 md:pt-20 lg:pt-24 pb-10 md:pb-20">
+      {/* 1. Hero */}
+      <section className="bg-surface pt-8 md:pt-20 lg:pt-24 pb-4 md:pb-8">
         <div className="max-w-7xl mx-auto px-6 md:px-10 text-center flex flex-col items-center">
           <h1 className="font-display text-[length:clamp(22px,calc((100vw_-_48px)/9.6),34px)] sm:text-[44px] md:text-[54px] lg:text-[62px] xl:text-[72px] leading-[1.16] sm:leading-[1.06] tracking-[-0.02em] sm:tracking-[-0.035em] font-extrabold text-on-surface text-balance max-w-5xl">
             <span className="block md:whitespace-nowrap hero-reveal" style={{ '--hero-delay': '0ms' } as CSSProperties}>
@@ -145,80 +145,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <span>Start Your Project</span>
               <ArrowRight className="w-6 h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </RouteLink>
-          </div>
-
-          {/* Technologies Strip */}
-          <div className="w-full mt-12 md:mt-20 pt-7 md:pt-10 border-t border-outline flex flex-col items-center gap-6">
-            <span className="font-mono text-[13px] sm:text-[14px] font-bold tracking-[0.16em] text-on-surface/80 uppercase">
-              TECHNOLOGIES WE BUILD WITH
-            </span>
-            <div className="w-full overflow-hidden marquee-mask">
-              <div className="animate-marquee-rtl py-1">
-                {[0, 1].map((dupIdx) => (
-                  <div
-                    key={dupIdx}
-                    aria-hidden={dupIdx === 1}
-                    className="flex items-center shrink-0 gap-12 md:gap-16 pr-12 md:pr-16 text-on-surface/85"
-                  >
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <svg className="w-5.5 h-5.5 fill-current opacity-80 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9l.1 2h4.2v.6H6.1S3 6.2 3 10.6s2.7 4.2 2.7 4.2h1.6v-2.1s-.1-2.7 2.7-2.7h4.6s2.6 0 2.6-2.5V4.4S17.6 2 11.9 2zm-2.5 1.4c.5 0 .8.4.8.8s-.4.8-.8.8-.8-.4-.8-.8.3-.8.8-.8zM12.1 22c4.5 0 4.2-1.9 4.2-1.9l-.1-2h-4.2v-.6h5.9s3.1.3 3.1-4.1-2.7-4.2-2.7-4.2h-1.6v2.1s.1 2.7-2.7 2.7H9.4s-2.6 0-2.6 2.5v3.1S6.4 22 12.1 22zm2.5-1.4c-.5 0-.8-.4-.8-.8s.4-.8.8-.8.8.4.8.8-.3.8-.8.8z" />
-                      </svg>
-                      <span>Python</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <span className="w-6 h-6 rounded-[5px] bg-on-surface/15 text-on-surface font-mono text-[11px] font-extrabold flex items-center justify-center shrink-0">
-                        JS
-                      </span>
-                      <span>JavaScript</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <span className="w-6 h-6 rounded-[5px] bg-on-surface/15 text-on-surface font-mono text-[11px] font-extrabold flex items-center justify-center shrink-0">
-                        TS
-                      </span>
-                      <span>TypeScript</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <svg className="w-5.5 h-5.5 stroke-current opacity-85 fill-none shrink-0" viewBox="0 0 24 24" strokeWidth="1.7" aria-hidden="true">
-                        <circle cx="12" cy="12" r="2" fill="currentColor" />
-                        <ellipse cx="12" cy="12" rx="9" ry="3.8" />
-                        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
-                        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
-                      </svg>
-                      <span>React</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <span className="w-6 h-6 rounded-full bg-on-surface text-surface font-mono text-[12px] font-extrabold flex items-center justify-center shrink-0">
-                        N
-                      </span>
-                      <span>Next.js</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <span className="font-mono text-[14px] font-extrabold tracking-tight opacity-90 shrink-0">A\</span>
-                      <span>Claude / Anthropic</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <svg className="w-5.5 h-5.5 stroke-current opacity-85 fill-none shrink-0" viewBox="0 0 24 24" strokeWidth="2" aria-hidden="true">
-                        <circle cx="5" cy="12" r="2" />
-                        <circle cx="12" cy="7" r="2" />
-                        <circle cx="19" cy="12" r="2" />
-                        <circle cx="12" cy="17" r="2" />
-                        <path d="M7 12h3m4-3 3 2m-3 4 3-2" />
-                      </svg>
-                      <span>n8n</span>
-                    </span>
-                    <span className="inline-flex items-center gap-2.5 font-body text-[17px] md:text-[19px] font-bold whitespace-nowrap">
-                      <svg className="w-5.5 h-5.5 stroke-current opacity-85 fill-none shrink-0" viewBox="0 0 24 24" strokeWidth="1.8" aria-hidden="true">
-                        <ellipse cx="12" cy="6" rx="7" ry="3" />
-                        <path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
-                        <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" />
-                      </svg>
-                      <span>PostgreSQL</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
