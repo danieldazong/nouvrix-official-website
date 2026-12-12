@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import type { PageRoute } from '../../data/nouvrixData';
 import type { Block, Span } from '../../content/insights/types';
 import { RouteLink } from '../RouteLink';
@@ -15,6 +16,14 @@ function Spans({ spans, onNavigate }: { spans: Span[]; onNavigate: (route: PageR
     <>
       {spans.map((span, i) => {
         if (typeof span === 'string') return span;
+        if (span.href) {
+          return (
+            <a key={i} href={span.href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+              {span.text}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          );
+        }
         if (span.route) {
           return (
             <RouteLink key={i} route={span.route} onNavigate={onNavigate} className={LINK_CLASS}>
@@ -72,6 +81,22 @@ export function ArticleBody({ blocks, onNavigate }: ArticleBodyProps) {
           }
           case 'list': {
             const Tag = block.ordered ? 'ol' : 'ul';
+            if (block.variant === 'check') {
+              return (
+                <Tag key={i} className="space-y-3" data-checklist>
+                  {block.items.map((item, j) => (
+                    <li key={j} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-[0.45em] inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-container text-on-accent-container">
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                      <span>
+                        <Spans spans={item} onNavigate={onNavigate} />
+                      </span>
+                    </li>
+                  ))}
+                </Tag>
+              );
+            }
             return (
               <Tag
                 key={i}
@@ -96,6 +121,46 @@ export function ArticleBody({ blocks, onNavigate }: ArticleBodyProps) {
                   <Spans spans={block.text} onNavigate={onNavigate} />
                 </p>
               </aside>
+            );
+          case 'table':
+            return (
+              <div
+                key={i}
+                role="region"
+                aria-label={block.caption}
+                tabIndex={0}
+                className="overflow-x-auto rounded-2xl border border-outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <table className="w-full min-w-[32rem] border-collapse text-left text-[14px] leading-[1.45]">
+                  <caption className="sr-only">{block.caption}</caption>
+                  <thead className="bg-surface-container-low">
+                    <tr>
+                      {block.headers.map((h) => (
+                        <th key={h} scope="col" className="px-3 py-3 font-label text-[13px] font-bold uppercase tracking-[0.06em] text-on-surface">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, r) => (
+                      <tr key={r} className="border-t border-outline align-top">
+                        {row.map((cell, c) =>
+                          c === 0 ? (
+                            <th key={c} scope="row" className="w-[24%] min-w-[8rem] px-3 py-3 font-semibold text-on-surface">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={c} className="px-3 py-3 text-on-surface-variant">
+                              {cell}
+                            </td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             );
           case 'quote':
             return (

@@ -53,6 +53,8 @@ export function blockText(block: Block): string {
       return block.items.map(spanText).join(' ');
     case 'quote':
       return block.text;
+    case 'table':
+      return [block.caption, ...block.headers, ...block.rows.flat()].join(' ');
   }
 }
 

@@ -64,11 +64,11 @@ describe('Insights routing (build that includes drafts: local development / prot
   test('category filter: matching category keeps the article, others show an empty state', async () => {
     await mount('/insights?category=product-strategy');
     assert.equal(doc.querySelector('nav[aria-label^="Filter"] a[aria-current="true"]')!.textContent, 'Product Strategy');
-    await mount('/insights?category=ai-engineering');
+    await mount('/insights?category=security-reliability');
     assert.equal(doc.querySelectorAll('[data-article-card]').length, 0);
     assert.equal(doc.querySelectorAll('[data-featured-article]').length, 0);
     assert.ok(doc.querySelector('[data-insights-empty]'));
-    assert.match(doc.querySelector('[role=status]')!.textContent ?? '', /Showing 0 articles in AI Engineering/);
+    assert.match(doc.querySelector('[role=status]')!.textContent ?? '', /Showing 0 articles in Security & Reliability/);
     await mount('/insights?category=bogus');
     assert.equal(doc.querySelector('nav[aria-label^="Filter"] a[aria-current="true"]')!.textContent, 'All');
   });
@@ -131,6 +131,90 @@ describe('Insights routing (build that includes drafts: local development / prot
     assert.match(doc.querySelector('main')!.textContent ?? '', /not found|404/i);
     assert.equal(meta('meta[name=robots]'), 'noindex');
     assert.equal(doc.querySelector('[data-insight-article]'), null);
+  });
+});
+
+const ALL_SLUGS = ['before-you-build-an-app', 'custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable'];
+
+describe('Every draft article renders correctly (accessible structure, links, tables, sources)', () => {
+  test('each article route renders one h1, a clean heading order and a sensible title', async () => {
+    for (const slug of ALL_SLUGS) {
+      await mount(`/insights/${slug}`);
+      assert.equal(doc.querySelectorAll('h1').length, 1, slug);
+      const levels = [...doc.querySelectorAll('main h1, main h2, main h3')].map((h) => Number(h.tagName[1]));
+      for (let i = 1; i < levels.length; i++) assert.ok(levels[i] - levels[i - 1] <= 1, `${slug}: heading jump at ${i}`);
+      assert.match(doc.title, /\| Nouvrix Insights$/);
+      assert.equal(doc.querySelector('meta[name=robots]')!.getAttribute('content'), 'noindex', slug);
+      assert.ok(doc.querySelector('[data-draft-notice]'), slug);
+    }
+  });
+
+  test('tables have captions, column headers and row headers, in a keyboard-reachable scroll region', async () => {
+    let seen = 0;
+    for (const slug of ALL_SLUGS) {
+      await mount(`/insights/${slug}`);
+      for (const table of doc.querySelectorAll('main table')) {
+        seen++;
+        assert.ok(table.querySelector('caption')!.textContent!.length > 5);
+        assert.ok(table.querySelectorAll('thead th[scope=col]').length >= 2);
+        assert.ok(table.querySelectorAll('tbody th[scope=row]').length >= 2);
+        const region = table.closest('[role=region]')!;
+        assert.equal(region.getAttribute('tabindex'), '0');
+        assert.ok(region.getAttribute('aria-label'));
+        assert.match(region.className, /overflow-x-auto/, 'wide tables scroll inside their own box, never the page');
+      }
+    }
+    assert.ok(seen >= 2, 'comparison and scoring tables are rendered');
+  });
+
+  test('checklists are real lists with decorative ticks hidden from assistive tech', async () => {
+    await mount('/insights/what-makes-an-ai-agent-reliable');
+    const lists = doc.querySelectorAll('main ul[data-checklist]');
+    assert.ok(lists.length >= 1);
+    for (const li of lists[0].querySelectorAll('li')) assert.equal(li.querySelector('[aria-hidden=true]')!.getAttribute('aria-hidden'), 'true');
+    assert.ok(lists[0].querySelectorAll('li').length >= 8);
+  });
+
+  test('external links open safely, announce a new tab, and every one is listed under Sources', async () => {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+      await mount(`/insights/${slug}`);
+      const sources = doc.querySelector('[data-article-sources]')!;
+      assert.ok(sources, `${slug} shows a Sources section`);
+      assert.equal(sources.querySelector('h2')!.textContent, 'Sources and further reading');
+      const listed = [...sources.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+      assert.ok(listed.length >= 1);
+      const external = [...doc.querySelectorAll('main a[href^="http"]')];
+      for (const a of external) {
+        assert.equal(a.getAttribute('target'), '_blank');
+        assert.match(a.getAttribute('rel') ?? '', /noopener/);
+        assert.match(a.getAttribute('rel') ?? '', /noreferrer/);
+        assert.match(a.textContent ?? '', /opens in a new tab/);
+        assert.ok(listed.includes(a.getAttribute('href')), `${slug}: ${a.getAttribute('href')} is not in Sources`);
+      }
+    }
+    await mount('/insights/before-you-build-an-app');
+    assert.equal(doc.querySelector('[data-article-sources]'), null, 'no empty Sources section');
+  });
+
+  test('internal article links navigate client-side to the other drafts', async () => {
+    await mount('/insights/custom-software-vs-saas');
+    await click(doc.querySelector('[data-insight-article] a[href="/insights/which-business-processes-worth-automating"]')!);
+    assert.equal(here(), '/insights/which-business-processes-worth-automating');
+    assert.match(doc.querySelector('h1')!.textContent!, /Worth Automating/);
+    await click(doc.querySelector('[data-insight-article] a[href="/insights/before-you-build-an-app"]')!);
+    assert.equal(here(), '/insights/before-you-build-an-app');
+  });
+
+  test('related articles and the listing show all four drafts, one featured', async () => {
+    await mount('/insights/what-makes-an-ai-agent-reliable');
+    const related = [...doc.querySelectorAll('#related-articles-heading ~ ul [data-article-card]')].map((c) => c.getAttribute('data-article-card'));
+    assert.deepEqual(related.slice(0, 2), ['which-business-processes-worth-automating', 'custom-software-vs-saas']);
+    assert.ok(!related.includes('what-makes-an-ai-agent-reliable'));
+    await mount('/insights');
+    assert.equal(doc.querySelectorAll('[data-featured-article]').length, 1);
+    assert.equal(doc.querySelectorAll('[data-article-card]').length, 3);
+    await mount('/insights?category=ai-engineering');
+    assert.deepEqual([...doc.querySelectorAll('[data-article-card]')].map((c) => c.getAttribute('data-article-card')), ['what-makes-an-ai-agent-reliable']);
   });
 });
 

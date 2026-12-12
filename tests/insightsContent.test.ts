@@ -13,7 +13,8 @@ import { DRAFT_ARTICLES as NO_DRAFTS } from '../src/content/insights/drafts/none
 import { resolveIncludeDrafts } from '../scripts/insightsEnv.ts';
 import { articleJsonLd, serializeJsonLd } from '../src/insights/seo.ts';
 import { renderSitemap } from '../scripts/sitemap.ts';
-import type { Article } from '../src/content/insights/types.ts';
+import type { Article, Block, Span } from '../src/content/insights/types.ts';
+import { SERVICES } from '../src/data/nouvrixData.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -181,5 +182,160 @@ describe('structured data and sitemap', () => {
     assert.match(xml, /a&amp;b<\/loc><lastmod>2026-04-09<\/lastmod>/);
     assert.ok(xml.startsWith('<?xml'));
     assert.equal(readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8').includes('insights/'), false, 'the static fallback never lists article URLs');
+  });
+});
+
+describe('every draft article: structure, links, sources and editorial rules', () => {
+  const all = [...REAL_DRAFTS, ...PUBLISHED_ARTICLES];
+  const slugs = new Set(all.map((a) => a.slug));
+  const published = new Set(PUBLISHED_ARTICLES.map((a) => a.slug));
+
+  const spansOf = (a: Article): Span[] =>
+    a.body.flatMap((b) => {
+      switch (b.type) {
+        case 'paragraph':
+        case 'callout': return b.text;
+        case 'list': return b.items.flat();
+        default: return [];
+      }
+    });
+  const textOf = (a: Article) => [a.title, a.excerpt, a.description, ...a.body.map(blockText)].join('\n');
+
+  test('the batch-1 set exists: four drafts with the approved slugs, categories and byline', () => {
+    const want: Record<string, string> = {
+      'before-you-build-an-app': 'product-strategy',
+      'custom-software-vs-saas': 'custom-software',
+      'which-business-processes-worth-automating': 'automation',
+      'what-makes-an-ai-agent-reliable': 'ai-engineering',
+    };
+    for (const [slug, cat] of Object.entries(want)) {
+      const a = REAL_DRAFTS.find((x) => x.slug === slug)!;
+      assert.ok(a, slug);
+      assert.equal(a.category, cat);
+      assert.equal(a.status, 'draft');
+      assert.equal(a.author.name, 'The Nouvrix Team');
+      assert.equal(a.publishedAt, undefined, 'drafts carry no publication date');
+    }
+    assert.equal(REAL_DRAFTS.filter((a) => a.featured).length, 1, 'exactly one featured article');
+  });
+
+  test('metadata is complete and within SEO-friendly limits', () => {
+    for (const a of all) {
+      assert.ok(isCategoryId(a.category), a.slug);
+      assert.ok(a.description.length >= 100 && a.description.length <= 160, `${a.slug} description is ${a.description.length}`);
+      assert.ok(a.excerpt.length >= 80 && a.excerpt.length <= 320, `${a.slug} excerpt is ${a.excerpt.length}`);
+      assert.ok(a.title.length >= 20 && a.title.length <= 90, `${a.slug} title is ${a.title.length}`);
+    }
+  });
+
+  test('new articles are substantial (1,200 to 1,800 words)', () => {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+      const n = articleWordCount(REAL_DRAFTS.find((a) => a.slug === slug)!);
+      assert.ok(n >= 1200 && n <= 1800, `${slug}: ${n} words`);
+    }
+  });
+
+  test('heading structure: starts at h2, never skips a level, ids are unique', () => {
+    for (const a of all) {
+      const heads = a.body.filter((b): b is Extract<Block, { type: 'heading' }> => b.type === 'heading');
+      assert.ok(heads.length >= 5, a.slug);
+      assert.equal(heads[0].level, 2, `${a.slug} starts with an h2`);
+      let prev = 2;
+      for (const h of heads) { assert.ok(h.level - prev <= 1, `${a.slug}: heading level jump at "${h.text}"`); prev = h.level; }
+      const ids = heads.map((h) => h.id);
+      assert.equal(new Set(ids).size, ids.length, `${a.slug}: duplicate heading id`);
+      for (const id of ids) assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    }
+  });
+
+  test('every internal link resolves to a real route or existing article (and published ones link only to published)', () => {
+    const SERVICE_SLUGS = SERVICES.map((s) => s.slug);
+    const STATIC = ['start-project', 'pricing', 'services', 'about', 'products', 'contact'];
+    for (const a of all) {
+      for (const s of spansOf(a)) {
+        if (typeof s === 'string' || !s.route) continue;
+        if (s.route.startsWith('insight:')) {
+          const target = s.route.slice('insight:'.length);
+          assert.ok(slugs.has(target), `${a.slug} links to unknown article ${target}`);
+          assert.notEqual(target, a.slug, `${a.slug} links to itself`);
+          if (a.status === 'published') assert.ok(published.has(target), `${a.slug} (published) links to unpublished ${target}`);
+        } else if (s.route.startsWith('service:')) {
+          assert.ok(SERVICE_SLUGS.includes(s.route.slice('service:'.length)), `${a.slug}: ${s.route}`);
+        } else {
+          assert.ok(STATIC.includes(s.route), `${a.slug}: unexpected route ${s.route}`);
+        }
+        assert.ok(s.text.trim().length > 2, 'link text is descriptive');
+      }
+      for (const r of a.related ?? []) {
+        assert.ok(slugs.has(r) && r !== a.slug, `${a.slug}: bad related slug ${r}`);
+        if (a.status === 'published') assert.ok(published.has(r), `${a.slug} (published) relates to unpublished ${r}`);
+      }
+    }
+  });
+
+  test('external links are https, open safely and are all listed in the sources', () => {
+    for (const a of all) {
+      const srcUrls = (a.sources ?? []).map((s) => s.url);
+      assert.equal(new Set(srcUrls).size, srcUrls.length, `${a.slug}: duplicate source`);
+      for (const s of a.sources ?? []) {
+        assert.match(s.url, /^https:\/\/[^\s]+$/, `${a.slug}: ${s.url}`);
+        assert.ok(s.title.length > 5 && s.publisher.length > 2);
+      }
+      for (const sp of spansOf(a)) {
+        if (typeof sp === 'string' || !sp.href) continue;
+        assert.match(sp.href, /^https:\/\//);
+        assert.ok(srcUrls.includes(sp.href), `${a.slug}: inline link ${sp.href} missing from sources`);
+        assert.ok(!sp.route, 'a span is either internal or external');
+      }
+    }
+  });
+
+  test('articles that make externally checkable claims cite primary sources', () => {
+    const need: Record<string, RegExp[]> = {
+      'what-makes-an-ai-agent-reliable': [/anthropic\.com\/research\/building-effective-agents/, /genai\.owasp\.org\/llmrisk\/llm01/, /genai\.owasp\.org\/llmrisk\/llm06/, /nist\.gov/],
+      'which-business-processes-worth-automating': [/docs\.stripe\.com\/api\/idempotent_requests/],
+      'custom-software-vs-saas': [/gdpr-info\.eu\/art-20-gdpr/],
+    };
+    for (const [slug, pats] of Object.entries(need)) {
+      const urls = (REAL_DRAFTS.find((a) => a.slug === slug)!.sources ?? []).map((s) => s.url);
+      for (const p of pats) assert.ok(urls.some((u) => p.test(u)), `${slug} is missing a source matching ${p}`);
+    }
+  });
+
+  test('tables are well formed', () => {
+    for (const a of all) {
+      for (const b of a.body) {
+        if (b.type !== 'table') continue;
+        assert.ok(b.caption.length > 5);
+        assert.ok(b.headers.length >= 2);
+        for (const row of b.rows) assert.equal(row.length, b.headers.length, `${a.slug}: ragged table row`);
+      }
+    }
+  });
+
+  test('editorial guardrails: no invented stories, statistics, results, benchmarks or founder claims', () => {
+    for (const a of all) {
+      const text = textOf(a);
+      assert.doesNotMatch(text, /\d\s?%|\bpercent\b|\d+\s?x\b|\btimes (faster|more|higher|better)\b/i, `${a.slug}: statistic`);
+      assert.doesNotMatch(text, /case study|\bour (clients?|customers|users)\b|testimonial|\bwe (helped|increased|reduced|saved|doubled|tripled|built for|worked with|launched)\b|in my experience|\bwhen i |years of experience|\bwe guarantee|guaranteed (results|roi|savings|success)/i, `${a.slug}: story or claim`);
+      assert.doesNotMatch(text, /\$\s?\d|£\s?\d|€\s?\d|\b\d{2,}\s?(users|customers|clients|projects|companies)\b/i, `${a.slug}: price or count`);
+      assert.doesNotMatch(text, /benchmark|state of the art|industry-leading|revolutionar|game-chang|cutting-edge|unlock the power|in today.s fast-paced/i, `${a.slug}: hype`);
+    }
+  });
+
+  test('hypothetical examples are labelled as hypothetical', () => {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+      assert.match(textOf(REAL_DRAFTS.find((a) => a.slug === slug)!), /hypothetical|illustrat|imagine/i, slug);
+    }
+  });
+
+  test('conclusions are informative rather than a sales pitch', () => {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+      const a = REAL_DRAFTS.find((x) => x.slug === slug)!;
+      const last = a.body.filter((b) => b.type === 'heading').pop()!;
+      assert.ok(['conclusion'].includes((last as { id: string }).id), `${slug} ends with a conclusion section`);
+      const tail = textOf({ ...a, body: a.body.slice(a.body.indexOf(last)) });
+      assert.doesNotMatch(tail, /act now|limited time|don.t miss|book a (call|demo)|contact us today|get a free/i, slug);
+    }
   });
 });

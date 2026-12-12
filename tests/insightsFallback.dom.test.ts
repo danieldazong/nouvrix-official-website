@@ -55,14 +55,16 @@ describe('Production-like build with no published articles: existing experience 
   });
 
   test('draft article URLs do not exist: not found, no content, noindex', async () => {
-    await mount('/insights/before-you-build-an-app');
-    assert.equal(doc.querySelector('[data-insight-article]'), null);
-    assert.doesNotMatch(doc.body.textContent ?? '', /Seven Questions|Draft preview/);
-    assert.equal(doc.head.querySelector('meta[name=robots]')?.getAttribute('content'), 'noindex');
+    for (const slug of ['before-you-build-an-app', 'custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+      await mount(`/insights/${slug}`);
+      assert.equal(doc.querySelector('[data-insight-article]'), null, slug);
+      assert.doesNotMatch(doc.body.textContent ?? '', /Seven Questions|Draft preview|SaaS|Excessive Agency/, slug);
+      assert.equal(doc.head.querySelector('meta[name=robots]')?.getAttribute('content'), 'noindex', slug);
+    }
   });
 
   test('no draft text is present anywhere on /insights', async () => {
     await mount('/insights');
-    assert.doesNotMatch(doc.body.textContent ?? '', /Before You Build an App|Unpublished draft|Ideas worth building on/);
+    assert.doesNotMatch(doc.body.textContent ?? '', /Before You Build an App|Custom Software vs|Worth Automating|Reliable Enough|Unpublished draft|Ideas worth building on/);
   });
 });

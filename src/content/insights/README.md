@@ -27,3 +27,10 @@ client bundle, and `scripts/prerender.tsx` applies the same rule to the static H
 `npm run build` runs `vite build`, then `scripts/prerender.tsx`, which writes `dist/insights/index.html` and
 `dist/insights/<slug>/index.html` (own title, description, canonical, Open Graph, Article JSON-LD, rendered body)
 and regenerates `dist/sitemap.xml` (all existing URLs plus published articles with `lastmod`).
+
+## Sources and external claims
+
+Anything externally verifiable (what a standard says, how a product's API behaves) must be backed by a primary
+source: link it inline with `{ text, href }` and list it in the article's `sources`. Tests require every inline
+external link to appear in `sources`, and reject statistics, invented stories and hype phrases in every article.
+Published articles may link only to other published articles; drafts may link to each other.

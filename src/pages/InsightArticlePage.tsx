@@ -6,6 +6,7 @@ import { ArticleBody } from '../components/insights/ArticleBody';
 import { ArticleCover } from '../components/insights/ArticleCover';
 import { ArticleCta } from '../components/insights/ArticleCta';
 import { ArticleMeta } from '../components/insights/ArticleMeta';
+import { ArticleSources } from '../components/insights/ArticleSources';
 import { DraftNotice } from '../components/insights/DraftNotice';
 import { RelatedArticles } from '../components/insights/RelatedArticles';
 import { RouteLink } from '../components/RouteLink';
@@ -66,6 +67,7 @@ export function InsightArticlePage({ article, onNavigate, articles = ARTICLES }:
         <div className="bg-surface pb-16 md:pb-20">
           <div className="mx-auto max-w-3xl px-6 md:px-8 flex flex-col gap-14">
             <ArticleBody blocks={article.body} onNavigate={onNavigate} />
+            {article.sources && article.sources.length > 0 && <ArticleSources sources={article.sources} />}
             <ArticleCta onNavigate={onNavigate} />
           </div>
         </div>

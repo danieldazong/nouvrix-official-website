@@ -22,14 +22,20 @@ export interface Category {
   summary: string;
 }
 
-/** Inline text. Plain strings stay plain; objects add emphasis or an internal link. */
-export type Span = string | { text: string; strong?: true; route?: PageRoute };
+/**
+ * Inline text. Plain strings stay plain; objects add emphasis, an internal link (`route`) or an external
+ * link (`href`, https only). Every external `href` must also appear in the article's `sources`.
+ */
+export type Span = string | { text: string; strong?: true; route?: PageRoute; href?: string };
 
 export type Block =
   | { type: 'paragraph'; text: Span[] }
   /** `kicker` is an optional small label (for example a step number) shown above the heading. */
   | { type: 'heading'; level: 2 | 3; id: string; text: string; kicker?: string }
-  | { type: 'list'; ordered?: boolean; items: Span[][] }
+  /** `variant: 'check'` draws a checklist instead of bullets. */
+  | { type: 'list'; ordered?: boolean; variant?: 'check'; items: Span[][] }
+  /** A small comparison table. The first column acts as the row header. */
+  | { type: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { type: 'callout'; title?: string; text: Span[] }
   | { type: 'quote'; text: string };
 
@@ -55,6 +61,14 @@ export interface Author {
   name: string;
 }
 
+/** A source the article relies on for an externally verifiable claim. */
+export interface Source {
+  title: string;
+  publisher: string;
+  /** https URL of the primary document. */
+  url: string;
+}
+
 export interface Article {
   /** Unique, lowercase, hyphenated. Becomes `/insights/:slug`. */
   slug: string;
@@ -75,6 +89,8 @@ export interface Article {
   updatedAt?: string;
   cover: CoverDesign;
   body: Block[];
+  /** Primary documentation behind externally verifiable claims, listed at the end of the article. */
+  sources?: Source[];
   /** Slugs of hand-picked related articles; the page tops up from the same category if needed. */
   related?: string[];
   featured?: boolean;

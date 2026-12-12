@@ -18,9 +18,16 @@ const tmpDirs: string[] = [];
 const tmp = (prefix: string) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), prefix)); tmpDirs.push(d); return d; };
 after(() => { for (const d of tmpDirs) fs.rmSync(d, { recursive: true, force: true }); });
 
+import { DRAFT_ARTICLES } from '../src/content/insights/drafts/index.ts';
+
 const DRAFT_TITLE = 'Before You Build an App, Answer These Seven Questions';
 // Phrases that exist only inside the draft article's content (UI labels such as "Draft preview" live in shared components and are not draft content).
-const DRAFT_PHRASES = [DRAFT_TITLE, 'before-you-build-an-app', 'Turn your answers into a brief', 'who-is-it-for', 'Many app projects get harder', 'one-page brief'];
+const DRAFT_PHRASES = [
+  DRAFT_TITLE, 'before-you-build-an-app', 'Turn your answers into a brief', 'who-is-it-for', 'Many app projects get harder', 'one-page brief',
+  // Every draft article: its title, slug and the opening of its excerpt, plus sentences from deep in each body.
+  ...DRAFT_ARTICLES.flatMap((a) => [a.title, a.slug, a.excerpt.slice(0, 40)]),
+  'Buy what is ordinary and build what is distinctive', 'Automate processes that are frequent', 'What reliable really means', 'Seven properties of a reliable business agent',
+];
 
 function buildSite(cwd: string, outDir: string, env: Record<string, string>): void {
   const clean: NodeJS.ProcessEnv = { ...process.env };
@@ -83,6 +90,17 @@ describe('Preview build (drafts included, protected by Vercel)', () => {
     assert.equal(head.querySelectorAll('script[type="application/ld+json"]').length, 0);
     assert.equal(head.querySelectorAll('h1').length, 1);
     assert.ok(head.getElementById('root')!.hasAttribute('data-prerendered'));
+  });
+
+  test('every draft article is prerendered in a Preview build, with noindex', () => {
+    assert.ok(DRAFT_ARTICLES.length >= 4);
+    for (const a of DRAFT_ARTICLES) {
+      const html = fs.readFileSync(path.join(out, 'insights', a.slug, 'index.html'), 'utf8');
+      const doc = new JSDOM(html).window.document;
+      assert.equal(doc.querySelector('meta[name=robots]')!.getAttribute('content'), 'noindex', a.slug);
+      assert.equal(doc.querySelectorAll('h1').length, 1, a.slug);
+      assert.equal(doc.querySelector('link[rel=canonical]'), null, a.slug);
+    }
   });
 
   test('control: the draft really is in the Preview JavaScript, so the Production check above is meaningful', () => {
