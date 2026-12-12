@@ -64,11 +64,11 @@ describe('Insights routing (build that includes drafts: local development / prot
   test('category filter: matching category keeps the article, others show an empty state', async () => {
     await mount('/insights?category=product-strategy');
     assert.equal(doc.querySelector('nav[aria-label^="Filter"] a[aria-current="true"]')!.textContent, 'Product Strategy');
-    await mount('/insights?category=security-reliability');
+    await mount('/insights?category=company');
     assert.equal(doc.querySelectorAll('[data-article-card]').length, 0);
     assert.equal(doc.querySelectorAll('[data-featured-article]').length, 0);
     assert.ok(doc.querySelector('[data-insights-empty]'));
-    assert.match(doc.querySelector('[role=status]')!.textContent ?? '', /Showing 0 articles in Security & Reliability/);
+    assert.match(doc.querySelector('[role=status]')!.textContent ?? '', /Showing 0 articles in Company/);
     await mount('/insights?category=bogus');
     assert.equal(doc.querySelector('nav[aria-label^="Filter"] a[aria-current="true"]')!.textContent, 'All');
   });
@@ -134,7 +134,7 @@ describe('Insights routing (build that includes drafts: local development / prot
   });
 });
 
-const ALL_SLUGS = ['before-you-build-an-app', 'custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable'];
+const ALL_SLUGS = ['before-you-build-an-app', 'custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable', 'the-mvp-trap', 'what-happens-after-software-launch', 'ai-answers-across-your-documents'];
 
 describe('Every draft article renders correctly (accessible structure, links, tables, sources)', () => {
   test('each article route renders one h1, a clean heading order and a sensible title', async () => {
@@ -176,7 +176,7 @@ describe('Every draft article renders correctly (accessible structure, links, ta
   });
 
   test('external links open safely, announce a new tab, and every one is listed under Sources', async () => {
-    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable', 'the-mvp-trap', 'what-happens-after-software-launch', 'ai-answers-across-your-documents']) {
       await mount(`/insights/${slug}`);
       const sources = doc.querySelector('[data-article-sources]')!;
       assert.ok(sources, `${slug} shows a Sources section`);
@@ -205,16 +205,16 @@ describe('Every draft article renders correctly (accessible structure, links, ta
     assert.equal(here(), '/insights/before-you-build-an-app');
   });
 
-  test('related articles and the listing show all four drafts, one featured', async () => {
+  test('related articles and the listing show all seven drafts, one featured', async () => {
     await mount('/insights/what-makes-an-ai-agent-reliable');
     const related = [...doc.querySelectorAll('#related-articles-heading ~ ul [data-article-card]')].map((c) => c.getAttribute('data-article-card'));
     assert.deepEqual(related.slice(0, 2), ['which-business-processes-worth-automating', 'custom-software-vs-saas']);
     assert.ok(!related.includes('what-makes-an-ai-agent-reliable'));
     await mount('/insights');
     assert.equal(doc.querySelectorAll('[data-featured-article]').length, 1);
-    assert.equal(doc.querySelectorAll('[data-article-card]').length, 3);
+    assert.equal(doc.querySelectorAll('[data-article-card]').length, 6);
     await mount('/insights?category=ai-engineering');
-    assert.deepEqual([...doc.querySelectorAll('[data-article-card]')].map((c) => c.getAttribute('data-article-card')), ['what-makes-an-ai-agent-reliable']);
+    assert.deepEqual([...doc.querySelectorAll('[data-article-card]')].map((c) => c.getAttribute('data-article-card')).sort(), ['ai-answers-across-your-documents', 'what-makes-an-ai-agent-reliable']);
   });
 });
 

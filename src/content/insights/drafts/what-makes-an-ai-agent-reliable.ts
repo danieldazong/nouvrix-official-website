@@ -8,8 +8,8 @@ const checks = (...items: Span[][]): Block => ({ type: 'list', variant: 'check',
 const b = (text: string): Span => ({ text, strong: true });
 
 const ANTHROPIC = 'https://www.anthropic.com/research/building-effective-agents';
-const OWASP_INJECTION = 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/';
-const OWASP_AGENCY = 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/';
+const OWASP_INJECTION = 'https://genai.owasp.org/llm2026/llm012026-prompt-injection/';
+const OWASP_AGENCY = 'https://genai.owasp.org/llm2026/llm032026-excessive-agency/';
 const NIST = 'https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10';
 const NIST_CORE = 'https://airc.nist.gov/airmf-resources/airmf/5-sec-core/';
 
@@ -104,12 +104,12 @@ export const article: Article = {
 
     h3('validated-outputs', '4. Outputs that code checks'),
     p(
-      'When an agent produces something that other software will act on, such as a date, an amount or a category, have ordinary code validate it before anything happens. Is the amount a number in a sensible range? Is the category one of the allowed values? The model proposes, and the code checks. OWASP’s guidance makes the same point, advising teams to define expected output formats and use deterministic code to validate them.',
+      'When an agent produces something that other software will act on, such as a date, an amount or a category, have ordinary code validate it before anything happens. Is the amount a number in a sensible range? Is the category one of the allowed values? The model proposes, and the code checks. OWASP’s 2026 prompt-injection guidance makes a similar point, advising a strict output format that is validated in trusted application code rather than by the model.',
     ),
 
     h3('human-approval', '5. A person approves consequential actions'),
     p(
-      'Decide which actions an agent may take on its own and which need approval. Reading and drafting are usually low risk. Sending messages to customers, changing records, spending money and deleting things are not. Anthropic’s guide notes that agents can pause for human feedback at checkpoints or when they hit blockers, and OWASP’s prompt-injection guidance lists human approval for high-risk actions among its recommended measures. A one-click review step is often enough.',
+      'Decide which actions an agent may take on its own and which need approval. Reading and drafting are usually low risk. Sending messages to customers, changing records, spending money and deleting things are not. Anthropic’s guide notes that agents can pause for human feedback at checkpoints or when they hit blockers, and OWASP’s Excessive Agency entry recommends requiring user approval for high-impact actions. A one-click review step is often enough.',
     ),
 
     h3('limits', '6. Limits and stopping conditions'),
@@ -126,7 +126,7 @@ export const article: Article = {
     p(
       'An agent that reads emails, web pages or uploaded documents can be influenced by what is written in them. Instructions hidden in a document might try to redirect it. OWASP lists this risk as ',
       { text: 'prompt injection', href: OWASP_INJECTION },
-      ', and notes that, given how these models work, it is unclear whether there are fool-proof methods of prevention. Its advice is therefore to reduce the impact: limit what the agent can do, keep outside content separate from instructions, and require approval for sensitive actions.',
+      ', and states that no reliable prevention mechanism exists today. Its advice is therefore architectural: assume some attacks will get through, limit what the agent can do, keep credentials in code rather than in the model’s reach, and require approval for sensitive actions.',
     ),
     p(
       'The practical lesson is that you cannot rely on a carefully worded instruction to keep an agent safe. Limits that the model cannot override, such as permissions and approvals enforced in code, are worth more than a stern prompt.',
@@ -185,8 +185,8 @@ export const article: Article = {
   ],
   sources: [
     { title: 'Building effective agents', publisher: 'Anthropic', url: ANTHROPIC },
-    { title: 'LLM01: Prompt Injection (OWASP Top 10 for LLM Applications)', publisher: 'OWASP GenAI Security Project', url: OWASP_INJECTION },
-    { title: 'LLM06: Excessive Agency (OWASP Top 10 for LLM Applications, 2025)', publisher: 'OWASP GenAI Security Project', url: OWASP_AGENCY },
+    { title: 'LLM01:2026 Prompt Injection (OWASP Top 10 for LLM Applications, 2026)', publisher: 'OWASP GenAI Security Project', url: OWASP_INJECTION },
+    { title: 'LLM03:2026 Excessive Agency (OWASP Top 10 for LLM Applications, 2026)', publisher: 'OWASP GenAI Security Project', url: OWASP_AGENCY },
     { title: 'Artificial Intelligence Risk Management Framework (AI RMF 1.0)', publisher: 'National Institute of Standards and Technology (NIST)', url: NIST },
     { title: 'AI RMF Core', publisher: 'NIST AI Resource Center', url: NIST_CORE },
   ],

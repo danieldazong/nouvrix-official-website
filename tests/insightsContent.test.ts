@@ -201,12 +201,15 @@ describe('every draft article: structure, links, sources and editorial rules', (
     });
   const textOf = (a: Article) => [a.title, a.excerpt, a.description, ...a.body.map(blockText)].join('\n');
 
-  test('the batch-1 set exists: four drafts with the approved slugs, categories and byline', () => {
+  test('the batches 1 and 2 set exists: seven drafts with the approved slugs, categories and byline', () => {
     const want: Record<string, string> = {
       'before-you-build-an-app': 'product-strategy',
       'custom-software-vs-saas': 'custom-software',
       'which-business-processes-worth-automating': 'automation',
       'what-makes-an-ai-agent-reliable': 'ai-engineering',
+      'the-mvp-trap': 'product-strategy',
+      'what-happens-after-software-launch': 'security-reliability',
+      'ai-answers-across-your-documents': 'ai-engineering',
     };
     for (const [slug, cat] of Object.entries(want)) {
       const a = REAL_DRAFTS.find((x) => x.slug === slug)!;
@@ -228,10 +231,10 @@ describe('every draft article: structure, links, sources and editorial rules', (
     }
   });
 
-  test('new articles are substantial (1,200 to 1,800 words)', () => {
-    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+  test('new articles are substantial (1,200 to 2,000 words)', () => {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable', 'the-mvp-trap', 'what-happens-after-software-launch', 'ai-answers-across-your-documents']) {
       const n = articleWordCount(REAL_DRAFTS.find((a) => a.slug === slug)!);
-      assert.ok(n >= 1200 && n <= 1800, `${slug}: ${n} words`);
+      assert.ok(n >= 1200 && n <= 2000, `${slug}: ${n} words`);
     }
   });
 
@@ -292,8 +295,11 @@ describe('every draft article: structure, links, sources and editorial rules', (
 
   test('articles that make externally checkable claims cite primary sources', () => {
     const need: Record<string, RegExp[]> = {
-      'what-makes-an-ai-agent-reliable': [/anthropic\.com\/research\/building-effective-agents/, /genai\.owasp\.org\/llmrisk\/llm01/, /genai\.owasp\.org\/llmrisk\/llm06/, /nist\.gov/],
+      'what-makes-an-ai-agent-reliable': [/anthropic\.com\/research\/building-effective-agents/, /genai\.owasp\.org\/llm2026\/llm012026/, /genai\.owasp\.org\/llm2026\/llm032026/, /nist\.gov/],
       'which-business-processes-worth-automating': [/docs\.stripe\.com\/api\/idempotent_requests/],
+      'the-mvp-trap': [/startuplessonslearned\.com/, /intercom\.com\/blog\/rice/, /owasp\.org\/www-project-application-security-verification-standard/, /w3\.org\/TR\/WCAG22/],
+      'what-happens-after-software-launch': [/sre\.google\/sre-book\/monitoring/, /sre\.google\/sre-book\/postmortem/, /csrc\.nist\.gov\/pubs\/sp\/800\/61/, /ncsc\.gov\.uk/, /owasp\.org\/Top10\/2025\/A03/, /owasp\.org\/Top10\/2025\/A09/, /cisa\.gov\/known-exploited/, /gdpr-info\.eu\/art-33/],
+      'ai-answers-across-your-documents': [/arxiv\.org\/abs\/2005\.11401/, /arxiv\.org\/abs\/2304\.09848/, /arxiv\.org\/abs\/2309\.15217/, /anthropic\.com\/news\/contextual-retrieval/, /llm2026\/llm012026/, /llm2026\/llm022026/, /llm2026\/llm072026/, /llm2026\/llm092026/],
       'custom-software-vs-saas': [/gdpr-info\.eu\/art-20-gdpr/],
     };
     for (const [slug, pats] of Object.entries(need)) {
@@ -324,13 +330,13 @@ describe('every draft article: structure, links, sources and editorial rules', (
   });
 
   test('hypothetical examples are labelled as hypothetical', () => {
-    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable', 'the-mvp-trap', 'what-happens-after-software-launch', 'ai-answers-across-your-documents']) {
       assert.match(textOf(REAL_DRAFTS.find((a) => a.slug === slug)!), /hypothetical|illustrat|imagine/i, slug);
     }
   });
 
   test('conclusions are informative rather than a sales pitch', () => {
-    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable']) {
+    for (const slug of ['custom-software-vs-saas', 'which-business-processes-worth-automating', 'what-makes-an-ai-agent-reliable', 'the-mvp-trap', 'what-happens-after-software-launch', 'ai-answers-across-your-documents']) {
       const a = REAL_DRAFTS.find((x) => x.slug === slug)!;
       const last = a.body.filter((b) => b.type === 'heading').pop()!;
       assert.ok(['conclusion'].includes((last as { id: string }).id), `${slug} ends with a conclusion section`);

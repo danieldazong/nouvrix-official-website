@@ -27,6 +27,7 @@ const DRAFT_PHRASES = [
   // Every draft article: its title, slug and the opening of its excerpt, plus sentences from deep in each body.
   ...DRAFT_ARTICLES.flatMap((a) => [a.title, a.slug, a.excerpt.slice(0, 40)]),
   'Buy what is ordinary and build what is distinctive', 'Automate processes that are frequent', 'What reliable really means', 'Seven properties of a reliable business agent',
+  'Core path', 'Plan for the long run', 'A post-launch responsibilities checklist', 'Why a citation does not guarantee a correct answer', 'A readiness checklist',
 ];
 
 function buildSite(cwd: string, outDir: string, env: Record<string, string>): void {
@@ -93,7 +94,7 @@ describe('Preview build (drafts included, protected by Vercel)', () => {
   });
 
   test('every draft article is prerendered in a Preview build, with noindex', () => {
-    assert.ok(DRAFT_ARTICLES.length >= 4);
+    assert.ok(DRAFT_ARTICLES.length >= 7);
     for (const a of DRAFT_ARTICLES) {
       const html = fs.readFileSync(path.join(out, 'insights', a.slug, 'index.html'), 'utf8');
       const doc = new JSDOM(html).window.document;
