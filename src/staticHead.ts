@@ -1,5 +1,5 @@
 import type { PageRoute } from './data/nouvrixData';
-import { canonicalUrl, getRouteMeta, SITE_URL, STATIC_PATHS } from './routes';
+import { canonicalUrl, getRouteMeta, routeOrigin, STATIC_PATHS } from './routes';
 
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -24,7 +24,7 @@ export function renderPageHead(html: string, route: PageRoute): string {
     `<meta property="og:url" content="${url}" />`,
     ...(image
       ? [
-          `<meta property="og:image" content="${SITE_URL}${image.path}" />`,
+          `<meta property="og:image" content="${routeOrigin(route)}${image.path}" />`,
           `<meta property="og:image:alt" content="${escape(image.alt)}" />`,
         ]
       : []),

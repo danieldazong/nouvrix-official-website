@@ -3,6 +3,14 @@ import { SERVICES, type PageRoute } from './data/nouvrixData';
 /** Canonical production origin, used for canonical URLs and the sitemap. */
 export const SITE_URL = 'https://nouvrix.com';
 
+/** The host visitors actually land on (the bare domain redirects here). Used by product pages. */
+export const WWW_URL = 'https://www.nouvrix.com';
+
+/** Origin for a route's canonical URL, sharing image and sitemap entry. */
+export function routeOrigin(route: PageRoute): string {
+  return route.startsWith('us-in-words') ? WWW_URL : SITE_URL;
+}
+
 type StaticRoute = Exclude<PageRoute, `service:${string}` | 'not-found'>;
 
 /** Clean public path for every static page. `/` is the canonical homepage. */
@@ -159,5 +167,5 @@ export function getRouteMeta(route: PageRoute): RouteMeta {
 /** Canonical URL for a route. `start-project` is always canonicalised without query. */
 export function canonicalUrl(route: PageRoute): string {
   const path = routeToPath(route);
-  return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  return path === '/' ? `${SITE_URL}/` : `${routeOrigin(route)}${path}`;
 }

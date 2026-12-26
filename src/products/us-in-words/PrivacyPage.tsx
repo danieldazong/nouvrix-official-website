@@ -56,9 +56,9 @@ const SECTIONS: DocSection[] = [
         </p>
         <h3>Syncing and backups</h3>
         <p>
-          This information isn’t synced between devices. On iPhone, the folder that holds it is marked to be left out of
-          device backups, so don’t rely on a backup to bring it back. Your device’s operating system controls how backups
-          and device transfers work, and we can’t guarantee how every version behaves.
+          This information isn’t synced between devices. The app is designed to leave it out of iPhone backups, but your
+          device’s operating system controls how backups and transfers work, so we can’t guarantee that it will never be
+          included in one, or that a backup will bring it back.
         </p>
       </>
     ),
@@ -80,7 +80,7 @@ const SECTIONS: DocSection[] = [
         <ul>
           <li><strong>A random app user ID</strong> that its software creates for the app. We don’t connect it to your name or email address when you play.</li>
           <li><strong>A device identifier from Apple</strong> (the “identifier for vendor”), which is specific to our apps on your device. It isn’t the advertising identifier.</li>
-          <li><strong>Purchase information:</strong> the Apple transaction or receipt, what was bought, when, and whether it’s still valid.</li>
+          <li><strong>Purchase information:</strong> the Apple transaction or receipt, what was bought, when, the price and currency, and whether it’s still valid.</li>
           <li><strong>Technical information:</strong> device model, operating system and app versions, preferred languages, App Store country or region, and when the app was last used.</li>
           <li><strong>Your IP address,</strong> which is part of any internet request. RevenueCat may use it to work out your country. It says it then discards the address rather than storing it. The app doesn’t collect precise location.</li>
         </ul>
@@ -148,7 +148,7 @@ const SECTIONS: DocSection[] = [
           or merger of our business.
         </p>
         <p>
-          RevenueCat stores data in the United States, so your information may be processed in a country other than your own.
+          RevenueCat uses its own service providers, such as cloud hosting companies, and stores data in the United States, so your information may be processed in a country other than your own.
         </p>
       </>
     ),

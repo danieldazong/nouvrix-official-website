@@ -124,9 +124,9 @@ const SECTIONS: DocSection[] = [
         </p>
         <h3>Where your cards are kept</h3>
         <p>
-          Your cards are saved only on your device. They aren’t synced, and the app’s card storage is set to be left out
-          of iPhone backups. If you delete the app or change phones, expect to lose them, and keep a copy of any you’d
-          miss. We can’t recover them for you.
+          The app saves your cards on your device and doesn’t sync them. It’s designed to leave them out of iPhone backups,
+          so don’t count on a backup to bring them back. If you delete the app or change phones, expect to lose them, and
+          keep a copy of any you’d miss. We can’t recover them for you.
         </p>
         <p>If Premium becomes inactive, your cards stay on the device. You can delete them, but not play or edit them, until it’s active again.</p>
       </>

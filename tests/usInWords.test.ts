@@ -107,7 +107,7 @@ describe('Us in Words pages', () => {
   test('moving between product pages and back to Nouvrix updates the page and metadata', async () => {
     await mount(LANDING);
     const og = () => doc.head.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    assert.equal(og(), 'https://nouvrix.com/images/products/us-in-words/social-card.png');
+    assert.equal(og(), 'https://www.nouvrix.com/images/products/us-in-words/social-card.png');
     await click(doc.querySelector(`header a[href="${PRIVACY}"]`)!);
     assert.equal(win.location.pathname, PRIVACY);
     assert.equal(doc.querySelector('h1')!.textContent, 'Privacy Policy');
@@ -156,7 +156,7 @@ describe('static metadata for link previews', () => {
         assert.equal(page.querySelectorAll(sel).length, 1, `${path} ${sel}`);
       }
       assert.match(page.title, /Us in Words/);
-      assert.equal(page.querySelector('link[rel="canonical"]')!.getAttribute('href'), `https://nouvrix.com${path}`);
+      assert.equal(page.querySelector('link[rel="canonical"]')!.getAttribute('href'), `https://www.nouvrix.com${path}`);
       assert.ok(page.querySelector('script[src="/src/main.tsx"]'));
       assert.ok(page.querySelector('meta[name="twitter:card"]'));
     }

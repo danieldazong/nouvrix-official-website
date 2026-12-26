@@ -1,4 +1,4 @@
-import { canonicalUrl, getRouteMeta, SITE_URL } from './routes';
+import { canonicalUrl, getRouteMeta, routeOrigin } from './routes';
 import type { PageRoute } from './data/nouvrixData';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
@@ -25,7 +25,7 @@ export function applyRouteHead(route: PageRoute): void {
   upsertMeta('property', 'og:title', meta.title);
   upsertMeta('property', 'og:description', meta.description);
   if (meta.image) {
-    upsertMeta('property', 'og:image', `${SITE_URL}${meta.image.path}`);
+    upsertMeta('property', 'og:image', `${routeOrigin(route)}${meta.image.path}`);
     upsertMeta('property', 'og:image:alt', meta.image.alt);
   } else {
     removeMeta('property', 'og:image');
