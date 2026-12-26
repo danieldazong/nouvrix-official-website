@@ -20,6 +20,9 @@ export const STATIC_PATHS: Record<StaticRoute, string> = {
   contact: '/contact',
   privacy: '/privacy',
   terms: '/terms',
+  'us-in-words': '/us-in-words',
+  'us-in-words-privacy': '/us-in-words/privacy',
+  'us-in-words-support': '/us-in-words/support',
 };
 
 export const SERVICE_PATH_PREFIX = '/services/';
@@ -92,12 +95,19 @@ export function legacyHashToPath(hash: string, search = ''): string | null {
 export interface RouteMeta {
   title: string;
   description: string;
+  /** Social sharing image (1200x630), as a site-relative path. */
+  image?: { path: string; alt: string };
   /** Unknown routes must not be indexed. */
   noindex?: boolean;
 }
 
 const DEFAULT_DESCRIPTION =
   'Custom web applications, mobile apps, SaaS MVPs, AI-powered workflows, and software products built around your vision.';
+
+const US_IN_WORDS_IMAGE = {
+  path: '/images/products/us-in-words/social-card.png',
+  alt: 'Us in Words. Fall in love with the conversation.',
+};
 
 const STATIC_META: Record<StaticRoute | 'not-found', RouteMeta> = {
   services: { title: 'Services | Nouvrix — Software Built Around Your Vision', description: DEFAULT_DESCRIPTION },
@@ -113,6 +123,24 @@ const STATIC_META: Record<StaticRoute | 'not-found', RouteMeta> = {
   contact: { title: 'Contact | Nouvrix', description: DEFAULT_DESCRIPTION },
   privacy: { title: 'Privacy Policy | Nouvrix', description: DEFAULT_DESCRIPTION },
   terms: { title: 'Terms of Engagement | Nouvrix', description: DEFAULT_DESCRIPTION },
+  'us-in-words': {
+    title: 'Us in Words: Couples Game | Questions and Challenges for Two',
+    description:
+      'Discover 1,000 meaningful questions and playful challenges for every stage of love. A couples card game from Nouvrix LLC, coming soon to the App Store.',
+    image: US_IN_WORDS_IMAGE,
+  },
+  'us-in-words-privacy': {
+    title: 'Privacy Policy | Us in Words',
+    description:
+      'What the Us in Words app stores on your device, how Premium purchases are handled, and how to request access to or deletion of your data.',
+    image: US_IN_WORDS_IMAGE,
+  },
+  'us-in-words-support': {
+    title: 'Support | Us in Words',
+    description:
+      'Help with Us in Words: restore Premium, fix purchase problems, manage your own cards and saved games, or contact support.',
+    image: US_IN_WORDS_IMAGE,
+  },
   'not-found': { title: 'Page not found | Nouvrix', description: DEFAULT_DESCRIPTION, noindex: true },
 };
 

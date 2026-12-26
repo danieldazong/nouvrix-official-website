@@ -24,6 +24,7 @@ import {
   PartnershipsPage,
   WorkPage,
 } from './pages/SecondaryPages';
+import { renderUsInWords } from './products/us-in-words';
 import { isServiceSlug, legacyHashToPath, pathToRoute, routeToPath } from './routes';
 import { applyRouteHead } from './seo';
 
@@ -128,6 +129,10 @@ export default function App() {
         return <NotFoundPage />;
     }
   };
+
+  // Product pages carry their own header and footer.
+  const productPage = renderUsInWords(route);
+  if (productPage) return productPage;
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body antialiased">

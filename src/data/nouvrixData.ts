@@ -12,6 +12,9 @@ export type PageRoute =
   | 'contact'
   | 'privacy'
   | 'terms'
+  | 'us-in-words'
+  | 'us-in-words-privacy'
+  | 'us-in-words-support'
   | 'not-found'
   | `service:${string}`;
 

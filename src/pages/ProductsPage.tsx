@@ -3,6 +3,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import { PRODUCTS, type PageRoute, type ProductItem } from '../data/nouvrixData';
 import { ResilientImage } from '../components/ResilientImage';
 import { BottomCta } from '../components/BottomCta';
+import { RouteLink } from '../components/RouteLink';
 
 interface ProductsPageProps {
   onNavigate: (route: PageRoute, preselectServiceSlug?: string) => void;
@@ -56,6 +57,40 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           </div>
         </div>
       </section>
+
+      {/* New release with its own product page */}
+      {(selectedCategory === 'All Products' || selectedCategory === 'Consumer Mobile') && (
+        <section aria-labelledby="us-in-words-title" className="bg-surface pt-20">
+          <div className="max-w-7xl mx-auto px-6 md:px-10">
+            <div className="rounded-3xl border border-outline p-7 sm:p-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+              <img
+                src="/images/products/us-in-words/icon.png"
+                alt=""
+                width={96}
+                height={96}
+                className="w-20 h-20 md:w-24 md:h-24 rounded-[22%] shrink-0"
+              />
+              <div className="flex-1 flex flex-col gap-2">
+                <h2 id="us-in-words-title" className="font-headline text-[26px] md:text-[30px] font-bold tracking-[-0.6px]">
+                  Us in Words
+                </h2>
+                <p className="font-body text-[16px] md:text-[17px] leading-[1.6] text-on-surface-variant max-w-2xl">
+                  A conversation and action card game for couples, from the talking stage to married life. Coming soon to
+                  the App Store.
+                </p>
+              </div>
+              <RouteLink
+                route="us-in-words"
+                onNavigate={onNavigate}
+                className="inline-flex items-center gap-1.5 w-fit px-7 py-3 rounded-full bg-primary text-on-primary hover:bg-dark-section font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <span>Discover Us in Words</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </RouteLink>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Product Showcase List */}
       <section className="bg-surface py-20">

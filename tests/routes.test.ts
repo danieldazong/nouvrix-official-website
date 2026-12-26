@@ -132,6 +132,9 @@ describe('vercel.json routing', () => {
       '/nope',
       '/services/not-a-service',
       '/services/websites/extra',
+      '/us-in-words/nope',
+      '/us-in-words/privacy/extra',
+      '/images/products/us-in-words/icon.png',
       '/pricing.js',
     ]) {
       assert.ok(!rewriteMatches(p), `rewrite wrongly matches ${p}`);
