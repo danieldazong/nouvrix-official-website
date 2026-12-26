@@ -26,7 +26,6 @@ const { BrowserRouter } = await import('react-router');
 const { default: App } = await import('../src/App.tsx');
 const { pathToRoute } = await import('../src/routes.ts');
 const { pagesWithOwnHead, renderPageHead } = await import('../src/staticHead.ts');
-const { PRODUCTS } = await import('../src/data/nouvrixData.ts');
 
 const win = dom.window;
 const doc = win.document;
@@ -118,11 +117,27 @@ describe('Us in Words pages', () => {
     assert.equal(og(), undefined);
   });
 
-  test('Our Products links to the page without changing the portfolio list', async () => {
+  const card = () =>
+    [...doc.querySelectorAll('main article')].find((a) => a.querySelector('h2')?.textContent === 'Us in Words');
+  const button = (label: string, within: ParentNode = doc) =>
+    [...within.querySelectorAll('button, a')].find((b) => b.textContent?.trim() === label)!;
+
+  test('Our Products lists it under All Products and Consumer Mobile only', async () => {
     await mount('/products');
-    assert.equal(PRODUCTS.length, 4);
-    await click(doc.querySelector(`main a[href="${LANDING}"]`)!);
+    for (const [filter, shown] of [['Consumer Mobile', true], ['SaaS Platforms', false], ['AI Systems', false], ['All Products', true]] as const) {
+      await click(button(filter));
+      assert.equal(!!card(), shown, filter);
+      assert.equal(doc.querySelector('main')!.textContent!.includes('Us in Words'), shown, `${filter}: no leftover banner`);
+    }
+  });
+
+  test('the showcase card opens the product page, and Build Something Similar keeps its destination', async () => {
+    await mount('/products');
+    await click(button('Explore Us in Words', card()!));
     assert.equal(win.location.pathname, LANDING);
+    await mount('/products');
+    await click(button('Build Something Similar', card()!));
+    assert.equal(win.location.pathname, '/start-project');
   });
 });
 
