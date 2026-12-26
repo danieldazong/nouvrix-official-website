@@ -12,6 +12,9 @@ export type PageRoute =
   | 'contact'
   | 'privacy'
   | 'terms'
+  | 'us-in-words'
+  | 'us-in-words-privacy'
+  | 'us-in-words-support'
   | 'not-found'
   | `service:${string}`;
 
@@ -355,6 +358,8 @@ export interface ProductItem {
   imageAlt: string;
   highlights: string[];
   architectureNotes: string;
+  /** The product's own page. When set, the primary button opens it instead of the architecture details. */
+  pageRoute?: PageRoute;
 }
 
 export const PRODUCTS: ProductItem[] = [
@@ -374,6 +379,25 @@ export const PRODUCTS: ProductItem[] = [
       'Zero-clutter typography optimized for evening dark environments',
     ],
     architectureNotes: 'Cross-platform TypeScript mobile client backed by edge-cached media delivery and receipt validation.',
+  },
+  {
+    id: 'us-in-words',
+    name: 'Us in Words',
+    category: 'Consumer Mobile',
+    tagline: 'Fall in love with the conversation.',
+    summary:
+      'A beautifully designed conversation and action card game that helps couples discover each other, flirt and build deeper connections through meaningful questions and shared experiences.',
+    statusLabel: 'Coming to iOS',
+    imageUrl: '/images/products/us-in-words/us-in-words-showcase.png',
+    imageAlt: 'Us in Words on three phones: a conversation card, the Home screen and the category selection screen',
+    highlights: [
+      '1,000 conversation and action cards across eight categories',
+      'Relationship-stage filtering and randomized Surprise Us gameplay',
+      'Personalized questions and activities through My Cards',
+      'One-time Premium purchase, with no subscription',
+    ],
+    architectureNotes: 'Cross-platform TypeScript mobile client with an on-device card library and store-verified purchases.',
+    pageRoute: 'us-in-words',
   },
   {
     id: 'talebrim',

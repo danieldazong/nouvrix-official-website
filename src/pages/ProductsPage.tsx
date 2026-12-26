@@ -3,6 +3,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import { PRODUCTS, type PageRoute, type ProductItem } from '../data/nouvrixData';
 import { ResilientImage } from '../components/ResilientImage';
 import { BottomCta } from '../components/BottomCta';
+import { RouteLink } from '../components/RouteLink';
 
 interface ProductsPageProps {
   onNavigate: (route: PageRoute, preselectServiceSlug?: string) => void;
@@ -113,17 +114,31 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   </ul>
 
                   <div className="flex flex-wrap items-center gap-5 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setInspectedProduct(product)}
-                      className={`px-7 py-3 rounded-full font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        isDark
-                          ? 'bg-accent text-on-accent hover:bg-accent-container'
-                          : 'bg-primary text-on-primary hover:bg-dark-section'
-                      }`}
-                    >
-                      Inspect Architecture
-                    </button>
+                    {product.pageRoute ? (
+                      <RouteLink
+                        route={product.pageRoute}
+                        onNavigate={onNavigate}
+                        className={`px-7 py-3 rounded-full font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          isDark
+                            ? 'bg-accent text-on-accent hover:bg-accent-container'
+                            : 'bg-primary text-on-primary hover:bg-dark-section'
+                        }`}
+                      >
+                        Explore {product.name}
+                      </RouteLink>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setInspectedProduct(product)}
+                        className={`px-7 py-3 rounded-full font-label text-[14px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          isDark
+                            ? 'bg-accent text-on-accent hover:bg-accent-container'
+                            : 'bg-primary text-on-primary hover:bg-dark-section'
+                        }`}
+                      >
+                        Inspect Architecture
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => onNavigate('start-project')}

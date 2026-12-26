@@ -31,7 +31,7 @@ const { createRoot } = await import('react-dom/client');
 const { BrowserRouter } = await import('react-router');
 const { default: App } = await import('../src/App.tsx');
 const { SERVICES } = await import('../src/data/nouvrixData.ts');
-const { allPublicPaths, getRouteMeta, pathToRoute } = await import('../src/routes.ts');
+const { allPublicPaths, canonicalUrl, getRouteMeta, pathToRoute } = await import('../src/routes.ts');
 
 type Root = ReturnType<typeof createRoot>;
 let root: Root | null = null;
@@ -95,7 +95,7 @@ describe('direct navigation / refresh', () => {
       assert.equal(here(), path);
       assert.equal(doc.title, getRouteMeta(route).title);
       assert.ok(doc.querySelector('main')!.textContent!.length > 50, 'main content rendered');
-      assert.equal(canonical(), `https://nouvrix.com${path}`);
+      assert.equal(canonical(), canonicalUrl(route));
       assert.ok(!doc.querySelector('meta[name="robots"][content="noindex"]'));
     });
   }

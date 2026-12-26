@@ -1,4 +1,4 @@
-import { canonicalUrl, getRouteMeta } from './routes';
+import { canonicalUrl, getRouteMeta, routeOrigin } from './routes';
 import type { PageRoute } from './data/nouvrixData';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
@@ -24,6 +24,13 @@ export function applyRouteHead(route: PageRoute): void {
   upsertMeta('name', 'description', meta.description);
   upsertMeta('property', 'og:title', meta.title);
   upsertMeta('property', 'og:description', meta.description);
+  if (meta.image) {
+    upsertMeta('property', 'og:image', `${routeOrigin(route)}${meta.image.path}`);
+    upsertMeta('property', 'og:image:alt', meta.image.alt);
+  } else {
+    removeMeta('property', 'og:image');
+    removeMeta('property', 'og:image:alt');
+  }
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (route === 'not-found') {

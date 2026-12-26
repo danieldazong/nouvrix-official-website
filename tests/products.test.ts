@@ -49,16 +49,17 @@ const { PRODUCTS } = await import('../src/data/nouvrixData.ts');
 const articles = () => Array.from(doc.querySelectorAll('main article'));
 const SHOWCASE = {
   gracehush: '/images/products/gracehush/gracehush-showcase.png',
+  'us-in-words': '/images/products/us-in-words/us-in-words-showcase.png',
   talebrim: '/images/products/talebrim/talebrim-showcase.png',
   'vault-rag': '/images/products/knowledge-core/knowledge-core-showcase.png',
   'social-manager-ai': '/images/products/social-manager-ai/social-manager-showcase.png',
 } as const;
 
 describe('product portfolio', () => {
-  test('exactly four featured products; PulseFlow is gone', () => {
+  test('exactly five featured products; PulseFlow is gone', () => {
     assert.deepEqual(
       PRODUCTS.map((p) => p.name).sort(),
-      ['GraceHush', 'Nouvrix Knowledge Core', 'Social Manager AI Agent', 'TaleBrim']
+      ['GraceHush', 'Nouvrix Knowledge Core', 'Social Manager AI Agent', 'TaleBrim', 'Us in Words']
     );
     assert.equal(PRODUCTS.some((p) => /pulse ?flow/i.test(JSON.stringify(p))), false);
   });
@@ -83,13 +84,13 @@ describe('product portfolio', () => {
     }
   });
 
-  test('/products renders four cards with the local 4:3 concept images', async () => {
+  test('/products renders five cards with the local 4:3 images', async () => {
     await mount('/products');
     const cards = articles();
-    assert.equal(cards.length, 4);
+    assert.equal(cards.length, 5);
     assert.deepEqual(
       cards.map((c) => c.querySelector('h2')!.textContent),
-      ['GraceHush', 'TaleBrim', 'Nouvrix Knowledge Core', 'Social Manager AI Agent']
+      ['GraceHush', 'Us in Words', 'TaleBrim', 'Nouvrix Knowledge Core', 'Social Manager AI Agent']
     );
     assert.equal(doc.body.textContent?.includes('PulseFlow'), false);
     for (const c of cards) {
@@ -97,7 +98,7 @@ describe('product portfolio', () => {
       assert.ok(media.className.includes('4/3'), 'keeps the 4:3 presentation');
     }
     const srcs = cards.map((c) => c.querySelector('img')!.getAttribute('src'));
-    assert.deepEqual(srcs, [SHOWCASE.gracehush, SHOWCASE.talebrim, SHOWCASE['vault-rag'], SHOWCASE['social-manager-ai']]);
+    assert.deepEqual(srcs, [SHOWCASE.gracehush, SHOWCASE['us-in-words'], SHOWCASE.talebrim, SHOWCASE['vault-rag'], SHOWCASE['social-manager-ai']]);
     assert.equal(doc.querySelector('main')!.innerHTML.includes('googleusercontent'), false);
   });
 

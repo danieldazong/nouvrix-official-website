@@ -65,6 +65,9 @@ describe('route table', () => {
     assert.equal(canonicalUrl('pricing'), 'https://nouvrix.com/pricing');
     assert.equal(canonicalUrl('service:websites'), 'https://nouvrix.com/services/websites');
     assert.equal(canonicalUrl('start-project'), 'https://nouvrix.com/start-project');
+    assert.equal(canonicalUrl('us-in-words'), 'https://www.nouvrix.com/us-in-words');
+    assert.equal(canonicalUrl('us-in-words-privacy'), 'https://www.nouvrix.com/us-in-words/privacy');
+    assert.equal(canonicalUrl('us-in-words-support'), 'https://www.nouvrix.com/us-in-words/support');
   });
 
   test('not-found is noindex; real pages are not', () => {
@@ -132,6 +135,9 @@ describe('vercel.json routing', () => {
       '/nope',
       '/services/not-a-service',
       '/services/websites/extra',
+      '/us-in-words/nope',
+      '/us-in-words/privacy/extra',
+      '/images/products/us-in-words/icon.png',
       '/pricing.js',
     ]) {
       assert.ok(!rewriteMatches(p), `rewrite wrongly matches ${p}`);
@@ -163,7 +169,7 @@ describe('robots.txt and sitemap.xml', () => {
   test('sitemap lists exactly the public clean URLs', () => {
     const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();
     const expected = allPublicPaths()
-      .map((p) => `https://nouvrix.com${p}`)
+      .map((p) => canonicalUrl(pathToRoute(p)))
       .sort();
     assert.deepEqual(locs, expected);
     assert.ok(!sitemap.includes('#'));

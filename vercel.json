@@ -13,7 +13,11 @@
   ],
   "rewrites": [
     {
-      "source": "/(services|products|pricing|about|start-project|work|partnerships|careers|insights|contact|privacy|terms)",
+      "source": "/(services|products|pricing|about|start-project|work|partnerships|careers|insights|contact|privacy|terms|us-in-words)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/us-in-words/(privacy|support)",
       "destination": "/index.html"
     },
     {

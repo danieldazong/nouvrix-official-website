@@ -214,3 +214,64 @@
     10px calc(100% - 10px), 10px calc(100% - 10px),
     calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) calc(100% - 10px);
 }
+
+/* ---- Product pages (src/products) ----
+   Colours and the heading font come from the --p-* variables set by <ProductShell />. */
+.product-heading {
+  font-family: var(--p-heading);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.product-shell :is(a, summary):focus-visible {
+  outline: 3px solid var(--p-accent-text);
+  outline-offset: 3px;
+}
+
+.product-shell footer :is(a, summary):focus-visible {
+  outline-color: var(--p-on-brand);
+}
+
+.product-prose {
+  line-height: 1.7;
+  color: var(--p-text);
+}
+
+.product-prose > * + * {
+  margin-top: 1rem;
+}
+
+.product-prose h3 {
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--p-brand);
+}
+
+.product-prose :is(ul, ol) {
+  padding-left: 1.4rem;
+}
+
+.product-prose ul {
+  list-style: disc;
+}
+
+.product-prose ol {
+  list-style: decimal;
+}
+
+.product-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.product-prose li::marker {
+  color: var(--p-accent-text);
+}
+
+.product-prose a {
+  color: var(--p-accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
